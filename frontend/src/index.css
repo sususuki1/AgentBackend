@@ -1,0 +1,37 @@
+
+/* src/index.css */
+
+/*
+  1. 使用更直观的盒子模型。
+  2. 移除所有元素的默认 margin 和 padding。
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+  3. 确保 html 和 body 占满整个视口高度，为React应用提供一个稳固的根基。
+*/
+html,
+body,
+#root { /* 假设您的React应用挂载在 id="root" 的div上 */
+  height: 100%;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 这是一个已知的、能与 h-screen 和 flex 布局良好协作的
+  标准全局样式配置。
+*/
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  /* 关键：禁止 body 自身产生滚动条 */
+  overflow: hidden; 
+}

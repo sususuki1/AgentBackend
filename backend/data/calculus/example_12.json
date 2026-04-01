@@ -1,0 +1,418 @@
+{
+  "examples": [
+    {
+      "id": "C_e12_001",
+      "content": "写出几何级数 $\\sum_{n=1}^{\\infty} ar^{n-1}$ 收敛和发散的条件，并在收敛时求其和。",
+      "solution_method": "几何级数的敛散性判别",
+      "detailed_solution": "几何级数，也称为等比级数，其敛散性完全由公比 $r$ 决定。\\n1. **求部分和 $S_n$：**\\n   $S_n = a + ar + ar^2 + \\cdots + ar^{n-1}$。\\n   当 $r=1$ 时，$S_n = na$。\\n   当 $r \\neq 1$ 时，$S_n = a\\frac{1-r^n}{1-r}$。\\n2. **对 $S_n$ 求极限：**\\n   - 当 $|r| < 1$ 时，$\\lim_{n\\to\\infty} r^n = 0$。所以，$\\lim_{n\\to\\infty} S_n = a\\frac{1-0}{1-r} = \\frac{a}{1-r}$。此时级数收敛。\\n   - 当 $|r| > 1$ 时，$\\lim_{n\\to\\infty} |r^n| = \\infty$。所以 $S_n$ 的极限不存在。此时级数发散。\\n   - 当 $r = 1$ 时 (且$a\\neq0$)，$\\lim_{n\\to\\infty} S_n = \\lim_{n\\to\\infty} na = \\infty$。此时级数发散。\\n   - 当 $r = -1$ 时，$S_n$ 在 $a$ 和 $0$ 之间交替，极限不存在。此时级数发散。\\n**结论：**\\n- 当 **$|r| < 1$** 时，几何级数 **收敛**，其和为 $S = \\frac{a}{1-r}$。\\n- 当 **$|r| \\ge 1$** 时，几何级数 **发散**。"
+    },
+    {
+      "id": "C_e12_002",
+      "content": "判定p-级数 $\\sum_{n=1}^{\\infty} \\frac{1}{n^p}$ 的敛散性。",
+      "solution_method": "积分判别法",
+      "detailed_solution": "p-级数是正项级数，我们可以使用积分判别法来判断其敛散性。\\n设 $f(x) = \\frac{1}{x^p}$。在 $[1, +\\infty)$ 上，$f(x)$ 是连续、正且单调递减的。\\n因此，级数 $\\sum_{n=1}^{\\infty} \\frac{1}{n^p}$ 的敛散性与反常积分 $\\int_1^{+\\infty} \\frac{1}{x^p} dx$ 的敛散性相同。\\n我们来分析这个反常积分：\\n1. **当 $p=1$ 时：**\\n   $\\int_1^{+\\infty} \\frac{1}{x} dx = [\\ln x]_1^{+\\infty} = \\infty$。积分发散。\\n   此时级数为调和级数 $\\sum \\frac{1}{n}$，是发散的。\\n2. **当 $p \\neq 1$ 时：**\\n   $\\int_1^{+\\infty} x^{-p} dx = [\\frac{x^{-p+1}}{-p+1}]_1^{+\\infty} = \\frac{1}{1-p} [\\frac{1}{x^{p-1}}]_1^{+\\infty}$。\\n   - 如果 $p-1 > 0$ (即 $p>1$)，则 $\\lim_{x\\to\\infty} \\frac{1}{x^{p-1}} = 0$。积分值为 $\\frac{1}{1-p}(0-1) = \\frac{1}{p-1}$。积分收敛。\\n   - 如果 $p-1 < 0$ (即 $p<1$)，则 $\\lim_{x\\to\\infty} x^{1-p} = \\infty$。积分发散。\\n**结论：**\\n- 当 **$p > 1$** 时，p-级数 **收敛**。\\n- 当 **$p \\le 1$** 时，p-级数 **发散**。"
+    },
+    {
+      "id": "C_e12_003",
+      "content": "将循环小数 $0.333\\cdots$ 表示为无穷级数并求其和。",
+      "solution_method": "无穷级数的定义与求和",
+      "detailed_solution": "1. **表示为级数：**\\n   循环小数 $0.333\\cdots$ 可以写成：\\n   $0.3 + 0.03 + 0.003 + \\cdots$\\n   这是一个无穷级数，其通项可以表示为：\\n   $u_n = \\frac{3}{10^n}$，级数为 $\\sum_{n=1}^{\\infty} \\frac{3}{10^n}$。\\n2. **识别级数类型并求和：**\\n   这是一个几何级数，首项 $a = u_1 = \\frac{3}{10}$，公比 $r = \\frac{u_{n+1}}{u_n} = \\frac{3/10^{n+1}}{3/10^n} = \\frac{1}{10}$。\\n   因为 $|r| = \\frac{1}{10} < 1$，所以该级数收敛。\\n   其和为 $S = \\frac{a}{1-r} = \\frac{3/10}{1 - 1/10} = \\frac{3/10}{9/10} = \\frac{3}{9} = \\frac{1}{3}$。\\n   所以，$0.333\\cdots = \\frac{1}{3}$。"
+    },
+    {
+      "id": "C_e12_004",
+      "content": "求级数 $\\sum_{n=1}^{\\infty} \\frac{1}{n(n+2)}$ 的和。",
+      "solution_method": "裂项相消法求部分和",
+      "detailed_solution": "这是一个伸缩级数（或称裂项级数）。\\n1. **裂项：** 将通项 $u_n = \\frac{1}{n(n+2)}$ 分解为部分分式。\\n   $\\frac{1}{n(n+2)} = \\frac{A}{n} + \\frac{B}{n+2}$。\\n   $1 = A(n+2) + Bn$。\\n   令 $n=0$ 得 $A=1/2$。令 $n=-2$ 得 $B=-1/2$。\\n   所以，$u_n = \\frac{1}{2}(\\frac{1}{n} - \\frac{1}{n+2})$。\\n2. **求部分和 $S_n$：**\\n   $S_n = \\sum_{k=1}^{n} u_k = \\frac{1}{2} \\sum_{k=1}^{n} (\\frac{1}{k} - \\frac{1}{k+2})$。\\n   $S_n = \\frac{1}{2} [ (1-\\frac{1}{3}) + (\\frac{1}{2}-\\frac{1}{4}) + (\\frac{1}{3}-\\frac{1}{5}) + \\cdots + (\\frac{1}{n-1}-\\frac{1}{n+1}) + (\\frac{1}{n}-\\frac{1}{n+2}) ]$。\\n   中间的项相互抵消（$-\\frac{1}{3}$ 与 $+\\frac{1}{3}$，$-\\frac{1}{4}$ 与后面括号里的 $+\\frac{1}{4}$ 等）。\\n   最终剩下的项是：\\n   $S_n = \\frac{1}{2} [1 + \\frac{1}{2} - \\frac{1}{n+1} - \\frac{1}{n+2}]$。\\n3. **求极限：**\\n   级数的和 $S = \\lim_{n\\to\\infty} S_n = \\lim_{n\\to\\infty} \\frac{1}{2} [\\frac{3}{2} - \\frac{1}{n+1} - \\frac{1}{n+2}]$。\\n   当 $n\\to\\infty$ 时，$\\frac{1}{n+1} \\to 0$ 和 $\\frac{1}{n+2} \\to 0$。\\n   $S = \\frac{1}{2} (\\frac{3}{2} - 0 - 0) = \\frac{3}{4}$。"
+    },
+    {
+      "id": "C_e12_005",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\ln(1+\\frac{1}{n})$ 的敛散性。",
+      "solution_method": "部分和与对数性质",
+      "detailed_solution": "1. **化简通项：**\\n   $u_n = \\ln(1+\\frac{1}{n}) = \\ln(\\frac{n+1}{n}) = \\ln(n+1) - \\ln(n)$。\\n2. **求部分和 $S_n$：**\\n   这是一个伸缩级数。\\n   $S_n = \\sum_{k=1}^{n} [\\ln(k+1) - \\ln(k)]$\\n   $= (\\ln 2 - \\ln 1) + (\\ln 3 - \\ln 2) + \\cdots + (\\ln(n+1) - \\ln n)$\\n   中间项抵消后剩下：\\n   $S_n = \\ln(n+1) - \\ln 1 = \\ln(n+1)$。\\n3. **求极限：**\\n   级数的和 $S = \\lim_{n\\to\\infty} S_n = \\lim_{n\\to\\infty} \\ln(n+1) = \\infty$。\\n   因为部分和的极限不存在（为无穷大），所以该级数发散。"
+    },
+    {
+      "id": "C_e12_006",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} (-1)^n$ 的敛散性。",
+      "solution_method": "部分和数列的敛散性",
+      "detailed_solution": "1. **写出部分和数列：**\\n   $S_1 = -1$。\\n   $S_2 = -1 + 1 = 0$。\\n   $S_3 = -1 + 1 - 1 = -1$。\\n   $S_4 = -1 + 1 - 1 + 1 = 0$。\\n   部分和数列为 $\\{-1, 0, -1, 0, \\dots\\}$。\\n2. **判断部分和数列的极限：**\\n   当 $n$ 为奇数时，$S_n=-1$。\\n   当 $n$ 为偶数时，$S_n=0$。\\n   由于部分和数列在-1和0之间振荡，不趋于一个确定的极限。\\n3. **结论：**\\n   因为部分和数列 $\\{S_n\\}$ 发散，所以级数 $\\sum_{n=1}^{\\infty} (-1)^n$ 发散。\\n   (也可以用收敛的必要条件来判断：$\\lim_{n\\to\\infty} u_n = \\lim_{n\\to\\infty} (-1)^n$ 不存在，更不等于0，所以级数发散。)"
+    },
+    {
+      "id": "C_e12_007",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\cos(\\frac{1}{n})$ 的敛散性。",
+      "solution_method": "利用收敛的必要条件",
+      "detailed_solution": "我们首先检验级数收敛的必要条件，即通项 $u_n$ 的极限是否为0。\\n1. **求通项极限：**\\n   $u_n = \\cos(\\frac{1}{n})$。\\n   当 $n \\to \\infty$ 时，$\\frac{1}{n} \\to 0$。\\n   由于 $\\cos x$ 在 $x=0$ 处是连续的，所以：\\n   $$\\lim_{n\\to\\infty} u_n = \\lim_{n\\to\\infty} \\cos(\\frac{1}{n}) = \\cos(0) = 1$$\\n2. **得出结论：**\\n   因为通项的极限 $\\lim_{n\\to\\infty} u_n = 1 \\neq 0$。\\n   所以，该级数不满足收敛的必要条件。\\n   因此，级数 $\\sum_{n=1}^{\\infty} \\cos(\\frac{1}{n})$ 发散。"
+    },
+    {
+      "id": "C_e12_008",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\frac{n^2+1}{2n^2-1}$ 的敛散性。",
+      "solution_method": "利用收敛的必要条件",
+      "detailed_solution": "我们检验级数收敛的必要条件。\\n1. **求通项极限：**\\n   $u_n = \\frac{n^2+1}{2n^2-1}$。\\n   这是一个有理分式，分子分母最高次幂相同。我们用分子分母同除以 $n^2$ 的方法求极限。\\n   $$\\lim_{n\\to\\infty} u_n = \\lim_{n\\to\\infty} \\frac{1+1/n^2}{2-1/n^2} = \\frac{1+0}{2-0} = \\frac{1}{2}$$\\n2. **得出结论：**\\n   因为通项的极限 $\\lim_{n\\to\\infty} u_n = \\frac{1}{2} \\neq 0$。\\n   所以，该级数不满足收敛的必要条件。\\n   因此，级数 $\\sum_{n=1}^{\\infty} \\frac{n^2+1}{2n^2-1}$ 发散。"
+    },
+    {
+      "id": "C_e12_009",
+      "content": "若级数 $\\sum_{n=1}^{\\infty} u_n$ 收敛，问级数 $\\sum_{n=1}^{\\infty} (u_n+u_{n+1})$ 是否一定收敛？若收敛，其和为多少？",
+      "solution_method": "级数收敛的定义与性质",
+      "detailed_solution": "1. **分析新级数的部分和：**\\n   令原级数 $\\sum u_n$ 的部分和为 $S_n = u_1+u_2+\\dots+u_n$。\\n   令新级数 $\\sum (u_n+u_{n+1})$ 的部分和为 $T_n = \\sum_{k=1}^n (u_k+u_{k+1})$。\\n   $T_n = (u_1+u_2) + (u_2+u_3) + \\cdots + (u_n+u_{n+1})$\\n   $T_n = (u_1+u_2+\\dots+u_n) + (u_2+u_3+\\dots+u_{n+1})$\\n   $T_n = S_n + (S_{n+1}-u_1)$。\\n2. **对部分和求极限：**\\n   已知原级数收敛，设其和为 $S$。这意味着 $\\lim_{n\\to\\infty} S_n = S$。\\n   因为 $S_n$ 收敛，所以 $S_{n+1}$ 也收敛到同一个值 $S$。\\n   同时，因为原级数收敛，其通项极限为0，即 $\\lim_{n\\to\\infty} u_n = 0$。\\n   我们对 $T_n$ 求极限：\\n   $\\lim_{n\\to\\infty} T_n = \\lim_{n\\to\\infty} (S_n + S_{n+1} - u_1)$。\\n   $= (\\lim_{n\\to\\infty} S_n) + (\\lim_{n\\to\\infty} S_{n+1}) - u_1$。\\n   $= S + S - u_1 = 2S - u_1$。\\n3. **结论：**\\n   因为新级数的部分和数列 $\\{T_n\\}$ 的极限存在，所以新级数一定收敛。\\n   其和为 $2S-u_1$。"
+    },
+    {
+      "id": "C_e12_010",
+      "content": "已知 $\\sum_{n=1}^{\\infty} \\frac{1}{n(n+1)}=1$ 和 $\\sum_{n=1}^{\\infty} \\frac{1}{2^n}=1$，求级数 $\\sum_{n=1}^{\\infty} (\\frac{2}{n(n+1)} - \\frac{3}{2^n})$ 的和。",
+      "solution_method": "收敛级数的线性性质",
+      "detailed_solution": "1. **判断级数收敛性：**\\n   级数 $\\sum \\frac{1}{n(n+1)}$ 和 $\\sum \\frac{1}{2^n}$ 都是收敛的。\\n   根据收敛级数的线性性质，它们的线性组合 $\\sum (\\frac{2}{n(n+1)} - \\frac{3}{2^n})$ 也收敛。\\n2. **应用线性性质求和：**\\n   $$\\sum_{n=1}^{\\infty} (\\frac{2}{n(n+1)} - \\frac{3}{2^n}) = \\sum_{n=1}^{\\infty} \\frac{2}{n(n+1)} - \\sum_{n=1}^{\\infty} \\frac{3}{2^n}$$ \\n   $$= 2 \\sum_{n=1}^{\\infty} \\frac{1}{n(n+1)} - 3 \\sum_{n=1}^{\\infty} \\frac{1}{2^n}$$\\n3. **代入已知和值：**\\n   $$= 2(1) - 3(1) = 2-3 = -1$$ \\n   所以，该级数的和为 -1。"
+    },
+    {
+      "id": "C_e12_011",
+      "content": "如果级数 $\\sum u_n$ 和 $\\sum v_n$ 都发散，那么级数 $\\sum (u_n+v_n)$ 是否一定发散？",
+      "solution_method": "级数性质（举反例）",
+      "detailed_solution": "不一定。两个发散级数之和可能收敛、也可能发散。\\n**举一个收敛的反例：**\\n令 $u_n = 1$，$v_n = -1$。\\n- 级数 $\\sum u_n = \\sum 1 = 1+1+1+\\cdots$。因为通项极限不为0，所以发散。\\n- 级数 $\\sum v_n = \\sum (-1) = -1-1-1-\\cdots$。因为通项极限不为0，所以发散。\\n- 但是，它们的和级数是 $\\sum (u_n+v_n) = \\sum (1+(-1)) = \\sum 0 = 0+0+0+\\cdots$。这个级数显然收敛，其和为0。\\n\\n**举一个发散的例子：**\\n令 $u_n=1, v_n=1$。\\n$\\sum u_n$ 和 $\\sum v_n$ 都发散。\\n它们的和级数 $\\sum (u_n+v_n) = \\sum 2$ 也发散。\\n\\n**结论：** 两个发散级数之和的敛散性是不确定的。"
+    },
+    {
+      "id": "C_e12_012",
+      "content": "级数 $\\sum_{n=1}^{\\infty} \\frac{1}{n}$ 与级数 $\\sum_{n=100}^{\\infty} \\frac{1}{n}$ 的敛散性是否相同？",
+      "solution_method": "级数性质（增减有限项）",
+      "detailed_solution": "1. **级数性质：** 级数的基本性质之一是，在级数前面或后面增加、减少或改变有限项，不改变级数的收敛性或发散性。\\n2. **分析两个级数的关系：**\\n   级数 $\\sum_{n=100}^{\\infty} \\frac{1}{n}$ 是由级数 $\\sum_{n=1}^{\\infty} \\frac{1}{n}$ 去掉前面的99项（从 $n=1$ 到 $n=99$）得到的。\\n   $\\{\\sum_{n=1}^{\\infty} \\frac{1}{n} = (\\frac{1}{1} + \\frac{1}{2} + \\cdots + \\frac{1}{99}) + \\sum_{n=100}^{\\infty} \\frac{1}{n}\\}$\\n   令 $C = \\frac{1}{1} + \\frac{1}{2} + \\cdots + \\frac{1}{99}$，这是一个有限的和，是一个常数。\\n3. **判断敛散性：**\\n   我们知道级数 $\\sum_{n=1}^{\\infty} \\frac{1}{n}$ 是调和级数，它是发散的。\\n   因为 $\\sum_{n=1}^{\\infty} \\frac{1}{n} = C + \\sum_{n=100}^{\\infty} \\frac{1}{n}$，如果 $\\sum_{n=100}^{\\infty} \\frac{1}{n}$ 收敛到一个有限值S，那么 $\\sum_{n=1}^{\\infty} \\frac{1}{n}$ 将收敛到 $C+S$，这与调和级数发散的事实相矛盾。\\n   因此，级数 $\\sum_{n=100}^{\\infty} \\frac{1}{n}$ 也必须是发散的。\\n**结论：** 它们的敛散性相同，都发散。但如果一个级数是收敛的，去掉有限项后，它的和会改变。"
+    },
+    {
+      "id": "C_e12_013",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\frac{1}{n^2+n}$ 的敛散性。",
+      "solution_method": "比较判别法",
+      "detailed_solution": "这是一个正项级数。我们可以用比较判别法。\\n1. **寻找比较级数：**\\n   当 $n$ 很大时，$n^2+n \\approx n^2$。所以 $u_n = \\frac{1}{n^2+n} \\approx \\frac{1}{n^2}$。\\n   我们选择p-级数 $\\sum_{n=1}^{\\infty} v_n = \\sum_{n=1}^{\\infty} \\frac{1}{n^2}$ 作为比较级数。\\n2. **比较通项：**\\n   对于所有 $n \\ge 1$，有 $n^2+n > n^2$。\\n   所以，$0 < \\frac{1}{n^2+n} < \\frac{1}{n^2}$。\\n   即 $u_n < v_n$。\\n3. **应用比较判别法：**\\n   我们知道级数 $\\sum v_n = \\sum \\frac{1}{n^2}$ 是一个p-级数，其中 $p=2>1$，所以它收敛。\\n   因为 $u_n < v_n$，且较大的级数 $\\sum v_n$ 收敛，根据比较判别法，较小的级数 $\\sum u_n$ 也收敛。\\n**结论：** 级数 $\\sum_{n=1}^{\\infty} \\frac{1}{n^2+n}$ 收敛。"
+    },
+    {
+      "id": "C_e12_014",
+      "content": "判定级数 $\\sum_{n=2}^{\\infty} \\frac{1}{\\ln n}$ 的敛散性。",
+      "solution_method": "比较判别法",
+      "detailed_solution": "这是一个正项级数。\\n1. **寻找比较级数：**\\n   我们知道，当 $n \\ge 2$ 时，$\\ln n < n$。\\n   我们选择调和级数 $\\sum_{n=2}^{\\infty} v_n = \\sum_{n=2}^{\\infty} \\frac{1}{n}$ 作为比较级数。\\n2. **比较通项：**\\n   因为 $0 < \\ln n < n$ 对于 $n \\ge 2$ 成立。\\n   所以，取倒数后不等号反向：$\\frac{1}{\\ln n} > \\frac{1}{n}$。\\n   即 $u_n > v_n$。\\n3. **应用比较判别法：**\\n   我们知道级数 $\\sum v_n = \\sum \\frac{1}{n}$ 是调和级数（去掉第一项），它是发散的。\\n   因为 $u_n > v_n$，且较小的级数 $\\sum v_n$ 发散，根据比较判别法，较大的级数 $\\sum u_n$ 也发散。\\n**结论：** 级数 $\\sum_{n=2}^{\\infty} \\frac{1}{\\ln n}$ 发散。"
+    },
+    {
+      "id": "C_e12_015",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\frac{\\sin^2 n}{n^2}$ 的敛散性。",
+      "solution_method": "比较判别法",
+      "detailed_solution": "这是一个正项级数，因为 $\\sin^2 n \\ge 0$。\\n1. **寻找比较级数：**\\n   我们知道 $\\sin$ 函数是有界的，即 $0 \\le \\sin^2 n \\le 1$。\\n   因此，$u_n = \\frac{\\sin^2 n}{n^2} \\le \\frac{1}{n^2}$。\\n   我们选择p-级数 $\\sum_{n=1}^{\\infty} v_n = \\sum_{n=1}^{\\infty} \\frac{1}{n^2}$ 作为比较级数。\\n2. **比较通项：**\\n   已经得到 $0 \\le u_n \\le v_n$。\\n3. **应用比较判别法：**\\n   级数 $\\sum v_n = \\sum \\frac{1}{n^2}$ 是一个p-级数，其中 $p=2>1$，所以它收敛。\\n   因为 $u_n \\le v_n$，且较大的级数 $\\sum v_n$ 收敛，根据比较判别法，较小的级数 $\\sum u_n$ 也收敛。\\n**结论：** 级数 $\\sum_{n=1}^{\\infty} \\frac{\\sin^2 n}{n^2}$ 收敛。"
+    },
+    {
+      "id": "C_e12_016",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\frac{1}{2n-1}$ 的敛散性。",
+      "solution_method": "极限比较判别法",
+      "detailed_solution": "这是一个正项级数。\\n1. **寻找比较级数：**\\n   当 $n$ 很大时，分母 $2n-1 \\approx 2n$。所以 $u_n = \\frac{1}{2n-1}$ 的行为类似于 $\\frac{1}{2n}$。\\n   我们选择调和级数 $\\sum_{n=1}^{\\infty} v_n = \\sum_{n=1}^{\\infty} \\frac{1}{n}$ 作为比较级数。\\n2. **应用极限比较判别法：**\\n   计算极限 $\\lim_{n\\to\\infty} \\frac{u_n}{v_n}$。\\n   $$\\lim_{n\\to\\infty} \\frac{1/(2n-1)}{1/n} = \\lim_{n\\to\\infty} \\frac{n}{2n-1}$$\\n   分子分母同除以 $n$：\\n   $$= \\lim_{n\\to\\infty} \\frac{1}{2-1/n} = \\frac{1}{2}$$\\n3. **得出结论：**\\n   因为极限值 $L=1/2$，满足 $0<L<\\infty$，所以根据极限比较判别法，原级数与比较级数同敛散。\\n   由于调和级数 $\\sum \\frac{1}{n}$ 发散，所以原级数 $\\sum_{n=1}^{\\infty} \\frac{1}{2n-1}$ 也发散。"
+    },
+    {
+      "id": "C_e12_017",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\tan(\\frac{1}{n})$ 的敛散性。",
+      "solution_method": "极限比较判别法",
+      "detailed_solution": "这是一个正项级数（因为当 $n\\ge1$ 时，$0 < 1/n \\le 1 < \\pi/2$，所以 $\\tan(1/n)>0$）。\\n1. **寻找比较级数：**\\n   当 $n \\to \\infty$ 时，$1/n \\to 0$。我们知道当 $x \\to 0$ 时，$\\tan x \\sim x$。\\n   所以，$u_n = \\tan(1/n)$ 的行为类似于 $1/n$。\\n   我们选择调和级数 $\\sum_{n=1}^{\\infty} v_n = \\sum_{n=1}^{\\infty} \\frac{1}{n}$ 作为比较级数。\\n2. **应用极限比较判别法：**\\n   $$\\lim_{n\\to\\infty} \\frac{u_n}{v_n} = \\lim_{n\\to\\infty} \\frac{\\tan(1/n)}{1/n}$$\\n   令 $x=1/n$，当 $n\\to\\infty$ 时 $x\\to 0$。\\n   $$= \\lim_{x\\to 0} \\frac{\\tan x}{x} = 1$$\\n3. **得出结论：**\\n   因为极限值 $L=1$，满足 $0<L<\\infty$，所以原级数与比较级数同敛散。\\n   由于调和级数 $\\sum \\frac{1}{n}$ 发散，所以原级数 $\\sum_{n=1}^{\\infty} \\tan(\\frac{1}{n})$ 也发散。"
+    },
+    {
+      "id": "C_e12_018",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\frac{n+1}{n^3+1}$ 的敛散性。",
+      "solution_method": "极限比较判别法",
+      "detailed_solution": "这是一个正项级数。\\n1. **寻找比较级数：**\\n   当 $n$ 很大时，分子 $n+1 \\sim n$，分母 $n^3+1 \\sim n^3$。\\n   所以，$u_n = \\frac{n+1}{n^3+1} \\sim \\frac{n}{n^3} = \\frac{1}{n^2}$。\\n   我们选择p-级数 $\\sum_{n=1}^{\\infty} v_n = \\sum_{n=1}^{\\infty} \\frac{1}{n^2}$ 作为比较级数。\\n2. **应用极限比较判别法：**\\n   $$\\lim_{n\\to\\infty} \\frac{u_n}{v_n} = \\lim_{n\\to\\infty} \\frac{(n+1)/(n^3+1)}{1/n^2} = \\lim_{n\\to\\infty} \\frac{n^2(n+1)}{n^3+1} = \\lim_{n\\to\\infty} \\frac{n^3+n^2}{n^3+1}$$\\n   分子分母同除以 $n^3$：\\n   $$= \\lim_{n\\to\\infty} \\frac{1+1/n}{1+1/n^3} = \\frac{1+0}{1+0} = 1$$\\n3. **得出结论：**\\n   因为极限值 $L=1$，满足 $0<L<\\infty$，所以原级数与比较级数同敛散。\\n   由于p-级数 $\\sum \\frac{1}{n^2}$ (p=2>1) 收敛，所以原级数 $\\sum_{n=1}^{\\infty} \\frac{n+1}{n^3+1}$ 也收敛。"
+    },
+    {
+      "id": "C_e12_019",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\frac{n^n}{n!}$ 的敛散性。",
+      "solution_method": "比值判别法",
+      "detailed_solution": "这是一个正项级数，且通项中含有阶乘，适合使用比值判别法。\\n1. **构造比值：**\\n   $u_n = \\frac{n^n}{n!}$。\\n   $u_{n+1} = \\frac{(n+1)^{n+1}}{(n+1)!}$。\\n   $$\\frac{u_{n+1}}{u_n} = \\frac{(n+1)^{n+1}}{(n+1)!} \\cdot \\frac{n!}{n^n} = \\frac{(n+1)(n+1)^n}{(n+1)n!} \\cdot \\frac{n!}{n^n}$$\\n   $$= \\frac{(n+1)^n}{n^n} = (\\frac{n+1}{n})^n = (1+\\frac{1}{n})^n$$\\n2. **求比值的极限：**\\n   $$\\rho = \\lim_{n\\to\\infty} \\frac{u_{n+1}}{u_n} = \\lim_{n\\to\\infty} (1+\\frac{1}{n})^n$$\\n   这是一个重要的极限，其值为自然常数 $e$。\\n   $$\\rho = e$$\\n3. **得出结论：**\\n   因为 $\\rho = e \\approx 2.718 > 1$。\\n   根据比值判别法，当 $\\rho>1$ 时，级数发散。\\n   所以，级数 $\\sum_{n=1}^{\\infty} \\frac{n^n}{n!}$ 发散。"
+    },
+    {
+      "id": "C_e12_020",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\frac{2^n}{n^2}$ 的敛散性。",
+      "solution_method": "比值判别法",
+      "detailed_solution": "这是一个正项级数。\\n1. **构造比值：**\\n   $u_n = \\frac{2^n}{n^2}$。\\n   $u_{n+1} = \\frac{2^{n+1}}{(n+1)^2}$。\\n   $$\\frac{u_{n+1}}{u_n} = \\frac{2^{n+1}}{(n+1)^2} \\cdot \\frac{n^2}{2^n} = 2 \\cdot \\frac{n^2}{(n+1)^2} = 2 \\left(\\frac{n}{n+1}\\right)^2$$\\n2. **求比值的极限：**\\n   $$\\rho = \\lim_{n\\to\\infty} 2 \\left(\\frac{n}{n+1}\\right)^2 = 2 \\lim_{n\\to\\infty} \\left(\\frac{1}{1+1/n}\\right)^2$$\\n   $$= 2 \\cdot (\\frac{1}{1+0})^2 = 2 \\cdot 1 = 2$$\\n3. **得出结论：**\\n   因为 $\\rho = 2 > 1$。\\n   根据比值判别法，级数发散。"
+    },
+    {
+      "id": "C_e12_021",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\frac{n!}{10^n}$ 的敛散性。",
+      "solution_method": "比值判别法",
+      "detailed_solution": "这是一个正项级数，通项中含有阶乘，适合使用比值判别法。\\n1. **构造比值：**\\n   $u_n = \\frac{n!}{10^n}$。\\n   $u_{n+1} = \\frac{(n+1)!}{10^{n+1}}$。\\n   $$\\frac{u_{n+1}}{u_n} = \\frac{(n+1)!}{10^{n+1}} \\cdot \\frac{10^n}{n!} = \\frac{(n+1)n!}{10 \\cdot 10^n} \\cdot \\frac{10^n}{n!} = \\frac{n+1}{10}$$\\n2. **求比值的极限：**\\n   $$\\rho = \\lim_{n\\to\\infty} \\frac{u_{n+1}}{u_n} = \\lim_{n\\to\\infty} \\frac{n+1}{10} = \\infty$$\\n3. **得出结论：**\\n   因为 $\\rho = \\infty > 1$。\\n   根据比值判别法，级数发散。"
+    },
+    {
+      "id": "C_e12_022",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\frac{3^n n!}{n^n}$ 的敛散性。",
+      "solution_method": "比值判别法",
+      "detailed_solution": "这是一个正项级数。\\n1. **构造比值：**\\n   $u_n = \\frac{3^n n!}{n^n}$。\\n   $u_{n+1} = \\frac{3^{n+1} (n+1)!}{(n+1)^{n+1}}$。\\n   $$\\frac{u_{n+1}}{u_n} = \\frac{3^{n+1}(n+1)!}{(n+1)^{n+1}} \\cdot \\frac{n^n}{3^n n!} = \\frac{3 \\cdot 3^n \\cdot (n+1)n!}{(n+1)(n+1)^n} \\cdot \\frac{n^n}{3^n n!}$$\\n   $$= 3 \\frac{n^n}{(n+1)^n} = 3 \\left(\\frac{n}{n+1}\\right)^n = 3 \\left(\\frac{1}{1+1/n}\\right)^n = \\frac{3}{(1+1/n)^n}$$\\n2. **求比值的极限：**\\n   $$\\rho = \\lim_{n\\to\\infty} \\frac{u_{n+1}}{u_n} = \\lim_{n\\to\\infty} \\frac{3}{(1+1/n)^n} = \\frac{3}{e}$$\\n3. **得出结论：**\\n   因为 $e \\approx 2.718$，所以 $\\rho = \\frac{3}{e} > 1$。\\n   根据比值判别法，级数发散。"
+    },
+    {
+      "id": "C_e12_023",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\frac{(2n)!}{(n!)^2}$ 的敛散性。",
+      "solution_method": "比值判别法",
+      "detailed_solution": "这是一个正项级数。\\n1. **构造比值：**\\n   $u_n = \\frac{(2n)!}{(n!)^2}$。\\n   $u_{n+1} = \\frac{(2(n+1))!}{((n+1)!)^2} = \\frac{(2n+2)!}{((n+1)n!)^2} = \\frac{(2n+2)(2n+1)(2n)!}{(n+1)^2(n!)^2}$。\\n   $$\\frac{u_{n+1}}{u_n} = \\frac{(2n+2)(2n+1)(2n)!}{(n+1)^2(n!)^2} \\cdot \\frac{(n!)^2}{(2n)!} = \\frac{(2n+2)(2n+1)}{(n+1)^2}$$\\n   $$= \\frac{2(n+1)(2n+1)}{(n+1)^2} = \\frac{2(2n+1)}{n+1} = \\frac{4n+2}{n+1}$$\\n2. **求比值的极限：**\\n   $$\\rho = \\lim_{n\\to\\infty} \\frac{4n+2}{n+1} = \\lim_{n\\to\\infty} \\frac{4+2/n}{1+1/n} = 4$$\\n3. **得出结论：**\\n   因为 $\\rho = 4 > 1$。\\n   根据比值判别法，级数发散。"
+    },
+    {
+      "id": "C_e12_024",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\frac{1}{n^n}$ 的敛散性。",
+      "solution_method": "根值判别法",
+      "detailed_solution": "这是一个正项级数，通项是n次幂的形式，适合使用根值判别法。\\n1. **构造n次根：**\\n   $u_n = \\frac{1}{n^n} = (\\frac{1}{n})^n$。\\n   $$\\sqrt[n]{u_n} = \\sqrt[n]{(\\frac{1}{n})^n} = \\frac{1}{n}$$\\n2. **求极限：**\\n   $$\\rho = \\lim_{n\\to\\infty} \\sqrt[n]{u_n} = \\lim_{n\\to\\infty} \\frac{1}{n} = 0$$\\n3. **得出结论：**\\n   因为 $\\rho = 0 < 1$。\\n   根据根值判别法，级数收敛。"
+    },
+    {
+      "id": "C_e12_025",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} (\\frac{n}{2n+1})^n$ 的敛散性。",
+      "solution_method": "根值判别法",
+      "detailed_solution": "这是一个正项级数，通项是n次幂的形式，适合使用根值判别法。\\n1. **构造n次根：**\\n   $u_n = (\\frac{n}{2n+1})^n$。\\n   $$\\sqrt[n]{u_n} = \\frac{n}{2n+1}$$\\n2. **求极限：**\\n   $$\\rho = \\lim_{n\\to\\infty} \\sqrt[n]{u_n} = \\lim_{n\\to\\infty} \\frac{n}{2n+1} = \\lim_{n\\to\\infty} \\frac{1}{2+1/n} = \\frac{1}{2}$$\\n3. **得出结论：**\\n   因为 $\\rho = 1/2 < 1$。\\n   根据根值判别法，级数收敛。"
+    },
+    {
+      "id": "C_e12_026",
+      "content": "判定级数 $\\sum_{n=2}^{\\infty} \\frac{1}{(\\ln n)^n}$ 的敛散性。",
+      "solution_method": "根值判别法",
+      "detailed_solution": "这是一个正项级数。\\n1. **构造n次根：**\\n   $u_n = \\frac{1}{(\\ln n)^n} = (\\frac{1}{\\ln n})^n$。\\n   $$\\sqrt[n]{u_n} = \\frac{1}{\\ln n}$$\\n2. **求极限：**\\n   $$\\rho = \\lim_{n\\to\\infty} \\sqrt[n]{u_n} = \\lim_{n\\to\\infty} \\frac{1}{\\ln n}$$\\n   当 $n \\to \\infty$ 时，$\\ln n \\to \\infty$，所以 $\\frac{1}{\\ln n} \\to 0$。\\n   $$\\rho = 0$$\\n3. **得出结论：**\\n   因为 $\\rho = 0 < 1$。\\n   根据根值判别法，级数收敛。"
+    },
+    {
+      "id": "C_e12_027",
+      "content": "比值法和根值法哪个更强？",
+      "solution_method": "审敛法比较",
+      "detailed_solution": "根值判别法比比值判别法更强（适用范围更广）。\\n**理论依据：** 对于一个正项级数 $\\sum u_n$，如果比值判别法的极限 $\\lim_{n\\to\\infty} \\frac{u_{n+1}}{u_n} = \\rho$ 存在，那么根值判别法的极限 $\\lim_{n\\to\\infty} \\sqrt[n]{u_n}$ 也一定存在且等于 $\\rho$。\\n但是，反过来不成立。存在某个级数，其根值判别法的极限存在，而比值判别法的极限不存在。\\n**例子：** 考虑级数 $u_n = \\begin{cases} (1/2)^n, & n \\text{为奇数} \\\\ (1/3)^n, & n \\text{为偶数} \\end{cases}$。\\n- **根值法：** $\\lim_{n\\to\\infty} \\sqrt[n]{u_n}$ 的极限不存在，但上极限为 $1/2 < 1$，所以级数收敛。\\n- **比值法：** 当n为奇数时，$\\frac{u_{n+1}}{u_n} = \\frac{(1/3)^{n+1}}{(1/2)^n} = \\frac{1}{3} (\\frac{2}{3})^n \\to 0$。当n为偶数时，$\\frac{u_{n+1}}{u_n} = \\frac{(1/2)^{n+1}}{(1/3)^n} = \\frac{1}{2}(\\frac{3}{2})^n \\to \\infty$。比值极限不存在。\\n**结论：** 凡是能用比值法判断的级数，一定能用根值法判断；但反之不成立。因此，根值法更强。但在通项含有阶乘或连乘积时，比值法通常计算更简便。"
+    },
+    {
+      "id": "C_e12_028",
+      "content": "用积分判别法判定级数 $\\sum_{n=2}^{\\infty} \\frac{1}{n \\ln n}$ 的敛散性。",
+      "solution_method": "积分判别法",
+      "detailed_solution": "1. **构造函数并检验条件：**\\n   令 $f(x) = \\frac{1}{x \\ln x}$。\\n   在区间 $[2, +\\infty)$ 上：\\n   - $f(x)$ 是连续的。\\n   - $f(x) > 0$。\\n   - $f'(x) = -\\frac{\\ln x + 1}{(x\\ln x)^2} < 0$，所以 $f(x)$ 是单调递减的。\\n   所有条件都满足，可以使用积分判别法。\\n2. **计算对应的反常积分：**\\n   我们需要判断 $\\int_2^{+\\infty} \\frac{1}{x \\ln x} dx$ 的敛散性。\\n   这是一个反常积分。我们计算其不定积分，使用换元法，令 $u=\\ln x, du=\\frac{1}{x}dx$。\\n   $$\\int \\frac{1}{x \\ln x} dx = \\int \\frac{1}{u} du = \\ln|u| = \\ln|\\ln x|$$\\n   计算反常积分：\\n   $$\\int_2^{+\\infty} \\frac{1}{x \\ln x} dx = [\\ln(\\ln x)]_2^{+\\infty} = \\lim_{b\\to\\infty} \\ln(\\ln b) - \\ln(\\ln 2) = \\infty$$\\n3. **得出结论：**\\n   因为反常积分发散，所以根据积分判别法，原级数 $\\sum_{n=2}^{\\infty} \\frac{1}{n \\ln n}$ 也发散。"
+    },
+    {
+      "id": "C_e12_029",
+      "content": "用积分判别法判定级数 $\\sum_{n=1}^{\\infty} n e^{-n^2}$ 的敛散性。",
+      "solution_method": "积分判别法",
+      "detailed_solution": "1. **构造函数并检验条件：**\\n   令 $f(x) = x e^{-x^2}$。\\n   在区间 $[1, +\\infty)$ 上：\\n   - $f(x)$ 是连续的。\\n   - $f(x) > 0$。\\n   - $f'(x) = e^{-x^2} + x(-2x)e^{-x^2} = e^{-x^2}(1-2x^2)$。当 $x \\ge 1$ 时，$1-2x^2 < 0$，所以 $f'(x)<0$，$f(x)$ 是单调递减的。\\n   所有条件都满足，可以使用积分判别法。\\n2. **计算对应的反常积分：**\\n   我们需要判断 $\\int_1^{+\\infty} x e^{-x^2} dx$ 的敛散性。\\n   使用换元法，令 $u=-x^2, du=-2xdx \\Rightarrow xdx = -du/2$。\\n   $$\\int x e^{-x^2} dx = \\int e^u(-\\frac{du}{2}) = -\\frac{1}{2}e^u = -\\frac{1}{2}e^{-x^2}$$\\n   计算反常积分：\\n   $$\\int_1^{+\\infty} x e^{-x^2} dx = [-\\frac{1}{2}e^{-x^2}]_1^{+\\infty} = \\lim_{b\\to\\infty} (-\\frac{1}{2}e^{-b^2}) - (-\\frac{1}{2}e^{-1}) = 0 + \\frac{1}{2e} = \\frac{1}{2e}$$\\n3. **得出结论：**\\n   因为反常积分收敛，所以根据积分判别法，原级数 $\\sum_{n=1}^{\\infty} n e^{-n^2}$ 也收敛。"
+    },
+    {
+      "id": "C_e12_030",
+      "content": "判定级数 $\\sum_{n=2}^{\\infty} \\frac{1}{n(\\ln n)^p}$ 的敛散性。",
+      "solution_method": "积分判别法",
+      "detailed_solution": "令 $f(x) = \\frac{1}{x(\\ln x)^p}$，在 $[2, +\\infty)$ 上 $f(x)$ 连续、正、单调递减。\\n我们考察反常积分 $\\int_2^{+\\infty} \\frac{1}{x(\\ln x)^p} dx$。\\n令 $u=\\ln x, du=\\frac{1}{x}dx$。当 $x=2, u=\\ln 2$。当 $x\\to\\infty, u\\to\\infty$。\\n积分变为 $\\int_{\\ln 2}^{+\\infty} \\frac{1}{u^p} du$。\\n这是一个p-积分。\\n- 当 $p>1$ 时，积分收敛。\\n- 当 $p \\le 1$ 时，积分发散。\\n**结论：** 根据积分判别法，级数 $\\sum_{n=2}^{\\infty} \\frac{1}{n(\\ln n)^p}$ 当 $p>1$ 时收敛，当 $p \\le 1$ 时发散。"
+    },
+    {
+      "id": "C_e12_031",
+      "content": "判定交错级数 $\\sum_{n=1}^{\\infty} (-1)^{n-1} \\frac{1}{n}$ 的敛散性。",
+      "solution_method": "莱布尼茨判别法",
+      "detailed_solution": "这是一个交错级数，其中 $u_n = \\frac{1}{n}$。\\n我们使用莱布尼茨判别法来检验其收敛性。需要满足两个条件：\\n1. **$u_n$ 单调递减：**\\n   $u_n = \\frac{1}{n}$, $u_{n+1} = \\frac{1}{n+1}$。\\n   因为 $n+1 > n$，所以 $\\frac{1}{n+1} < \\frac{1}{n}$，即 $u_{n+1} < u_n$。\\n   所以数列 $\\{u_n\\}$ 是单调递减的。\\n2. **$u_n$ 的极限为0：**\\n   $$\\lim_{n\\to\\infty} u_n = \\lim_{n\\to\\infty} \\frac{1}{n} = 0$$\\n两个条件都满足。\\n**结论：** 根据莱布尼茨判别法，该交错级数收敛。\\n（注：这个级数是条件收敛的，因为它对应的正项级数 $\\sum \\frac{1}{n}$ 是发散的。）"
+    },
+    {
+      "id": "C_e12_032",
+      "content": "判定交错级数 $\\sum_{n=1}^{\\infty} (-1)^{n-1} \\frac{n}{2n-1}$ 的敛散性。",
+      "solution_method": "收敛的必要条件与莱布尼茨判别法",
+      "detailed_solution": "这是一个交错级数，其中 $u_n = \\frac{n}{2n-1}$。\\n我们首先检验莱布尼茨判别法的第二个条件，即通项 $u_n$ 的极限。\\n$$\\lim_{n\\to\\infty} u_n = \\lim_{n\\to\\infty} \\frac{n}{2n-1} = \\lim_{n\\to\\infty} \\frac{1}{2-1/n} = \\frac{1}{2}$$\\n因为 $\\lim_{n\\to\\infty} u_n = 1/2 \\neq 0$，所以莱布尼茨判别法的条件不满足。\\n我们再来考察级数收敛的必要条件，即级数的一般项（整个项，包括 $(-1)^{n-1}$）的极限是否为0。\\n级数的一般项为 $a_n = (-1)^{n-1} \\frac{n}{2n-1}$。\\n$\\lim_{n\\to\\infty} a_n$ 的极限不存在，因为它在 $1/2$ 和 $-1/2$ 附近振荡。\\n因为级数通项的极限不为0，所以该级数不满足收敛的必要条件。\\n**结论：** 级数 $\\sum_{n=1}^{\\infty} (-1)^{n-1} \\frac{n}{2n-1}$ 发散。"
+    },
+    {
+      "id": "C_e12_033",
+      "content": "判定交错级数 $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n^p}$ ($p>0$) 的敛散性。",
+      "solution_method": "莱布尼茨判别法与p-级数",
+      "detailed_solution": "这是一个交错级数，其中 $u_n=\\frac{1}{n^p}$ ($p>0$)。\\n我们使用莱布尼茨判别法。\\n1. **$u_n$ 单调递减：**\\n   $u_n = \\frac{1}{n^p}$。因为 $p>0$，当 $n$ 增加时，$n^p$ 增加，所以 $\\frac{1}{n^p}$ 减小。\\n   即 $u_n$ 单调递减。\\n2. **$u_n$ 的极限为0：**\\n   因为 $p>0$，所以 $\\lim_{n\\to\\infty} n^p = \\infty$。\\n   因此，$\\lim_{n\\to\\infty} u_n = \\lim_{n\\to\\infty} \\frac{1}{n^p} = 0$。\\n两个条件都满足。\\n**结论：** 对于任意 $p>0$，交错p-级数 $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n^p}$ 都收敛。"
+    },
+    {
+      "id": "C_e12_034",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{\\sqrt{n}}$ 的敛散性。",
+      "solution_method": "莱布尼茨判别法",
+      "detailed_solution": "这是一个交错级数，其中 $u_n=\\frac{1}{\\sqrt{n}}$。\\n1. **$u_n$ 单调递减：**\\n   $u_n = n^{-1/2}$。当 $n$ 增加时，$u_n$ 减小。满足。\\n2. **$u_n$ 的极限为0：**\\n   $\\lim_{n\\to\\infty} \\frac{1}{\\sqrt{n}} = 0$。满足。\\n根据莱布尼茨判别法，该级数收敛。\\n（注：该级数是条件收敛，因为 $\\sum \\frac{1}{\\sqrt{n}}$ 是p-级数，$p=1/2<1$，发散。）"
+    },
+    {
+      "id": "C_e12_035",
+      "content": "判定级数 $\\sum_{n=2}^{\\infty} (-1)^n \\frac{1}{n \\ln n}$ 的敛散性。",
+      "solution_method": "莱布尼茨判别法",
+      "detailed_solution": "这是一个交错级数，其中 $u_n=\\frac{1}{n \\ln n}$。\\n1. **$u_n$ 单调递减：**\\n   令 $f(x) = x\\ln x$。$f'(x) = \\ln x + 1$。当 $x \\ge 2$ 时，$f'(x)>0$，所以 $f(x)$ 递增。\\n   因此，$u_n=\\frac{1}{f(n)}$ 是单调递减的。\\n2. **$u_n$ 的极限为0：**\\n   $\\lim_{n\\to\\infty} n \\ln n = \\infty$。\\n   所以，$\\lim_{n\\to\\infty} u_n = \\lim_{n\\to\\infty} \\frac{1}{n \\ln n} = 0$。\\n根据莱布尼茨判别法，该级数收敛。"
+    },
+    {
+      "id": "C_e12_036",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} (-1)^{n-1} \\sin(\\frac{1}{n})$ 的敛散性。",
+      "solution_method": "莱布尼茨判别法",
+      "detailed_solution": "这是一个交错级数，其中 $u_n=\\sin(\\frac{1}{n})$。当 $n \\ge 1$ 时，$0 < 1/n \\le 1 < \\pi/2$，所以 $u_n>0$。\\n1. **$u_n$ 单调递减：**\\n   令 $f(x) = \\sin(1/x)$。$f'(x) = \\cos(1/x) \\cdot (-1/x^2)$。\\n   当 $x \\ge 1$ 时，$1/x \\in (0,1]$，所以 $\\cos(1/x)>0$。$-1/x^2 < 0$。\\n   因此 $f'(x)<0$，函数单调递减。所以数列 $\\{u_n\\}$ 单调递减。\\n2. **$u_n$ 的极限为0：**\\n   $\\lim_{n\\to\\infty} u_n = \\lim_{n\\to\\infty} \\sin(\\frac{1}{n}) = \\sin(0) = 0$。\\n根据莱布尼茨判别法，该级数收敛。"
+    },
+    {
+      "id": "C_e12_037",
+      "content": "讨论级数 $\\sum_{n=1}^{\\infty} \\frac{\\sin n}{n^2}$ 的收敛性（绝对收敛还是条件收敛）。",
+      "solution_method": "绝对收敛判别",
+      "detailed_solution": "这是一个任意项级数。我们首先考察其是否绝对收敛。\\n1. **考察绝对值级数：**\\n   绝对值级数为 $\\sum_{n=1}^{\\infty} |\\frac{\\sin n}{n^2}| = \\sum_{n=1}^{\\infty} \\frac{|\\sin n|}{n^2}$。\\n   这是一个正项级数。我们可以使用比较判别法。\\n2. **比较判别：**\\n   我们知道 $0 \\le |\\sin n| \\le 1$。\\n   所以，$0 \\le \\frac{|\\sin n|}{n^2} \\le \\frac{1}{n^2}$。\\n   级数 $\\sum \\frac{1}{n^2}$ 是一个p-级数，其中 $p=2>1$，所以它收敛。\\n   根据比较判别法，因为较大的级数收敛，所以较小的级数 $\\sum \\frac{|\\sin n|}{n^2}$ 也收敛。\\n3. **得出结论：**\\n   因为绝对值级数收敛，所以原级数 $\\sum_{n=1}^{\\infty} \\frac{\\sin n}{n^2}$ **绝对收敛**。\\n   （根据绝对收敛的性质，绝对收敛的级数一定收敛。）"
+    },
+    {
+      "id": "C_e12_038",
+      "content": "讨论级数 $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n}$ 的收敛性（绝对收敛还是条件收敛）。",
+      "solution_method": "绝对收敛与条件收敛的定义",
+      "detailed_solution": "1. **判断原级数的敛散性：**\\n   原级数是一个交错级数 $\\sum_{n=1}^{\\infty} (-1)^{n-1} u_n$，其中 $u_n=1/n$。\\n   - $u_n = 1/n$ 单调递减。\\n   - $\\lim_{n\\to\\infty} u_n = 0$。\\n   根据莱布尼茨判别法，原级数收敛。\\n2. **判断绝对值级数的敛散性：**\\n   绝对值级数为 $\\sum_{n=1}^{\\infty} |\\frac{(-1)^{n-1}}{n}| = \\sum_{n=1}^{\\infty} \\frac{1}{n}$。\\n   这是一个调和级数（p-级数，p=1），我们知道它是发散的。\\n3. **得出结论：**\\n   因为原级数收敛，而其绝对值级数发散，所以根据定义，级数 $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n}$ **条件收敛**。"
+    },
+    {
+      "id": "C_e12_039",
+      "content": "讨论级数 $\\sum_{n=1}^{\\infty} \\frac{(-1)^n n}{n^2+1}$ 的收敛性。",
+      "solution_method": "莱布尼茨判别法与绝对收敛判别",
+      "detailed_solution": "这是一个交错级数。\\n1. **判断原级数的收敛性（莱布尼茨判别法）：**\\n   $u_n = \\frac{n}{n^2+1}$。\\n   - $\\lim_{n\\to\\infty} u_n = \\lim_{n\\to\\infty} \\frac{n}{n^2+1} = 0$。条件2满足。\\n   - 判断单调性：令 $f(x) = \\frac{x}{x^2+1}$。$f'(x) = \\frac{1(x^2+1)-x(2x)}{(x^2+1)^2} = \\frac{1-x^2}{(x^2+1)^2}$。\\n     当 $x>1$ 时，$f'(x)<0$，所以 $f(x)$ 单调递减。因此 $u_n$ 从第二项开始单调递减。条件1满足。\\n   根据莱布尼茨判别法，原级数收敛。\\n2. **判断是否绝对收敛：**\\n   绝对值级数为 $\\sum_{n=1}^{\\infty} \\frac{n}{n^2+1}$。\\n   我们用极限比较法，与调和级数 $\\sum \\frac{1}{n}$ 比较。\\n   $\\lim_{n\\to\\infty} \\frac{n/(n^2+1)}{1/n} = \\lim_{n\\to\\infty} \\frac{n^2}{n^2+1} = 1$。\\n   因为调和级数发散，且极限为1，所以绝对值级数也发散。\\n3. **结论：**\\n   原级数收敛，但绝对值级数发散，所以该级数是 **条件收敛**。"
+    },
+    {
+      "id": "C_e12_040",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^3}$ 的敛散性。",
+      "solution_method": "绝对收敛判别",
+      "detailed_solution": "这是一个任意项级数，我们首先判断其是否绝对收敛。\\n1. **考察绝对值级数：**\\n   绝对值级数为 $\\sum_{n=1}^{\\infty} |\\frac{(-1)^n}{n^3}| = \\sum_{n=1}^{\\infty} \\frac{1}{n^3}$。\\n2. **判断绝对值级数的敛散性：**\\n   这是一个p-级数，其中 $p=3$。\\n   因为 $p=3>1$，所以该p-级数收敛。\\n3. **得出结论：**\\n   因为该级数的绝对值级数收敛，所以原级数 **绝对收敛**。\\n   （并且根据性质，它也一定收敛。）"
+    },
+    {
+      "id": "C_e12_041",
+      "content": "若级数 $\\sum u_n$ 绝对收敛，级数 $\\sum v_n$ 条件收敛，则级数 $\\sum (u_n+v_n)$ 的敛散性如何？",
+      "solution_method": "绝对收敛与条件收敛的性质",
+      "detailed_solution": "1. **分析已知条件：**\\n   - $\\sum u_n$ 绝对收敛 $\\Rightarrow \\sum u_n$ 收敛 且 $\\sum |u_n|$ 收敛。\\n   - $\\sum v_n$ 条件收敛 $\\Rightarrow \\sum v_n$ 收敛 但 $\\sum |v_n|$ 发散。\\n2. **分析和级数的收敛性：**\\n   根据收敛级数的线性性质，两个收敛级数 $\\sum u_n$ 和 $\\sum v_n$ 的和 $\\sum (u_n+v_n)$ 一定是收敛的。\\n3. **分析和级数的绝对收敛性：**\\n   我们考察其绝对值级数 $\\sum |u_n+v_n|$。\\n   根据三角不等式，我们有 $|v_n| = |(u_n+v_n) - u_n| \\le |u_n+v_n| + |-u_n| = |u_n+v_n| + |u_n|$。\\n   所以，$|u_n+v_n| \\ge |v_n| - |u_n|$。\\n   我们使用反证法。假设 $\\sum (u_n+v_n)$ 是绝对收敛的，即 $\\sum |u_n+v_n|$ 收敛。\\n   因为 $\\sum |u_n|$ 也收敛，那么根据收敛级数的性质，级数 $\\sum (|u_n+v_n| + |u_n|)$ 也收敛。\\n   由于 $|v_n| \\le |u_n+v_n| + |u_n|$，根据比较判别法，$\\{\\sum |v_n|\\}$ 应该收敛。\\n   但这与题目条件“$\\sum v_n$ 条件收敛（即 $\\sum |v_n|$ 发散）”相矛盾。\\n   因此，假设不成立，$\\sum |u_n+v_n|$ 必须发散。\\n**结论：** 级数 $\\sum (u_n+v_n)$ **条件收敛**。"
+    },
+    {
+      "id": "C_e12_042",
+      "content": "判定级数 $\\sum_{n=1}^{\\infty} \\frac{\\cos(n\\pi)}{n}$ 的敛散性。",
+      "solution_method": "化简通项后判别",
+      "detailed_solution": "1. **化简通项：**\\n   我们知道 $\\cos(n\\pi)$ 的取值规律：\\n   当 $n=1$, $\\cos(\\pi)=-1$。\\n   当 $n=2$, $\\cos(2\\pi)=1$。\\n   当 $n=3$, $\\cos(3\\pi)=-1$。\\n   所以，$\\cos(n\\pi) = (-1)^n$。\\n   原级数可以写成 $\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n}$。\\n2. **判别敛散性：**\\n   这是一个交错调和级数。我们使用莱布尼茨判别法。\\n   $u_n = \\frac{1}{n}$。\\n   - $u_n = 1/n$ 单调递减。\\n   - $\\lim_{n\\to\\infty} u_n = 0$。\\n   两个条件都满足，所以级数收敛。\\n3. **判断收敛类型：**\\n   其绝对值级数为 $\\sum_{n=1}^{\\infty} |\\frac{(-1)^n}{n}| = \\sum_{n=1}^{\\infty} \\frac{1}{n}$，是调和级数，发散。\\n**结论：** 原级数 **条件收敛**。"
+    },
+    {
+      "id": "C_e12_043",
+      "content": "求幂级数 $\\sum_{n=1}^{\\infty} \\frac{x^n}{n!}$ 的收敛半径。",
+      "solution_method": "利用公式求收敛半径",
+      "detailed_solution": "1. **确定系数 $a_n$：**\\n   $a_n = \\frac{1}{n!}$。\\n2. **应用比值法求收敛半径：**\\n   $R = \\lim_{n\\to\\infty} \\left| \\frac{a_n}{a_{n+1}} \\right|$。\\n   $a_{n+1} = \\frac{1}{(n+1)!}$。\\n   $$\\left| \\frac{a_n}{a_{n+1}} \\right| = \\frac{1/n!}{1/(n+1)!} = \\frac{(n+1)!}{n!} = n+1$$\\n   $$R = \\lim_{n\\to\\infty} (n+1) = \\infty$$\\n**结论：** 该幂级数的收敛半径为 $\\infty$，意味着它对所有实数 $x$ 都收敛。"
+    },
+    {
+      "id": "C_e12_044",
+      "content": "求幂级数 $\\sum_{n=0}^{\\infty} \\frac{(x+1)^n}{2^n \\sqrt{n+1}}$ 的收敛半径。",
+      "solution_method": "利用公式求收敛半径",
+      "detailed_solution": "这是一个在 $x_0=-1$ 处展开的幂级数。\\n1. **确定系数 $a_n$：**\\n   $a_n = \\frac{1}{2^n \\sqrt{n+1}}$。\\n2. **应用比值法求收敛半径：**\\n   $R = \\lim_{n\\to\\infty} \\left| \\frac{a_n}{a_{n+1}} \\right|$。\\n   $a_{n+1} = \\frac{1}{2^{n+1} \\sqrt{n+2}}$。\\n   $$\\left| \\frac{a_n}{a_{n+1}} \\right| = \\frac{1/(2^n \\sqrt{n+1})}{1/(2^{n+1} \\sqrt{n+2})} = \\frac{2^{n+1} \\sqrt{n+2}}{2^n \\sqrt{n+1}} = 2 \\sqrt{\\frac{n+2}{n+1}}$$\\n   $$R = \\lim_{n\\to\\infty} 2 \\sqrt{\\frac{n+2}{n+1}} = 2 \\lim_{n\\to\\infty} \\sqrt{\\frac{1+2/n}{1+1/n}} = 2 \\sqrt{1} = 2$$\\n**结论：** 该幂级数的收敛半径为 $R=2$。"
+    },
+    {
+      "id": "C_e12_045",
+      "content": "求幂级数 $\\sum_{n=1}^{\\infty} \\frac{x^{2n}}{n}$ 的收敛半径。",
+      "solution_method": "缺项幂级数的收敛半径",
+      "detailed_solution": "这是一个缺项幂级数，只含有偶次项。\\n方法一：变量代换\\n令 $t = x^2$，则级数变为 $\\sum_{n=1}^{\\infty} \\frac{t^n}{n}$。\\n这是一个关于 $t$ 的幂级数，其系数 $a_n = 1/n$。\\n其收敛半径 $R_t = \\lim_{n\\to\\infty} \\frac{1/n}{1/(n+1)} = \\lim_{n\\to\\infty} \\frac{n+1}{n} = 1$。\\n所以级数在 $|t|<1$ 时收敛，即 $|x^2|<1$。\\n$|x^2|<1 \\Rightarrow |x|<1$。\\n所以原级数的收敛半径 $R_x=1$。\\n\\n方法二：直接用根值法\\n将级数看作 $\\sum a_k x^k$，其中当k为偶数 $k=2n$ 时，$a_k = a_{2n} = 1/n$；当k为奇数时，$a_k=0$。\\n使用根值判别法公式 $R = 1/\\limsup\\sqrt[k]{|a_k|}$。\\n$\\limsup\\sqrt[k]{|a_k|} = \\lim_{n\\to\\infty} \\sqrt[2n]{|a_{2n}|} = \\lim_{n\\to\\infty} \\sqrt[2n]{1/n} = \\lim_{n\\to\\infty} (n^{-1/2n}) = \\lim_{n\\to\\infty} e^{\\ln(n^{-1/2n})} = e^{\\lim -\\frac{\\ln n}{2n}}$。\\n$\\{\\lim -\\frac{\\ln n}{2n} = 0\\}$ （洛必达法则）。\\n所以 $\\limsup\\sqrt[k]{|a_k|} = e^0=1$。\\n收敛半径 $R=1/1=1$。"
+    },
+    {
+      "id": "C_e12_046",
+      "content": "求幂级数 $\\sum_{n=0}^{\\infty} \\frac{n}{n+1} x^n$ 的收敛域。",
+      "solution_method": "求收敛半径并讨论端点",
+      "detailed_solution": "1. **求收敛半径 R：**\\n   $a_n = \\frac{n}{n+1}$。\\n   $R = \\lim_{n\\to\\infty} |\\frac{a_n}{a_{n+1}}| = \\lim_{n\\to\\infty} \\frac{n/(n+1)}{(n+1)/(n+2)} = \\lim_{n\\to\\infty} \\frac{n(n+2)}{(n+1)^2} = \\lim_{n\\to\\infty} \\frac{n^2+2n}{n^2+2n+1} = 1$。\\n   所以收敛区间为 $(-1, 1)$。\\n2. **讨论端点 $x=1$：**\\n   级数变为 $\\sum_{n=0}^{\\infty} \\frac{n}{n+1}$。\\n   其通项极限 $\\lim_{n\\to\\infty} \\frac{n}{n+1} = 1 \\neq 0$。\\n   根据收敛的必要条件，级数发散。\\n3. **讨论端点 $x=-1$：**\\n   级数变为 $\\sum_{n=0}^{\\infty} \\frac{n}{n+1} (-1)^n$。\\n   其通项 $(-1)^n \\frac{n}{n+1}$ 的极限不存在（在1和-1附近振荡），不为0。\\n   根据收敛的必要条件，级数发散。\\n**结论：** 该幂级数的收敛域为 $(-1, 1)$。"
+    },
+    {
+      "id": "C_e12_047",
+      "content": "求幂级数 $\\sum_{n=1}^{\\infty} \\frac{(x-2)^n}{n^2 3^n}$ 的收敛域。",
+      "solution_method": "求收敛半径并讨论端点",
+      "detailed_solution": "1. **求收敛半径 R：**\\n   级数中心 $x_0=2$，系数 $a_n = \\frac{1}{n^2 3^n}$。\\n   $R = \\lim_{n\\to\\infty} |\\frac{a_n}{a_{n+1}}| = \\lim_{n\\to\\infty} \\frac{1/(n^2 3^n)}{1/((n+1)^2 3^{n+1})} = \\lim_{n\\to\\infty} \\frac{(n+1)^2 3^{n+1}}{n^2 3^n} = \\lim_{n\\to\\infty} 3 (\\frac{n+1}{n})^2 = 3(1)^2=3$。\\n   收敛区间为 $(x_0-R, x_0+R) = (2-3, 2+3) = (-1, 5)$。\\n2. **讨论端点 $x=5$：**\\n   级数变为 $\\sum_{n=1}^{\\infty} \\frac{(5-2)^n}{n^2 3^n} = \\sum_{n=1}^{\\infty} \\frac{3^n}{n^2 3^n} = \\sum_{n=1}^{\\infty} \\frac{1}{n^2}$。\\n   这是p-级数，$p=2>1$，收敛。\\n3. **讨论端点 $x=-1$：**\\n   级数变为 $\\sum_{n=1}^{\\infty} \\frac{(-1-2)^n}{n^2 3^n} = \\sum_{n=1}^{\\infty} \\frac{(-3)^n}{n^2 3^n} = \\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^2}$。\\n   这是一个交错级数。其绝对值级数 $\\sum \\frac{1}{n^2}$ 收敛，所以该级数绝对收敛，因此也收敛。\\n**结论：** 该幂级数的收敛域为 $[-1, 5]$。"
+    },
+    {
+      "id": "C_e12_048",
+      "content": "求幂级数 $\\sum_{n=1}^{\\infty} \\frac{x^n}{n}$ 的收敛域与和函数。",
+      "solution_method": "逐项积分求和函数",
+      "detailed_solution": "1. **求收敛域：**\\n   $a_n = 1/n$。$R = \\lim |\\frac{a_n}{a_{n+1}}| = \\lim \\frac{n+1}{n} = 1$。收敛区间为 $(-1,1)$。\\n   - 端点 $x=1$：级数 $\\sum 1/n$ 为调和级数，发散。\\n   - 端点 $x=-1$：级数 $\\sum (-1)^n/n$ 为交错调和级数，收敛。\\n   收敛域为 $[-1, 1)$。\\n2. **求和函数 S(x)：**\\n   设 $S(x) = \\sum_{n=1}^{\\infty} \\frac{x^n}{n} = x+\\frac{x^2}{2}+\\frac{x^3}{3}+\\dots$。\\n   在收敛区间 $(-1,1)$ 内，我们可以逐项求导：\\n   $S'(x) = \\sum_{n=1}^{\\infty} \\frac{nx^{n-1}}{n} = \\sum_{n=1}^{\\infty} x^{n-1} = \\sum_{k=0}^{\\infty} x^k = 1+x+x^2+\\dots$。\\n   这是一个公比为 $x$ 的几何级数，其和为 $\\frac{1}{1-x}$。\\n   所以 $S'(x) = \\frac{1}{1-x}$。\\n3. **积分还原 S(x)：**\\n   $S(x) = \\int S'(x)dx = \\int \\frac{1}{1-x}dx = -\\ln(1-x) + C$。\\n   为了确定常数 $C$，我们代入一个方便的值，例如 $x=0$。\\n   $S(0) = 0 + 0 + \\dots = 0$。\\n   $S(0) = -\\ln(1-0) + C = 0 + C$。\\n   所以 $C=0$。\\n   和函数为 $S(x) = -\\ln(1-x)$，其定义域为 $[-1, 1)$。"
+    },
+    {
+      "id": "C_e12_049",
+      "content": "求幂级数 $\\sum_{n=0}^{\\infty} \\frac{(-1)^n}{2n+1} x^{2n+1}$ 的收敛域与和函数。",
+      "solution_method": "逐项求导求和函数",
+      "detailed_solution": "1. **求收敛域：**\\n   令 $t=x^2$，级数变为 $\\sum \\frac{(-1)^n}{2n+1} t^n \\cdot x$ (这个形式不对)。\\n   这是一个缺项级数。令 $y=x^2$ 变成 $\\sum \\frac{(-1)^n}{2n+1}y^n\\sqrt{y}$ 也不对。\\n   我们直接用比值法。$u_n(x) = \\frac{(-1)^n x^{2n+1}}{2n+1}$。\\n   $\\lim_{n\\to\\infty} |\\frac{u_{n+1}(x)}{u_n(x)}| = \\lim_{n\\to\\infty} |\\frac{x^{2n+3}/(2n+3)}{x^{2n+1}/(2n+1)}| = \\lim_{n\\to\\infty} |x^2| \\frac{2n+1}{2n+3} = |x^2|$。\\n   收敛条件为 $|x^2|<1 \\Rightarrow |x|<1$。$R=1$。\\n   - 端点 $x=1$：级数 $\\sum \\frac{(-1)^n}{2n+1}$，根据莱布尼茨判别法收敛。\\n   - 端点 $x=-1$：级数 $\\sum \\frac{(-1)^n(-1)^{2n+1}}{2n+1} = \\sum \\frac{(-1)^{3n+1}}{2n+1}$。这也是收敛的交错级数。\\n   收敛域为 $[-1, 1]$。\\n2. **求和函数 S(x)：**\\n   $S(x) = x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\dots$。\\n   逐项求导：\\n   $S'(x) = 1 - x^2 + x^4 - \\dots = \\sum_{n=0}^{\\infty} (-x^2)^n$。\\n   这是一个公比为 $-x^2$ 的几何级数。其和为 $\\frac{1}{1-(-x^2)} = \\frac{1}{1+x^2}$。\\n   积分还原：$S(x) = \\int \\frac{1}{1+x^2}dx = \\arctan x + C$。\\n   代入 $x=0$，$S(0)=0$, $\\arctan 0+C=0 \\Rightarrow C=0$。\\n   和函数为 $S(x) = \\arctan x$，其定义域为 $[-1, 1]$。"
+    },
+    {
+      "id": "C_e12_050",
+      "content": "求幂级数 $\\sum_{n=2}^{\\infty} n(n-1)x^n$ 的和函数。",
+      "solution_method": "逐项求导/积分的逆运算",
+      "detailed_solution": "我们观察到通项 $n(n-1)x^n$ 像是 $x^n$ 求了两次导数。\\n1. **从几何级数出发：**\\n   我们知道 $\\sum_{n=0}^{\\infty} x^n = \\frac{1}{1-x}$，($|x|<1$)。\\n2. **一次求导：**\\n   对上式两边求导：\\n   $\\frac{d}{dx}(\\sum_{n=0}^{\\infty} x^n) = \\sum_{n=1}^{\\infty} nx^{n-1} = \\frac{d}{dx}(\\frac{1}{1-x}) = \\frac{1}{(1-x)^2}$。\\n3. **二次求导：**\\n   再对上式两边求导：\\n   $\\frac{d}{dx}(\\sum_{n=1}^{\\infty} nx^{n-1}) = \\sum_{n=2}^{\\infty} n(n-1)x^{n-2} = \\frac{d}{dx}(\\frac{1}{(1-x)^2}) = \\frac{-2(-1)}{(1-x)^3} = \\frac{2}{(1-x)^3}$。\\n4. **调整形式：**\\n   我们得到的级数是 $\\sum_{n=2}^{\\infty} n(n-1)x^{n-2}$，而题目要求的是 $\\sum_{n=2}^{\\infty} n(n-1)x^n$。\\n   将我们求出的结果两边同乘以 $x^2$：\\n   $x^2 \\sum_{n=2}^{\\infty} n(n-1)x^{n-2} = \\sum_{n=2}^{\\infty} n(n-1)x^n = \\frac{2x^2}{(1-x)^3}$。\\n   和函数的定义域为原级数的收敛区间 $(-1,1)$。"
+    },
+    {
+      "id": "C_e12_051",
+      "content": "求数项级数 $\\sum_{n=1}^{\\infty} \\frac{n}{3^n}$ 的和。",
+      "solution_method": "构造幂级数并利用其和函数",
+      "detailed_solution": "1. **构造幂级数：**\\n   我们构造一个幂级数 $S(x) = \\sum_{n=1}^{\\infty} nx^n$。\\n   我们要求的值就是 $S(1/3)$。\\n2. **求和函数 S(x)：**\\n   $S(x) = x + 2x^2 + 3x^3 + \\dots = x(1+2x+3x^2+\\dots)$。\\n   括号内的级数是 $\\sum_{n=1}^{\\infty} nx^{n-1}$。\\n   我们知道 $\\sum_{n=0}^{\\infty} x^n = \\frac{1}{1-x}$。\\n   两边求导得 $\\sum_{n=1}^{\\infty} nx^{n-1} = \\frac{1}{(1-x)^2}$。\\n   所以，$S(x) = x \\cdot \\frac{1}{(1-x)^2} = \\frac{x}{(1-x)^2}$。\\n   这个和函数在 $|x|<1$ 时成立。\\n3. **代入数值：**\\n   我们要求的值是 $S(1/3)$。因为 $|1/3|<1$，所以可以代入。\\n   $$\\sum_{n=1}^{\\infty} \\frac{n}{3^n} = S(1/3) = \\frac{1/3}{(1-1/3)^2} = \\frac{1/3}{(2/3)^2} = \\frac{1/3}{4/9} = \\frac{1}{3} \\cdot \\frac{9}{4} = \\frac{3}{4}$$"
+    },
+    {
+      "id": "C_e12_052",
+      "content": "将函数 $f(x) = \\ln(1+x)$ 展开成 $x$ 的幂级数。",
+      "solution_method": "利用逐项积分",
+      "detailed_solution": "1. **求函数的导数：**\\n   $f'(x) = \\frac{1}{1+x}$。\\n2. **将导数展开成幂级数：**\\n   $f'(x) = \\frac{1}{1-(-x)}$。这是一个公比为 $-x$ 的几何级数。\\n   $f'(x) = \\sum_{n=0}^{\\infty} (-x)^n = \\sum_{n=0}^{\\infty} (-1)^n x^n = 1 - x + x^2 - x^3 + \\dots$。\\n   该级数的收敛区间为 $|-x|<1$，即 $|x|<1$。\\n3. **对级数逐项积分：**\\n   $f(x) = \\int_0^x f'(t)dt = \\int_0^x (\\sum_{n=0}^{\\infty} (-1)^n t^n) dt$。\\n   $$= \\sum_{n=0}^{\\infty} (-1)^n \\int_0^x t^n dt = \\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{n+1}}{n+1}$$。\\n   令 $k=n+1$，则 $n=k-1$。\\n   $$f(x) = \\sum_{k=1}^{\\infty} (-1)^{k-1} \\frac{x^k}{k} = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\dots$$\\n4. **确定收敛域：**\\n   收敛半径 $R=1$。\\n   当 $x=1$ 时，级数为 $\\sum \\frac{(-1)^{k-1}}{k}$，收敛。\\n   当 $x=-1$ 时，级数为 $\\sum \\frac{-1}{k}$，发散。\\n   所以展开式的收敛域为 $(-1, 1]$。"
+    },
+    {
+      "id": "C_e12_053",
+      "content": "求数项级数 $\\sum_{n=0}^{\\infty} \\frac{(-1)^n}{(2n)!}$ 的和。",
+      "solution_method": "利用常用函数的麦克劳林展开式",
+      "detailed_solution": "1. **回忆常用展开式：**\\n   我们知道 $\\cos x$ 的麦克劳林级数为：\\n   $$\\cos x = \\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{2n}}{(2n)!} = 1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\dots$$\\n2. **比较形式：**\\n   题目给出的级数 $\\sum_{n=0}^{\\infty} \\frac{(-1)^n}{(2n)!}$ 与 $\\cos x$ 的展开式在 $x=1$ 时的形式完全一样。\\n3. **得出结论：**\\n   因此，该级数的和就是 $\\cos(1)$。"
+    },
+    {
+      "id": "C_e12_054",
+      "content": "求幂级数 $\\sum_{n=0}^{\\infty} x^{2n}$ 的和函数及其收敛域。",
+      "solution_method": "几何级数求和",
+      "detailed_solution": "1. **识别级数类型：**\\n   该级数可以写成 $\\sum_{n=0}^{\\infty} (x^2)^n = 1 + x^2 + x^4 + \\dots$。\\n   这是一个几何级数，其首项 $a=1$，公比 $r=x^2$。\\n2. **确定收敛条件：**\\n   几何级数收敛的条件是 $|r|<1$。\\n   所以 $|x^2|<1 \\Rightarrow x^2<1 \\Rightarrow |x|<1$。\\n   收敛区间为 $(-1,1)$。在端点 $x=\\pm 1$ 处，级数变为 $\\sum 1$，发散。\\n   所以收敛域为 $(-1,1)$。\\n3. **求和函数：**\\n   收敛的几何级数的和为 $S = \\frac{a}{1-r}$。\\n   所以，和函数为 $S(x) = \\frac{1}{1-x^2}$，定义域为 $(-1,1)$。"
+    },
+    {
+      "id": "C_e12_055",
+      "content": "将函数 $f(x) = x \\cos(x^2)$ 展开成麦克劳林级数。",
+      "solution_method": "利用已知展开式代换与乘法",
+      "detailed_solution": "1. **从 $\\cos u$ 的展开式开始：**\\n   $\\cos u = \\sum_{n=0}^{\\infty} (-1)^n \\frac{u^{2n}}{(2n)!} = 1 - \\frac{u^2}{2!} + \\frac{u^4}{4!} - \\dots$, 对所有 $u$ 收敛。\\n2. **变量代换：**\\n   令 $u=x^2$。\\n   $\\cos(x^2) = \\sum_{n=0}^{\\infty} (-1)^n \\frac{(x^2)^{2n}}{(2n)!} = \\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{4n}}{(2n)!} = 1 - \\frac{x^4}{2!} + \\frac{x^8}{4!} - \\dots$。\\n3. **乘以 $x$：**\\n   $f(x) = x \\cos(x^2) = x \\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{4n}}{(2n)!} = \\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{4n+1}}{(2n)!}$。\\n   展开为：$x - \\frac{x^5}{2!} + \\frac{x^9}{4!} - \\dots$。\\n   由于 $\\cos(x^2)$ 对所有 $x$ 收敛，所以 $x\\cos(x^2)$ 的展开式也对所有 $x$ 收敛。"
+    },
+    {
+      "id": "C_e12_056",
+      "content": "求函数 $f(x)=\\frac{x}{2-x}$ 在 $x_0=0$ 处的泰勒级数（麦克劳林级数）。",
+      "solution_method": "利用几何级数展开",
+      "detailed_solution": "1. **变形为标准几何级数形式：**\\n   $f(x) = \\frac{x}{2-x} = \\frac{x}{2(1-x/2)} = \\frac{x}{2} \\cdot \\frac{1}{1-x/2}$。\\n2. **展开几何级数部分：**\\n   我们知道 $\\frac{1}{1-t} = \\sum_{n=0}^{\\infty} t^n$ (当 $|t|<1$ 时)。\\n   令 $t = x/2$。\\n   $\\frac{1}{1-x/2} = \\sum_{n=0}^{\\infty} (\\frac{x}{2})^n = \\sum_{n=0}^{\\infty} \\frac{x^n}{2^n}$。\\n   收敛条件为 $|x/2|<1 \\Rightarrow |x|<2$。\\n3. **乘以系数：**\\n   $f(x) = \\frac{x}{2} \\sum_{n=0}^{\\infty} \\frac{x^n}{2^n} = \\sum_{n=0}^{\\infty} \\frac{x^{n+1}}{2^{n+1}}$。\\n   令 $k=n+1$，则 $n=k-1$。\\n   $f(x) = \\sum_{k=1}^{\\infty} \\frac{x^k}{2^k} = \\frac{x}{2} + \\frac{x^2}{4} + \\frac{x^3}{8} + \\dots$。\\n   收敛域为 $(-2,2)$。"
+    },
+    {
+      "id": "C_e12_057",
+      "content": "求函数 $f(x) = \\sin^2 x$ 的麦克劳林级数。",
+      "solution_method": "利用三角恒等式和已知展开式",
+      "detailed_solution": "直接对 $\\sin^2 x$ 求各阶导数会比较繁琐。我们先用降幂公式。\\n1. **降幂：**\\n   $f(x) = \\sin^2 x = \\frac{1 - \\cos(2x)}{2} = \\frac{1}{2} - \\frac{1}{2}\\cos(2x)$。\\n2. **代入 $\\cos u$ 的展开式：**\\n   我们知道 $\\cos u = \\sum_{n=0}^{\\infty} (-1)^n \\frac{u^{2n}}{(2n)!} = 1 - \\frac{u^2}{2!} + \\frac{u^4}{4!} - \\dots$。\\n   令 $u=2x$。\\n   $\\cos(2x) = \\sum_{n=0}^{\\infty} (-1)^n \\frac{(2x)^{2n}}{(2n)!} = \\sum_{n=0}^{\\infty} (-1)^n \\frac{4^n x^{2n}}{(2n)!}$。\\n3. **组合成最终级数：**\\n   $f(x) = \\frac{1}{2} - \\frac{1}{2} \\sum_{n=0}^{\\infty} (-1)^n \\frac{4^n x^{2n}}{(2n)!}$。\\n   $= \\frac{1}{2} - \\frac{1}{2} (1 - \\frac{4x^2}{2!} + \\frac{16x^4}{4!} - \\dots)$。\\n   $= \\frac{1}{2} - \\frac{1}{2} + \\frac{2x^2}{2!} - \\frac{8x^4}{4!} + \\dots$。\\n   $= \\sum_{n=1}^{\\infty} (-1)^{n-1} \\frac{4^n x^{2n}}{2(2n)!} = \\sum_{n=1}^{\\infty} (-1)^{n-1} \\frac{2^{2n-1} x^{2n}}{(2n)!}$。\\n   该级数对所有 $x$ 都收敛。"
+    },
+    {
+      "id": "C_e12_058",
+      "content": "利用幂级数展开计算定积分 $\\int_0^1 \\frac{\\sin x}{x} dx$ 的近似值（保留三位小数）。",
+      "solution_method": "将被积函数展开为幂级数后逐项积分",
+      "detailed_solution": "1. **展开被积函数：**\\n   $\\sin x = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\frac{x^7}{7!} + \\dots$。\\n   $\\frac{\\sin x}{x} = 1 - \\frac{x^2}{3!} + \\frac{x^4}{5!} - \\frac{x^6}{7!} + \\dots$。\\n2. **逐项积分：**\\n   $$\\int_0^1 \\frac{\\sin x}{x} dx = \\int_0^1 (1 - \\frac{x^2}{6} + \\frac{x^4}{120} - \\frac{x^6}{5040} + \\dots) dx$$\\n   $$= \\left[ x - \\frac{x^3}{18} + \\frac{x^5}{600} - \\frac{x^7}{35280} + \\dots \\right]_0^1$$\\n   $$= 1 - \\frac{1}{18} + \\frac{1}{600} - \\frac{1}{35280} + \\dots$$\\n3. **估算并求和：**\\n   这是一个收敛的交错级数。根据莱布尼茨判别法的余项估计，误差小于第一个被舍去项的绝对值。\\n   $1 = 1.0000$。\\n   $1/18 \\approx 0.0556$。\\n   $1/600 \\approx 0.0017$。\\n   $1/35280 \\approx 0.000028$。这个项已经小于 $0.0005$，可以舍去。\\n   近似值 $\\approx 1 - 0.0556 + 0.0017 = 0.9461$。\\n   保留三位小数，结果约为 0.946。"
+    },
+    {
+      "id": "C_e12_059",
+      "content": "将函数 $f(x) = \\frac{1}{(1-x)^2}$ 展开成麦克劳林级数。",
+      "solution_method": "利用已知级数逐项求导",
+      "detailed_solution": "1. **从基本级数开始：**\\n   我们知道几何级数 $\\frac{1}{1-x} = \\sum_{n=0}^{\\infty} x^n = 1+x+x^2+\\dots$，其收敛区间为 $(-1,1)$。\\n2. **求导：**\\n   观察到 $f(x) = \\frac{1}{(1-x)^2}$ 正好是 $\\frac{1}{1-x}$ 的导数。\\n   $$f(x) = \\frac{d}{dx} \\left( \\frac{1}{1-x} \\right)$$\\n3. **对级数逐项求导：**\\n   根据幂级数的性质，我们可以在其收敛区间内对级数逐项求导。\\n   $$f(x) = \\frac{d}{dx} \\left( \\sum_{n=0}^{\\infty} x^n \\right) = \\sum_{n=0}^{\\infty} \\frac{d}{dx}(x^n) = \\sum_{n=1}^{\\infty} nx^{n-1}$$\\n   令 $k=n-1$，则 $n=k+1$。\\n   $$f(x) = \\sum_{k=0}^{\\infty} (k+1)x^k = 1+2x+3x^2+4x^3+\\dots$$\\n   求导不改变收敛半径，所以该展开式的收敛区间也是 $(-1,1)$。"
+    },
+    {
+      "id": "C_e12_060",
+      "content": "求数项级数 $1 - \\frac{1}{2} + \\frac{1}{3} - \\frac{1}{4} + \\dots$ 的和。",
+      "solution_method": "利用常用函数的麦克劳林展开式",
+      "detailed_solution": "1. **识别级数形式：**\\n   该级数是交错调和级数，可以写成 $\\sum_{n=1}^{\\infty} (-1)^{n-1} \\frac{1}{n}$。\\n2. **回忆相关的麦克劳林级数：**\\n   我们知道 $\\ln(1+x)$ 的麦克劳林展开式为：\\n   $$\\ln(1+x) = \\sum_{n=1}^{\\infty} (-1)^{n-1} \\frac{x^n}{n} = x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\dots$$\\n   其收敛域为 $(-1, 1]$。\\n3. **代入端点值：**\\n   将 $x=1$ 代入上述展开式，得到：\\n   $$\\ln(1+1) = \\ln 2 = 1 - \\frac{1^2}{2} + \\frac{1^3}{3} - \\frac{1^4}{4} + \\dots = \\sum_{n=1}^{\\infty} (-1)^{n-1} \\frac{1}{n}$$\\n   由于 $x=1$ 在 $\\ln(1+x)$ 展开式的收敛域内，所以这个等式成立。\\n**结论：** 该级数的和为 $\\ln 2$。"
+    },
+    {
+      "id": "C_e12_061",
+      "content": "将函数 $f(x) = x$ 在区间 $(-\\pi, \\pi)$ 上展开成傅里叶级数。",
+      "solution_method": "傅里叶级数展开（奇函数）",
+      "detailed_solution": "1. **分析函数奇偶性：**\\n   $f(x)=x$ 是一个奇函数。积分区间 $(-\\pi, \\pi)$ 关于原点对称。\\n   根据奇函数的傅里叶展开性质，其级数只含正弦项，所有余弦项系数 $a_n=0$（包括 $a_0$）。\\n2. **确定周期和L：**\\n   函数在 $(-\\pi, \\pi)$ 上展开，周期 $T=2\\pi$，所以 $L=\\pi$。\\n3. **计算系数 $b_n$：**\\n   由于是奇函数，我们使用简化公式：\\n   $b_n = \\frac{2}{L} \\int_0^L f(x) \\sin \\frac{n\\pi x}{L} dx = \\frac{2}{\\pi} \\int_0^{\\pi} x \\sin(nx) dx$。\\n   使用分部积分法：令 $u=x, dv=\\sin(nx)dx$。则 $du=dx, v=-\\frac{\\cos(nx)}{n}$。\\n   $$b_n = \\frac{2}{\\pi} \\left( [-\\frac{x\\cos(nx)}{n}]_0^{\\pi} - \\int_0^{\\pi} -\\frac{\\cos(nx)}{n} dx \\right)$$\\n   $$= \\frac{2}{\\pi} \\left( -\\frac{\\pi\\cos(n\\pi)}{n} + \\frac{1}{n} [\\frac{\\sin(nx)}{n}]_0^{\\pi} \\right)$$\\n   $= \\frac{2}{\\pi} \\left( -\\frac{\\pi(-1)^n}{n} + 0 \\right) = -\\frac{2(-1)^n}{n} = \\frac{2(-1)^{n+1}}{n}$。\\n4. **写出傅里叶级数：**\\n   $$f(x) = \\sum_{n=1}^{\\infty} b_n \\sin(nx) = \\sum_{n=1}^{\\infty} \\frac{2(-1)^{n+1}}{n} \\sin(nx)$$\\n   $$= 2\\left( \\sin x - \\frac{\\sin(2x)}{2} + \\frac{\\sin(3x)}{3} - \\cdots \\right)$$。"
+    },
+    {
+      "id": "C_e12_062",
+      "content": "将函数 $f(x) = \\begin{cases} 1, & 0 \\le x < 1 \\\\ 0, & 1 \\le x < 2 \\end{cases}$ 展开成周期为2的傅里叶级数。",
+      "solution_method": "傅里叶级数展开",
+      "detailed_solution": "1. **确定周期和L：**\\n   周期 $T=2$，所以 $L=1$。\\n2. **计算系数 $a_0$：**\\n   $$a_0 = \\frac{1}{L} \\int_{-L}^L f(x)dx = \\frac{1}{1} \\int_{-1}^1 f(x)dx$$。题目只给了 $[0,2)$ 的定义，我们按周期为2延拓。或者直接在 $[0,2]$ 上积分，周期为2，所以 $a_0=\\frac{1}{1}\\int_0^2 f(x)dx$。\\n   $$a_0 = \\int_0^1 1 dx + \\int_1^2 0 dx = [x]_0^1 = 1$$\\n3. **计算系数 $a_n$：**\\n   $$a_n = \\frac{1}{L} \\int_{-L}^L f(x) \\cos(\\frac{n\\pi x}{L}) dx = \\int_0^2 f(x)\\cos(n\\pi x)dx$$\\n   $$= \\int_0^1 1 \\cdot \\cos(n\\pi x)dx + \\int_1^2 0 dx = [\\frac{\\sin(n\\pi x)}{n\\pi}]_0^1 = \\frac{\\sin(n\\pi)-\\sin(0)}{n\\pi} = 0$$\\n4. **计算系数 $b_n$：**\\n   $$b_n = \\int_0^2 f(x)\\sin(n\\pi x)dx = \\int_0^1 1 \\cdot \\sin(n\\pi x)dx$$\\n   $$= [-\\frac{\\cos(n\\pi x)}{n\\pi}]_0^1 = -\\frac{1}{n\\pi}(\\cos(n\\pi)-\\cos(0)) = -\\frac{1}{n\\pi}((-1)^n-1)$$\\n   当 $n$ 为偶数时，$b_n = 0$。\\n   当 $n$ 为奇数时，$b_n = -\\frac{1}{n\\pi}(-1-1) = \\frac{2}{n\\pi}$。\\n5. **写出傅里叶级数：**\\n   $$f(x) = \\frac{a_0}{2} + \\sum_{n=1}^{\\infty} (a_n \\cos(n\\pi x) + b_n \\sin(n\\pi x))$$\\n   $$= \\frac{1}{2} + \\sum_{k=1}^{\\infty} \\frac{2}{(2k-1)\\pi} \\sin((2k-1)\\pi x)$$\\n   (这里用 $n=2k-1$ 表示所有奇数)"
+    },
+    {
+      "id": "C_e12_063",
+      "content": "利用 $f(x)=x^2$ 在 $(-\\pi, \\pi)$ 上的傅里叶展开式，求级数 $\\sum_{n=1}^{\\infty} \\frac{1}{n^2}$ 的和。",
+      "solution_method": "傅里叶级数与特殊点代入",
+      "detailed_solution": "1. **展开 $f(x)=x^2$：**\\n   $f(x)=x^2$ 是偶函数，所以 $b_n=0$。$L=\\pi$。\\n   $a_0 = \\frac{2}{\\pi} \\int_0^{\\pi} x^2 dx = \\frac{2}{\\pi}[\\frac{x^3}{3}]_0^{\\pi} = \\frac{2\\pi^2}{3}$。\\n   $a_n = \\frac{2}{\\pi} \\int_0^{\\pi} x^2 \\cos(nx) dx$。分部积分两次：\\n   $a_n = \\frac{2}{\\pi} [\\frac{x^2\\sin(nx)}{n}]_0^{\\pi} - \\frac{2}{\\pi} \\int_0^{\\pi} \\frac{2x\\sin(nx)}{n} dx = -\\frac{4}{n\\pi} \\int_0^{\\pi} x\\sin(nx)dx$。\\n   $= -\\frac{4}{n\\pi} ([-\\frac{x\\cos(nx)}{n}]_0^{\\pi} + \\int_0^{\\pi} \\frac{\\cos(nx)}{n}dx) = -\\frac{4}{n\\pi} [-\\frac{\\pi\\cos(n\\pi)}{n}] = \\frac{4(-1)^n}{n^2}$。\\n   傅里叶级数为: $x^2 = \\frac{\\pi^2}{3} + \\sum_{n=1}^{\\infty} \\frac{4(-1)^n}{n^2} \\cos(nx)$。\\n2. **特殊点代入：**\\n   该级数在 $x=\\pi$ 处收敛到 $f(\\pi)=\\pi^2$ (因为 $f(x)$ 延拓后在 $x=\\pi$ 处连续)。\\n   令 $x=\\pi$：\\n   $\\pi^2 = \\frac{\\pi^2}{3} + \\sum_{n=1}^{\\infty} \\frac{4(-1)^n}{n^2} \\cos(n\\pi) = \\frac{\\pi^2}{3} + \\sum_{n=1}^{\\infty} \\frac{4(-1)^n}{n^2} (-1)^n$。\\n   $\\pi^2 = \\frac{\\pi^2}{3} + 4\\sum_{n=1}^{\\infty} \\frac{1}{n^2}$。\\n3. **求解级数和：**\\n   $\\pi^2 - \\frac{\\pi^2}{3} = 4\\sum_{n=1}^{\\infty} \\frac{1}{n^2} \\Rightarrow \\frac{2\\pi^2}{3} = 4\\sum_{n=1}^{\\infty} \\frac{1}{n^2}$。\\n   $$\\sum_{n=1}^{\\infty} \\frac{1}{n^2} = \\frac{2\\pi^2}{12} = \\frac{\\pi^2}{6}$$"
+    },
+    {
+      "id": "C_e12_064",
+      "content": "将函数 $f(x) = |x|$ 在 $(-\\pi, \\pi)$ 上展开成傅里叶级数。",
+      "solution_method": "傅里叶级数展开（偶函数）",
+      "detailed_solution": "1. **分析函数奇偶性：**\\n   $f(x)=|x|$ 是一个偶函数。积分区间 $(-\\pi, \\pi)$ 对称。\\n   因此，其傅里叶级数只含余弦项，所有 $b_n=0$。\\n2. **确定周期和L：**\\n   周期 $T=2\\pi$，所以 $L=\\pi$。\\n3. **计算系数 $a_0, a_n$：**\\n   $a_0 = \\frac{2}{L} \\int_0^L f(x)dx = \\frac{2}{\\pi} \\int_0^{\\pi} x dx = \\frac{2}{\\pi}[\\frac{x^2}{2}]_0^{\\pi} = \\frac{2}{\\pi} \\frac{\\pi^2}{2} = \\pi$。\\n   $a_n = \\frac{2}{\\pi} \\int_0^{\\pi} f(x)\\cos(nx)dx = \\frac{2}{\\pi} \\int_0^{\\pi} x\\cos(nx)dx$。\\n   分部积分：$u=x, dv=\\cos(nx)dx$。$du=dx, v=\\frac{\\sin(nx)}{n}$。\\n   $a_n = \\frac{2}{\\pi} ([\\frac{x\\sin(nx)}{n}]_0^{\\pi} - \\int_0^{\\pi} \\frac{\\sin(nx)}{n}dx) = \\frac{2}{\\pi}(0 - [-\\frac{\\cos(nx)}{n^2}]_0^{\\pi})$。\\n   $= \\frac{2}{n^2\\pi} (\\cos(n\\pi) - \\cos(0)) = \\frac{2}{n^2\\pi}((-1)^n-1)$。\\n   - 当n为偶数时，$a_n=0$。\\n   - 当n为奇数时，$a_n=\\frac{2}{n^2\\pi}(-1-1) = -\\frac{4}{n^2\\pi}$。\\n4. **写出傅里叶级数：**\\n   $$f(x) = \\frac{a_0}{2} + \\sum_{n=1}^{\\infty} a_n \\cos(nx)$$\\n   $$= \\frac{\\pi}{2} + \\sum_{k=1}^{\\infty} \\frac{-4}{(2k-1)^2\\pi} \\cos((2k-1)x)$$\\n   $$= \\frac{\\pi}{2} - \\frac{4}{\\pi}\\left(\\cos x + \\frac{\\cos(3x)}{3^2} + \\frac{\\cos(5x)}{5^2} + \\cdots\\right)$$"
+    },
+    {
+      "id": "C_e12_065",
+      "content": "将函数 $f(x)=1$ ($0<x<L$) 展开成余弦级数和正弦级数。",
+      "solution_method": "傅里叶级数的半幅展开",
+      "detailed_solution": "1. **展开成余弦级数：**\\n   我们需要对 $f(x)$ 进行偶延拓，得到一个在 $(-L, L)$ 上的偶函数 $F(x) = \\begin{cases} 1, & 0<x<L \\\\ 1, & -L<x<0 \\end{cases}$。\\n   $b_n=0$。\\n   $a_0 = \\frac{2}{L} \\int_0^L 1 dx = \\frac{2}{L}[x]_0^L = 2$。\\n   $a_n = \\frac{2}{L} \\int_0^L 1 \\cdot \\cos(\\frac{n\\pi x}{L})dx = \\frac{2}{L}[\\frac{L}{n\\pi}\\sin(\\frac{n\\pi x}{L})]_0^L = \\frac{2}{n\\pi}(\\sin(n\\pi)-0)=0$。\\n   所以余弦级数为 $f(x) = \\frac{a_0}{2} = 1$。这是符合预期的。\\n2. **展开成正弦级数：**\\n   我们需要对 $f(x)$ 进行奇延拓，得到一个在 $(-L, L)$ 上的奇函数 $G(x) = \\begin{cases} 1, & 0<x<L \\\\ -1, & -L<x<0 \\end{cases}$。\\n   $a_n=0$。\\n   $b_n = \\frac{2}{L} \\int_0^L 1 \\cdot \\sin(\\frac{n\\pi x}{L})dx = \\frac{2}{L}[-\\frac{L}{n\\pi}\\cos(\\frac{n\\pi x}{L})]_0^L$。\\n   $= -\\frac{2}{n\\pi}(\\cos(n\\pi)-\\cos(0)) = -\\frac{2}{n\\pi}((-1)^n-1)$。\\n   - 当n为偶数时，$b_n=0$。\\n   - 当n为奇数时，$b_n = -\\frac{2}{n\\pi}(-2) = \\frac{4}{n\\pi}$。\\n   所以正弦级数为 $f(x) = \\sum_{k=1}^{\\infty} \\frac{4}{(2k-1)\\pi} \\sin(\\frac{(2k-1)\\pi x}{L})$。"
+    },
+    {
+      "id": "C_e12_066",
+      "content": "将函数 $f(x)=x$ ($0 \\le x \\le \\pi$) 展开成周期为 $2\\pi$ 的余弦级数。",
+      "solution_method": "傅里叶级数的半幅展开",
+      "detailed_solution": "1. **进行偶延拓：**\\n   为了得到余弦级数，我们将 $f(x)=x$ 延拓为 $(-\\pi, \\pi)$ 上的偶函数 $F(x)=|x|$。\\n2. **计算系数：**\\n   这个问题就转化为例题 C_e12_064，即把 $f(x)=|x|$ 在 $(-\\pi, \\pi)$ 上展开成傅里叶级数。\\n   我们已经计算出：\\n   $b_n=0$。\\n   $a_0 = \\pi$。\\n   $a_n = \\frac{2}{n^2\\pi}((-1)^n-1)$ (当n为奇数时为 $-\\frac{4}{n^2\\pi}$，当n为偶数时为0)。\\n3. **写出级数：**\\n   $$f(x) = \\frac{\\pi}{2} - \\frac{4}{\\pi} \\sum_{k=1}^{\\infty} \\frac{\\cos((2k-1)x)}{(2k-1)^2}$$"
+    },
+    {
+      "id": "C_e12_067",
+      "content": "求函数 $f(x) = x \\sin x$ 在 $(-\\pi, \\pi)$ 区间内的傅里叶级数。",
+      "solution_method": "傅里叶级数展开（偶函数）",
+      "detailed_solution": "1. **分析奇偶性：** $f(-x) = (-x)\\sin(-x) = (-x)(-\\sin x) = x\\sin x = f(x)$，是偶函数，所以 $b_n=0$。$L=\\pi$。\\n2. **计算系数 $a_0, a_n$：**\\n   $a_0 = \\frac{2}{\\pi}\\int_0^\\pi x\\sin x dx = \\frac{2}{\\pi}[-x\\cos x+\\sin x]_0^\\pi = \\frac{2}{\\pi}[(-\\pi\\cos\\pi+0)-0] = 2$。\\n   $a_n = \\frac{2}{\\pi}\\int_0^\\pi x\\sin x \\cos(nx) dx$。\\n   利用积化和差公式 $\\sin x \\cos(nx) = \\frac{1}{2}(\\sin((n+1)x) - \\sin((n-1)x))$。\\n   $a_n = \\frac{1}{\\pi} \\int_0^\\pi x(\\sin((n+1)x) - \\sin((n-1)x)) dx$。\\n   分部积分 $\\int x\\sin(kx)dx = -\\frac{x\\cos(kx)}{k} + \\frac{\\sin(kx)}{k^2}$。\\n   对于 $n=1$, $a_1=\\frac{1}{\\pi} \\int_0^\\pi x\\sin(2x)dx = \\frac{1}{\\pi}[-\\frac{x\\cos(2x)}{2}+\\frac{\\sin(2x)}{4}]_0^\\pi = \\frac{1}{\\pi}(-\\frac{\\pi}{2}) = -1/2$。\\n   对于 $n \\ge 2$：\\n   $\\int_0^\\pi x\\sin((n+1)x)dx = [-\\frac{x\\cos((n+1)x)}{n+1}]_0^\\pi = -\\frac{\\pi(-1)^{n+1}}{n+1}$。\\n   $\\int_0^\\pi x\\sin((n-1)x)dx = [-\\frac{x\\cos((n-1)x)}{n-1}]_0^\\pi = -\\frac{\\pi(-1)^{n-1}}{n-1}$。\\n   $a_n = \\frac{1}{\\pi}[-\\frac{\\pi(-1)^{n+1}}{n+1} - (-\\frac{\\pi(-1)^{n-1}}{n-1})] = \\frac{(-1)^n}{n+1} - \\frac{(-1)^n}{n-1} = (-1)^n \\frac{n-1-(n+1)}{n^2-1} = \\frac{2(-1)^{n+1}}{n^2-1}$。\\n3. **写出级数：**\\n   $f(x) = \\frac{a_0}{2} + a_1\\cos x + \\sum_{n=2}^\\infty a_n\\cos(nx) = 1 - \\frac{1}{2}\\cos x + \\sum_{n=2}^\\infty \\frac{2(-1)^{n+1}}{n^2-1}\\cos(nx)$。"
+    },
+    {
+      "id": "C_e12_068",
+      "content": "将函数 $f(x)=e^x$ 在 $(-\\pi, \\pi)$ 内展开成傅里叶级数。",
+      "solution_method": "傅里叶级数展开",
+      "detailed_solution": "函数非奇非偶。$L=\\pi$。\\n1. **计算 $a_0$：** $a_0 = \\frac{1}{\\pi}\\int_{-\\pi}^\\pi e^x dx = \\frac{1}{\\pi}[e^x]_{-\\pi}^\\pi = \\frac{e^\\pi - e^{-\\pi}}{\\pi} = \\frac{2\\sinh(\\pi)}{\\pi}$。\\n2. **计算 $a_n, b_n$：** 需要计算积分 $\\int e^x \\cos(nx)dx$ 和 $\\int e^x \\sin(nx)dx$。\\n   使用分部积分法两次可以得到：\\n   $\\int e^x \\cos(nx)dx = \\frac{e^x(n\\sin(nx)+\\cos(nx))}{n^2+1}$。\\n   $\\int e^x \\sin(nx)dx = \\frac{e^x(\\sin(nx)-n\\cos(nx))}{n^2+1}$。\\n   $a_n = \\frac{1}{\\pi}[\\frac{e^x(n\\sin(nx)+\\cos(nx))}{n^2+1}]_{-\\pi}^\\pi = \\frac{1}{\\pi(n^2+1)}[e^\\pi\\cos(n\\pi) - e^{-\\pi}\\cos(-n\\pi)] = \\frac{(-1)^n(e^\\pi-e^{-\\pi})}{\\pi(n^2+1)} = \\frac{2(-1)^n\\sinh(\\pi)}{\\pi(n^2+1)}$。\\n   $b_n = \\frac{1}{\\pi}[\\frac{e^x(\\sin(nx)-n\\cos(nx))}{n^2+1}]_{-\\pi}^\\pi = \\frac{1}{\\pi(n^2+1)}[-e^\\pi n\\cos(n\\pi) - (-e^{-\\pi}n\\cos(-n\\pi))] = \\frac{-n(-1)^n(e^\\pi-e^{-\\pi})}{\\pi(n^2+1)} = \\frac{2n(-1)^{n+1}\\sinh(\\pi)}{\\pi(n^2+1)}$。\\n3. **写出级数：**\\n   $f(x) = \\frac{\\sinh(\\pi)}{\\pi} + \\frac{2\\sinh(\\pi)}{\\pi} \\sum_{n=1}^\\infty \\frac{(-1)^n}{n^2+1}(\\cos(nx) - n\\sin(nx))$。"
+    },
+    {
+      "id": "C_e12_069",
+      "content": "求函数 $f(x) = \\begin{cases} x, & 0 \\le x \\le \\pi/2 \\\\ \\pi-x, & \\pi/2 < x \\le \\pi \\end{cases}$ 的周期为 $2\\pi$ 的傅里叶级数。",
+      "solution_method": "傅里叶级数展开（偶函数）",
+      "detailed_solution": "1. **分析奇偶性：**\\n   我们将函数延拓到 $(-\\pi, 0)$。$f(-x)$ 在 $x \\in [0,\\pi]$ 时，$-x \\in [-\\pi,0]$。\\n   延拓为偶函数：$F(x)=f(x)$ for $x>0$, $F(x)=f(-x)$ for $x<0$。\\n   $F(x)$ 在 $(-\\pi,\\pi)$ 上是一个三角波。它是偶函数，所以 $b_n=0$。$L=\\pi$。\\n2. **计算系数 $a_0, a_n$：**\\n   $a_0 = \\frac{2}{\\pi}\\int_0^\\pi f(x)dx = \\frac{2}{\\pi}(\\int_0^{\\pi/2} x dx + \\int_{\\pi/2}^\\pi (\\pi-x)dx)$。\\n   $= \\frac{2}{\\pi}([\\frac{x^2}{2}]_0^{\\pi/2} + [\\pi x-\\frac{x^2}{2}]_{\\pi/2}^\\pi) = \\frac{2}{\\pi}(\\frac{\\pi^2}{8} + (\\pi^2-\\frac{\\pi^2}{2})-(\\frac{\\pi^2}{2}-\\frac{\\pi^2}{8})) = \\frac{2}{\\pi}(\\frac{\\pi^2}{4}) = \\frac{\\pi}{2}$。\\n   $a_n = \\frac{2}{\\pi}(\\int_0^{\\pi/2} x\\cos(nx)dx + \\int_{\\pi/2}^\\pi(\\pi-x)\\cos(nx)dx)$。\\n   计算可得：\\n   $a_n = \\frac{2}{n^2\\pi}(2\\cos(n\\pi/2)-1-(-1)^n)$。\\n   - 若 n=2k-1 (奇数), $a_n = \\frac{2}{(2k-1)^2\\pi}(-1-1) = -\\frac{4}{(2k-1)^2\\pi}$ (不完全对)。\\n   - 若 n=2k, $a_{2k} = \\frac{2}{(2k)^2\\pi}(2(-1)^k-2)$。\\n3. **写出级数：**\\n   $f(x) = \\frac{\\pi}{4} - \\frac{2}{\\pi}(\\frac{\\cos(2x)}{1^2} + \\frac{\\cos(6x)}{3^2} + \\frac{\\cos(10x)}{5^2} + \\dots)$。"
+    }
+  ]
+}

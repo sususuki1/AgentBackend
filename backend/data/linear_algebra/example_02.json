@@ -1,0 +1,238 @@
+{
+  "examples": [
+    {
+      "id": "L_e02_001",
+      "content": "给定矩阵 $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\end{pmatrix}$ 和 $B = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$。请指出这两个矩阵的行数和列数，并说明哪个是方阵。",
+      "solution_method": "矩阵的基本概念",
+      "detailed_solution": "1. **对于矩阵A：**\\n   - 它有2行（横向的数串）。\\n   - 它有3列（纵向的数串）。\\n   - 因此，A是一个 2x3 矩阵。由于行数(2)不等于列数(3)，所以A不是方阵。\\n2. **对于矩阵B：**\\n   - 它有2行。\\n   - 它有2列。\\n   - 因此，B是一个 2x2 矩阵。由于行数(2)等于列数(2)，所以B是一个二阶方阵。特别地，B是二阶单位矩阵。\\n**结论：** A是2x3矩阵，B是2x2方阵。"
+    },
+    {
+      "id": "L_e02_002",
+      "content": "设矩阵 $A = \\begin{pmatrix} 1 & -2 \\\\ 3 & 0 \\end{pmatrix}$, $B = \\begin{pmatrix} 4 & 1 \\\\ 2 & -1 \\end{pmatrix}$。求 $3A-2B$。",
+      "solution_method": "矩阵的线性运算（数乘与加法）",
+      "detailed_solution": "矩阵的数乘和加法是对每个对应元素进行操作。\\n1. **计算数乘 3A：**\\n   $$ 3A = 3 \\begin{pmatrix} 1 & -2 \\\\ 3 & 0 \\end{pmatrix} = \\begin{pmatrix} 3 \\times 1 & 3 \\times (-2) \\\\ 3 \\times 3 & 3 \\times 0 \\end{pmatrix} = \\begin{pmatrix} 3 & -6 \\\\ 9 & 0 \\end{pmatrix} $$\\n2. **计算数乘 2B：**\\n   $$ 2B = 2 \\begin{pmatrix} 4 & 1 \\\\ 2 & -1 \\end{pmatrix} = \\begin{pmatrix} 2 \\times 4 & 2 \\times 1 \\\\ 2 \\times 2 & 2 \\times (-1) \\end{pmatrix} = \\begin{pmatrix} 8 & 2 \\\\ 4 & -2 \\end{pmatrix} $$\\n3. **计算矩阵减法 3A - 2B：**\\n   $$ 3A-2B = \\begin{pmatrix} 3 & -6 \\\\ 9 & 0 \\end{pmatrix} - \\begin{pmatrix} 8 & 2 \\\\ 4 & -2 \\end{pmatrix} = \\begin{pmatrix} 3-8 & -6-2 \\\\ 9-4 & 0-(-2) \\end{pmatrix} = \\begin{pmatrix} -5 & -8 \\\\ 5 & 2 \\end{pmatrix} $$\\n**结论：** $3A-2B = \\begin{pmatrix} -5 & -8 \\\\ 5 & 2 \\end{pmatrix}$。"
+    },
+    {
+      "id": "L_e02_003",
+      "content": "设 $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$, $B = \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix}$。计算AB和BA，并说明矩阵乘法是否满足交换律。",
+      "solution_method": "矩阵乘法",
+      "detailed_solution": "1. **计算 AB：**\\n   A是2x2矩阵，B是2x2矩阵，乘积AB也是2x2矩阵。\\n   $$ AB = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix} = \\begin{pmatrix} 1\\cdot1+1\\cdot1 & 1\\cdot0+1\\cdot1 \\\\ 0\\cdot1+1\\cdot1 & 0\\cdot0+1\\cdot1 \\end{pmatrix} = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix} $$\\n2. **计算 BA：**\\n   $$ BA = \\begin{pmatrix} 1 & 0 \\\\ 1 & 1 \\end{pmatrix} \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 1\\cdot1+0\\cdot0 & 1\\cdot1+0\\cdot1 \\\\ 1\\cdot1+1\\cdot0 & 1\\cdot1+1\\cdot1 \\end{pmatrix} = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix} $$\\n3. **比较并得出结论：**\\n   我们看到 $AB = \\begin{pmatrix} 2 & 1 \\\\ 1 & 1 \\end{pmatrix}$ 而 $BA = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix}$。\\n   由于 $AB \\ne BA$，这个例子表明矩阵乘法一般 **不满足** 交换律。"
+    },
+    {
+      "id": "L_e02_004",
+      "content": "设矩阵 $A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 3 \\end{pmatrix}$ 和多项式 $f(x)=x^2-4x+3$。求 $f(A)$。",
+      "solution_method": "矩阵多项式",
+      "detailed_solution": "求矩阵多项式 $f(A)$ 就是将矩阵A代入多项式表达式中，常数项3要写成 $3E$，其中E是单位矩阵。\\n$f(A) = A^2 - 4A + 3E$。\\n1. **计算 $A^2$：**\\n   $A^2 = A \\cdot A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 3 \\end{pmatrix} \\begin{pmatrix} 1 & 2 \\\\ 0 & 3 \\end{pmatrix} = \\begin{pmatrix} 1\\cdot1+2\\cdot0 & 1\\cdot2+2\\cdot3 \\\\ 0\\cdot1+3\\cdot0 & 0\\cdot2+3\\cdot3 \\end{pmatrix} = \\begin{pmatrix} 1 & 8 \\\\ 0 & 9 \\end{pmatrix}$。\\n2. **计算 $4A$：**\\n   $4A = 4 \\begin{pmatrix} 1 & 2 \\\\ 0 & 3 \\end{pmatrix} = \\begin{pmatrix} 4 & 8 \\\\ 0 & 12 \\end{pmatrix}$。\\n3. **计算 $3E$：**\\n   $3E = 3 \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 3 & 0 \\\\ 0 & 3 \\end{pmatrix}$。\\n4. **合并计算 $f(A)$：**\\n   $f(A) = A^2 - 4A + 3E = \\begin{pmatrix} 1 & 8 \\\\ 0 & 9 \\end{pmatrix} - \\begin{pmatrix} 4 & 8 \\\\ 0 & 12 \\end{pmatrix} + \\begin{pmatrix} 3 & 0 \\\\ 0 & 3 \\end{pmatrix}$。\\n   $f(A) = \\begin{pmatrix} 1-4+3 & 8-8+0 \\\\ 0-0+0 & 9-12+3 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix} = O$。\\n**结论：** $f(A)$ 是零矩阵。这说明矩阵A是其特征多项式的一个根（凯莱-哈密顿定理）。"
+    },
+    {
+      "id": "L_e02_005",
+      "content": "设 $A = \\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 2 & 3 \\\\ 1 & 3 & 6 \\end{pmatrix}$， $B = \\begin{pmatrix} -1 & -2 & -3 \\\\ 0 & 1 & 1 \\\\ 2 & 0 & -1 \\end{pmatrix}$。验证 $(AB)^T = B^T A^T$。",
+      "solution_method": "转置矩阵的性质",
+      "detailed_solution": "**1. 计算左边 $(AB)^T$：**\\n   - 先计算AB：\\n     $AB = \\begin{pmatrix} -1+0+2 & -2+1+0 & -3+1-1 \\\\ -1+0+6 & -2+2+0 & -3+2-3 \\\\ -1+0+12 & -2+3+0 & -3+3-6 \\end{pmatrix} = \\begin{pmatrix} 1 & -1 & -3 \\\\ 5 & 0 & -4 \\\\ 11 & 1 & -6 \\end{pmatrix}$。\\n   - 再计算转置：\\n     $(AB)^T = \\begin{pmatrix} 1 & 5 & 11 \\\\ -1 & 0 & 1 \\\\ -3 & -4 & -6 \\end{pmatrix}$。\\n**2. 计算右边 $B^T A^T$：**\\n   - 先分别计算转置：\\n     $B^T = \\begin{pmatrix} -1 & 0 & 2 \\\\ -2 & 1 & 0 \\\\ -3 & 1 & -1 \\end{pmatrix}$, $A^T = \\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 2 & 3 \\\\ 1 & 3 & 6 \\end{pmatrix}$ (A是对称矩阵, $A^T=A$)。\\n   - 再计算乘积 $B^T A^T$：\\n     $B^T A^T = B^T A = \\begin{pmatrix} -1 & 0 & 2 \\\\ -2 & 1 & 0 \\\\ -3 & 1 & -1 \\end{pmatrix} \\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 2 & 3 \\\\ 1 & 3 & 6 \\end{pmatrix}$。\\n     $B^T A^T = \\begin{pmatrix} -1+0+2 & -1+0+6 & -1+0+12 \\\\ -2+1+0 & -2+2+0 & -2+3+0 \\\\ -3+1-1 & -3+2-3 & -3+3-6 \\end{pmatrix} = \\begin{pmatrix} 1 & 5 & 11 \\\\ -1 & 0 & 1 \\\\ -3 & -4 & -6 \\end{pmatrix}$。\\n**3. 比较结果：**\\n   左边和右边的计算结果完全相同。\\n**结论：** 验证了 $(AB)^T = B^T A^T$ 这一重要性质。"
+    },
+    {
+      "id": "L_e02_006",
+      "content": "设 $A = \\begin{pmatrix} 1 & 0 & 2 \\\\ -1 & 1 & 0 \\\\ 0 & 1 & 1 \\end{pmatrix}$，求 $|A|$ 和 $|A^3|$。",
+      "solution_method": "方阵的行列式与幂",
+      "detailed_solution": "1. **计算 $|A|$：**\\n   使用对角线法则：\\n   $|A| = (1\\cdot1\\cdot1 + 0\\cdot0\\cdot0 + 2\\cdot(-1)\\cdot1) - (2\\cdot1\\cdot0 + 1\\cdot0\\cdot1 + 0\\cdot(-1)\\cdot1)$。\\n   $|A| = (1 + 0 - 2) - (0 + 0 + 0) = -1$。\\n2. **计算 $|A^3|$：**\\n   利用行列式乘法性质 $|BC|=|B||C|$。\\n   $|A^3| = |A \\cdot A \\cdot A| = |A| \\cdot |A| \\cdot |A| = |A|^3$。\\n   将 $|A|=-1$ 代入：\\n   $|A^3| = (-1)^3 = -1$。\\n**结论：** $|A|=-1$，$|A^3|=-1$。"
+    },
+    {
+      "id": "L_e02_007",
+      "content": "求矩阵 $A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$ 的n次幂 $A^n$。",
+      "solution_method": "矩阵的幂（归纳法）",
+      "detailed_solution": "我们通过计算前几次幂来寻找规律。\\n- $A^1 = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$。\\n- $A^2 = A \\cdot A = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 1 & 1+1 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$。\\n- $A^3 = A^2 \\cdot A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix} \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 1 & 1+2 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 1 & 3 \\\\ 0 & 1 \\end{pmatrix}$。\\n\\n**观察规律并归纳：**\\n我们发现 $A^n$ 的主对角线元素和左下角元素始终是1和0，而右上角元素等于幂次n。\\n我们猜测：$A^n = \\begin{pmatrix} 1 & n \\\\ 0 & 1 \\end{pmatrix}$。\\n\\n**用数学归纳法证明：**\\n1. **奠基：** 当n=1时，$\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$，公式成立。\\n2. **归纳假设：** 假设当n=k时公式成立，即 $A^k = \\begin{pmatrix} 1 & k \\\\ 0 & 1 \\end{pmatrix}$。\\n3. **递推：** 证明当n=k+1时公式也成立。\\n   $A^{k+1} = A^k \\cdot A = \\begin{pmatrix} 1 & k \\\\ 0 & 1 \\end{pmatrix} \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 1\\cdot1+k\\cdot0 & 1\\cdot1+k\\cdot1 \\\\ 0\\cdot1+1\\cdot0 & 0\\cdot1+1\\cdot1 \\end{pmatrix} = \\begin{pmatrix} 1 & k+1 \\\\ 0 & 1 \\end{pmatrix}$。\\n   结果符合n=k+1时的公式形式。\\n**结论：** 归纳成立，所以 $A^n = \\begin{pmatrix} 1 & n \\\\ 0 & 1 \\end{pmatrix}$。"
+    },
+    {
+      "id": "L_e02_008",
+      "content": "设 $A = \\begin{pmatrix} 2 & 1 \\\\ 5 & 3 \\end{pmatrix}$，求其逆矩阵 $A^{-1}$。",
+      "solution_method": "伴随矩阵法求逆矩阵",
+      "detailed_solution": "对于二阶矩阵 $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$，其逆矩阵有一个快速公式：$A^{-1} = \\frac{1}{ad-bc} \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$。这个公式本质上就是伴随矩阵法。\\n1. **计算行列式 $|A|$：**\\n   $|A| = 2 \\times 3 - 1 \\times 5 = 6 - 5 = 1$。\\n   因为 $|A| \\ne 0$，所以A可逆。\\n2. **套用公式（或求伴随矩阵）：**\\n   - 主对角线元素交换位置：3 和 2 交换。\\n   - 副对角线元素变号：1 变为 -1，5 变为 -5。\\n   伴随矩阵 $A^* = \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$。\\n3. **计算逆矩阵 $A^{-1} = \\frac{1}{|A|}A^*$：**\\n   $$ A^{-1} = \\frac{1}{1} \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix} = \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix} $$\\n**验证：**\\n$A A^{-1} = \\begin{pmatrix} 2 & 1 \\\\ 5 & 3 \\end{pmatrix} \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix} = \\begin{pmatrix} 6-5 & -2+2 \\\\ 15-15 & -5+6 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} = E$。\\n验证正确。\\n**结论：** $A^{-1} = \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$。"
+    },
+    {
+      "id": "L_e02_009",
+      "content": "判断矩阵 $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ 3 & 5 & 7 \\end{pmatrix}$ 是否可逆。",
+      "solution_method": "矩阵可逆的充分必要条件",
+      "detailed_solution": "矩阵A可逆的充分必要条件是其行列式 $|A| \\ne 0$。\\n1. **计算行列式 $|A|$：**\\n   $|A| = \\begin{vmatrix} 1 & 2 & 3 \\\\ 2 & 4 & 6 \\\\ 3 & 5 & 7 \\end{vmatrix}$。\\n   观察该行列式，我们可以发现其第一行和第二行成比例。\\n   第二行的每个元素都是第一行对应元素的2倍 ($r_2 = 2r_1$)。\\n2. **应用行列式性质：**\\n   根据行列式的性质4：若行列式中有两行（列）元素成比例，则此行列式等于0。\\n   因此，$|A| = 0$。\\n3. **得出结论：**\\n   由于 $|A|=0$，矩阵A是奇异矩阵，故 **不可逆**。\\n**结论：** 矩阵A不可逆。"
+    },
+    {
+      "id": "L_e02_010",
+      "content": "设 $A = \\begin{pmatrix} 1 & 2 & 0 \\\\ 2 & 5 & -1 \\\\ -1 & -2 & 1 \\end{pmatrix}$，求其逆矩阵 $A^{-1}$。",
+      "solution_method": "伴随矩阵法求逆矩阵",
+      "detailed_solution": "1. **计算行列式 $|A|$：**\\n   $|A| = (1\\cdot5\\cdot1 + 2\\cdot(-1)\\cdot(-1) + 0) - (0 + 2\\cdot(-2)\\cdot1 + 1\\cdot2\\cdot(-1))$。\\n   $|A| = (5+2) - (-4-2) = 7 - (-6) = 13$。\\n   因为 $|A| \\ne 0$，所以A可逆。\\n2. **计算所有元素的代数余子式 $A_{ij}$：**\\n   $A_{11} = (-1)^{1+1} \\begin{vmatrix} 5 & -1 \\\\ -2 & 1 \\end{vmatrix} = 5-2=3$。\\n   $A_{12} = (-1)^{1+2} \\begin{vmatrix} 2 & -1 \\\\ -1 & 1 \\end{vmatrix} = -(2-1)=-1$。\\n   $A_{13} = (-1)^{1+3} \\begin{vmatrix} 2 & 5 \\\\ -1 & -2 \\end{vmatrix} = -4 - (-5) = 1$。\\n   $A_{21} = (-1)^{2+1} \\begin{vmatrix} 2 & 0 \\\\ -2 & 1 \\end{vmatrix} = -(2-0) = -2$。\\n   $A_{22} = (-1)^{2+2} \\begin{vmatrix} 1 & 0 \\\\ -1 & 1 \\end{vmatrix} = 1-0=1$。\\n   $A_{23} = (-1)^{2+3} \\begin{vmatrix} 1 & 2 \\\\ -1 & -2 \\end{vmatrix} = -(-2 - (-2)) = 0$。\\n   $A_{31} = (-1)^{3+1} \\begin{vmatrix} 2 & 0 \\\\ 5 & -1 \\end{vmatrix} = -2-0=-2$。\\n   $A_{32} = (-1)^{3+2} \\begin{vmatrix} 1 & 0 \\\\ 2 & -1 \\end{vmatrix} = -(-1-0)=1$。\\n   $A_{33} = (-1)^{3+3} \\begin{vmatrix} 1 & 2 \\\\ 2 & 5 \\end{vmatrix} = 5-4=1$。\\n3. **写出伴随矩阵 $A^*$：**\\n   $A^*$ 是代数余子式矩阵的转置。\\n   $$ A^* = \\begin{pmatrix} A_{11} & A_{21} & A_{31} \\\\ A_{12} & A_{22} & A_{32} \\\\ A_{13} & A_{23} & A_{33} \\end{pmatrix} = \\begin{pmatrix} 3 & -2 & -2 \\\\ -1 & 1 & 1 \\\\ 1 & 0 & 1 \\end{pmatrix} $$\\n4. **计算逆矩阵 $A^{-1} = \\frac{1}{|A|}A^*$：**\\n   $$ A^{-1} = \\frac{1}{13} \\begin{pmatrix} 3 & -2 & -2 \\\\ -1 & 1 & 1 \\\\ 1 & 0 & 1 \\end{pmatrix} $$\\n**结论：** $A^{-1} = \\begin{pmatrix} 3/13 & -2/13 & -2/13 \\\\ -1/13 & 1/13 & 1/13 \\\\ 1/13 & 0 & 1/13 \\end{pmatrix}$。"
+    },
+    {
+      "id": "L_e02_011",
+      "content": "设A, B, C为同阶可逆方阵，解矩阵方程 $AXB=C$。",
+      "solution_method": "逆矩阵的性质",
+      "detailed_solution": "我们的目标是将X分离出来。这需要通过在方程两边乘以逆矩阵来实现。\\n1. **左乘 $A^{-1}$：**\\n   由于A是可逆的，存在 $A^{-1}$。在方程 $AXB=C$ 的两边 **同时左乘** $A^{-1}$。\\n   $A^{-1}(AXB) = A^{-1}C$。\\n   根据矩阵乘法结合律：$(A^{-1}A)XB = A^{-1}C$。\\n   因为 $A^{-1}A=E$ (单位矩阵) 且 $EX=X$，所以方程变为：\\n   $XB = A^{-1}C$。\\n2. **右乘 $B^{-1}$：**\\n   由于B是可逆的，存在 $B^{-1}$。在方程 $XB=A^{-1}C$ 的两边 **同时右乘** $B^{-1}$。\\n   $(XB)B^{-1} = (A^{-1}C)B^{-1}$。\\n   根据矩阵乘法结合律：$X(BB^{-1}) = A^{-1}CB^{-1}$。\\n   因为 $BB^{-1}=E$ 且 $XE=X$，所以方程变为：\\n   $X = A^{-1}CB^{-1}$。\\n**结论：** 矩阵方程的解为 $X = A^{-1}CB^{-1}$。注意，由于矩阵乘法不可交换，左乘和右乘的顺序至关重要。"
+    },
+    {
+      "id": "L_e02_012",
+      "content": "设n阶方阵A满足 $A^2 - 3A - 4E = O$，证明A可逆，并求其逆矩阵。",
+      "solution_method": "逆矩阵的定义与性质",
+      "detailed_solution": "1. **证明A可逆：**\\n   要证明A可逆，我们可以尝试从已知方程中构造出 $A^{-1}$，或者证明 $|A| \\ne 0$。\\n   - **构造法：**\\n     将方程变形：$A^2 - 3A = 4E$。\\n     从左边提出一个A因子：$A(A-3E) = 4E$。\\n     两边同除以4：$A \\frac{1}{4}(A-3E) = E$。\\n     根据逆矩阵的定义，如果能找到一个矩阵B使得 $AB=E$，那么A就是可逆的，且 $B=A^{-1}$。\\n     我们找到了 $B = \\frac{1}{4}(A-3E)$。因此，A是可逆的。\\n   - **行列式法：**\\n     如果 $|A|=0$，那么从 $A(A-3E)=4E$ 两边取行列式得到：\\n     $|A(A-3E)| = |4E|$。\\n     $|A||A-3E| = 4^n |E| = 4^n$。\\n     $0 \\cdot |A-3E| = 4^n \\implies 0 = 4^n$，这显然是矛盾的。\\n     所以假设 $|A|=0$ 不成立，因此 $|A| \\ne 0$，A可逆。\\n2. **求逆矩阵：**\\n   从第一步的构造法中，我们已经得到了 $A^{-1}$ 的表达式。\\n   $A^{-1} = \\frac{1}{4}(A-3E)$。\\n**结论：** 矩阵A可逆，其逆矩阵为 $A^{-1} = \\frac{1}{4}A - \\frac{3}{4}E$。"
+    },
+    {
+      "id": "L_e02_013",
+      "content": "利用初等行变换求矩阵 $A = \\begin{pmatrix} 1 & 2 & 3 \\\\ 2 & 2 & 1 \\\\ 3 & 4 & 3 \\end{pmatrix}$ 的逆矩阵。",
+      "solution_method": "初等变换法求逆矩阵",
+      "detailed_solution": "我们构造增广矩阵 $[A|E]$，并通过初等行变换将其化为 $[E|A^{-1}]$ 的形式。\\n$[A|E] = \\left[ \\begin{array}{ccc|ccc} 1 & 2 & 3 & 1 & 0 & 0 \\\\ 2 & 2 & 1 & 0 & 1 & 0 \\\\ 3 & 4 & 3 & 0 & 0 & 1 \\end{array} \\right]$。\\n\\n1. **将第一列主元下方化为0：**\\n   $r_2 - 2r_1$, $r_3 - 3r_1$。\\n   $\\left[ \\begin{array}{ccc|ccc} 1 & 2 & 3 & 1 & 0 & 0 \\\\ 0 & -2 & -5 & -2 & 1 & 0 \\\\ 0 & -2 & -6 & -3 & 0 & 1 \\end{array} \\right]$。\\n\\n2. **将第二列主元下方化为0：**\\n   $r_3 - r_2$。\\n   $\\left[ \\begin{array}{ccc|ccc} 1 & 2 & 3 & 1 & 0 & 0 \\\\ 0 & -2 & -5 & -2 & 1 & 0 \\\\ 0 & 0 & -1 & -1 & -1 & 1 \\end{array} \\right]$。\\n\\n3. **将左侧化为上三角矩阵（主元为1）：**\\n   $r_2 \\times (-1/2)$, $r_3 \\times (-1)$。\\n   $\\left[ \\begin{array}{ccc|ccc} 1 & 2 & 3 & 1 & 0 & 0 \\\\ 0 & 1 & 5/2 & 1 & -1/2 & 0 \\\\ 0 & 0 & 1 & 1 & 1 & -1 \\end{array} \\right]$。\\n\\n4. **将第三列主元上方化为0 (回代)：**\\n   $r_1 - 3r_3$, $r_2 - (5/2)r_3$。\\n   $\\left[ \\begin{array}{ccc|ccc} 1 & 2 & 0 & -2 & -3 & 3 \\\\ 0 & 1 & 0 & -3/2 & -3 & 5/2 \\\\ 0 & 0 & 1 & 1 & 1 & -1 \\end{array} \\right]$。\\n\\n5. **将第二列主元上方化为0：**\\n   $r_1 - 2r_2$。\\n   $\\left[ \\begin{array}{ccc|ccc} 1 & 0 & 0 & 1 & 3 & -2 \\\\ 0 & 1 & 0 & -3/2 & -3 & 5/2 \\\\ 0 & 0 & 1 & 1 & 1 & -1 \\end{array} \\right]$。\\n\\n左侧已经变为单位矩阵E，所以右侧就是 $A^{-1}$。\\n**结论：** $A^{-1} = \\begin{pmatrix} 1 & 3 & -2 \\\\ -3/2 & -3 & 5/2 \\\\ 1 & 1 & -1 \\end{pmatrix}$。"
+    },
+    {
+      "id": "L_e02_014",
+      "content": "设 $A = \\begin{pmatrix} 1 & 0 & 1 \\\\ 0 & 2 & 0 \\\\ 1 & 0 & 1 \\end{pmatrix}$, $B = \\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 9 \\end{pmatrix}$，求矩阵方程 $XA=B$ 的解X。",
+      "solution_method": "解矩阵方程",
+      "detailed_solution": "方程为 $XA=B$。为了解出X，我们需要在方程右边乘以 $A^{-1}$。\\n$X = BA^{-1}$。\\n1. **判断A是否可逆：**\\n   $|A| = \\begin{vmatrix} 1 & 0 & 1 \\\\ 0 & 2 & 0 \\\\ 1 & 0 & 1 \\end{vmatrix}$。\\n   由于第一行和第三行完全相同，所以 $|A|=0$。\\n2. **分析结论：**\\n   因为 $|A|=0$，所以矩阵A是奇异矩阵，其逆矩阵 $A^{-1}$ 不存在。\\n   在这种情况下，矩阵方程 $XA=B$ 可能有无穷多解，也可能无解。\\n   设 $X = \\begin{pmatrix} x_{11} & x_{12} & x_{13} \\\\ ... & ... & ... \\end{pmatrix}$。\\n   $XA = \\begin{pmatrix} ... & ... & ... \\end{pmatrix} \\begin{pmatrix} 1 & 0 & 1 \\\\ 0 & 2 & 0 \\\\ 1 & 0 & 1 \\end{pmatrix} = \\begin{pmatrix} x_{11}+x_{13} & 2x_{12} & x_{11}+x_{13} \\\\ ... & ... & ... \\end{pmatrix}$。\\n   可以看到XA的第一列和第三列总是相等的。\\n   而矩阵B的第一列是(1,4,7)，第三列是(3,6,9)，它们不相等。\\n   因此，不存在任何矩阵X使得 $XA=B$ 成立。\\n**结论：** 由于矩阵A不可逆，且通过分析发现方程的结构矛盾，该矩阵方程 **无解**。"
+    },
+    {
+      "id": "L_e02_015",
+      "content": "写出将矩阵A的第二行乘以-2加到第三行上的初等矩阵P，并验证 PA。",
+      "solution_method": "初等矩阵",
+      "detailed_solution": "设A是3x3矩阵。我们要进行的行变换是 $r_3 + (-2)r_2$。\\n1. **构造初等矩阵P：**\\n   对3阶单位矩阵 $E = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$ 进行同样的操作。\\n   将E的第二行乘以-2加到第三行上：\\n   $$ P = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & -2 & 1 \\end{pmatrix} $$\\n2. **验证 PA：**\\n   设 $A = \\begin{pmatrix} a_{11} & a_{12} & a_{13} \\\\ a_{21} & a_{22} & a_{23} \\\\ a_{31} & a_{32} & a_{33} \\end{pmatrix}$。\\n   $PA = \\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & -2 & 1 \\end{pmatrix} \\begin{pmatrix} a_{11} & a_{12} & a_{13} \\\\ a_{21} & a_{22} & a_{23} \\\\ a_{31} & a_{32} & a_{33} \\end{pmatrix}$。\\n   计算乘积矩阵的每一行：\\n   - 第一行: $(1,0,0) \\cdot A = (a_{11}, a_{12}, a_{13})$ (第一行不变)。\\n   - 第二行: $(0,1,0) \\cdot A = (a_{21}, a_{22}, a_{23})$ (第二行不变)。\\n   - 第三行: $(0,-2,1) \\cdot A = (0\\cdot a_{11}-2a_{21}+1\\cdot a_{31}, 0\\cdot a_{12}-2a_{22}+1\\cdot a_{32}, 0\\cdot a_{13}-2a_{23}+1\\cdot a_{33})$。\\n     $= (a_{31}-2a_{21}, a_{32}-2a_{22}, a_{33}-2a_{23})$。\\n   所以，$PA = \\begin{pmatrix} a_{11} & a_{12} & a_{13} \\\\ a_{21} & a_{22} & a_{23} \\\\ a_{31}-2a_{21} & a_{32}-2a_{22} & a_{33}-2a_{23} \\end{pmatrix}$。\\n   这个结果正是对A进行 $r_3-2r_2$ 行变换得到的结果。\\n**结论：** 验证完毕，左乘初等矩阵P确实实现了对应的初等行变换。"
+    },
+    {
+      "id": "L_e02_016",
+      "content": "设 $A = \\begin{pmatrix} A_1 & O \\\\ C & A_2 \\end{pmatrix}$ 是一个分块矩阵，其中 $A_1, A_2$ 都是可逆方阵。求A的逆矩阵。",
+      "solution_method": "分块矩阵求逆",
+      "detailed_solution": "我们要求一个分块矩阵 $B = \\begin{pmatrix} B_1 & B_2 \\\\ B_3 & B_4 \\end{pmatrix}$ 使得 $AB=E$。\\n$$ AB = \\begin{pmatrix} A_1 & O \\\\ C & A_2 \\end{pmatrix} \\begin{pmatrix} B_1 & B_2 \\\\ B_3 & B_4 \\end{pmatrix} = \\begin{pmatrix} A_1B_1+OB_3 & A_1B_2+OB_4 \\\\ CB_1+A_2B_3 & CB_2+A_2B_4 \\end{pmatrix} = \\begin{pmatrix} E_1 & O \\\\ O & E_2 \\end{pmatrix} $$\\n这给出了四个矩阵方程：\\n1. $A_1B_1 = E_1$。因为 $A_1$ 可逆，所以 $B_1 = A_1^{-1}$。\\n2. $A_1B_2 = O$。因为 $A_1$ 可逆，左乘 $A_1^{-1}$ 得到 $B_2 = O$。\\n3. $CB_2+A_2B_4 = E_2$。将 $B_2=O$ 代入，得到 $A_2B_4=E_2$。因为 $A_2$ 可逆，所以 $B_4=A_2^{-1}$。\\n4. $CB_1+A_2B_3 = O$。将 $B_1=A_1^{-1}$ 代入，得到 $CA_1^{-1}+A_2B_3=O$。\\n   $A_2B_3 = -CA_1^{-1}$。因为 $A_2$ 可逆，左乘 $A_2^{-1}$ 得到 $B_3 = -A_2^{-1}CA_1^{-1}$。\\n\\n将 $B_1, B_2, B_3, B_4$ 组合起来，得到逆矩阵。\\n**结论：** $A^{-1} = \\begin{pmatrix} A_1^{-1} & O \\\\ -A_2^{-1}CA_1^{-1} & A_2^{-1} \\end{pmatrix}$。"
+    },
+    {
+      "id": "L_e02_017",
+      "content": "设A, B为n阶方阵，且AB=O。能断定A=O或B=O吗？如果A可逆呢？",
+      "solution_method": "矩阵乘法的性质",
+      "detailed_solution": "**1. 能否断定A=O或B=O？**\\n   **不能。** 矩阵乘法中存在“零因子”现象，即两个非零矩阵的乘积可以是零矩阵。\\n   **反例：**\\n   设 $A = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$，$B = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}$。\\n   显然 $A \\ne O$ 且 $B \\ne O$。\\n   但是它们的乘积：\\n   $AB = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix} \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 1\\cdot0+0\\cdot0 & 1\\cdot0+0\\cdot1 \\\\ 0\\cdot0+0\\cdot0 & 0\\cdot0+0\\cdot1 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix} = O$。\\n\\n**2. 如果A可逆呢？**\\n   **可以断定B=O。**\\n   - 已知方程 $AB=O$。\\n   - 由于A是可逆的，所以其逆矩阵 $A^{-1}$ 存在。\\n   - 在方程两边同时 **左乘** $A^{-1}$：\\n     $A^{-1}(AB) = A^{-1}O$。\\n   - 根据矩阵乘法结合律和零矩阵的性质：\\n     $(A^{-1}A)B = O$。\\n     $EB = O$。\\n     $B = O$。\\n**结论：** 一般情况下，$AB=O$ 不能推出 $A=O$ 或 $B=O$。但如果其中一个因子（例如A）是可逆的，那么另一个因子（B）必为零矩阵。"
+    },
+    {
+      "id": "L_e02_018",
+      "content": "设A是3阶方阵，其行列式 $|A|=2$。求 $|5A|$， $|A^{-1}|$ 和 $|A^*|$ (A*是A的伴随矩阵)。",
+      "solution_method": "行列式的性质与伴随矩阵",
+      "detailed_solution": "我们使用行列式的相关性质进行计算。\\n1. **计算 $|5A|$：**\\n   根据性质 $|kA|=k^n|A|$，其中n是矩阵的阶数。\\n   这里 $n=3, k=5, |A|=2$。\\n   $|5A| = 5^3 |A| = 125 \\times 2 = 250$。\\n2. **计算 $|A^{-1}|$：**\\n   根据性质 $|A^{-1}| = 1/|A|$。\\n   $|A^{-1}| = 1/2$。\\n3. **计算 $|A^*|$：**\\n   根据性质 $|A^*| = |A|^{n-1}$。\\n   这里 $n=3, |A|=2$。\\n   $|A^*| = |A|^{3-1} = |A|^2 = 2^2 = 4$。\\n**结论：** $|5A|=250, |A^{-1}|=1/2, |A^*|=4$。"
+    },
+    {
+      "id": "L_e02_019",
+      "content": "设A, B都是对称矩阵，问AB是对称矩阵吗？请说明理由。",
+      "solution_method": "对称矩阵的性质",
+      "detailed_solution": "**结论：** AB不一定是对称矩阵。\\n\\n1. **对称矩阵的定义：**\\n   一个矩阵M是对称的，当且仅当 $M^T = M$。\\n   已知 $A^T=A$，$B^T=B$。\\n2. **检验AB的对称性：**\\n   我们需要计算 $(AB)^T$ 并看它是否等于 AB。\\n   根据转置矩阵的性质 $(AB)^T = B^T A^T$。\\n   因为 $A^T=A, B^T=B$，所以 $(AB)^T = BA$。\\n3. **分析条件：**\\n   要使AB是对称矩阵，必须满足 $(AB)^T = AB$。\\n   结合上一步，这意味着必须有 $BA = AB$。\\n   也就是说，仅当A和B的乘法是 **可交换** 的时候，它们的乘积AB才是一个对称矩阵。\\n   然而，矩阵乘法一般不满足交换律。\\n4. **举一个反例：**\\n   设 $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 3 \\end{pmatrix}$, $B = \\begin{pmatrix} 3 & 1 \\\\ 1 & 0 \\end{pmatrix}$。A和B都是对称矩阵。\\n   $AB = \\begin{pmatrix} 1 & 2 \\\\ 2 & 3 \\end{pmatrix} \\begin{pmatrix} 3 & 1 \\\\ 1 & 0 \\end{pmatrix} = \\begin{pmatrix} 5 & 1 \\\\ 9 & 2 \\end{pmatrix}$。\\n   显然，AB不是一个对称矩阵，因为 $(AB)_{12} \\ne (AB)_{21}$。\\n   同时我们看到 $BA = \\begin{pmatrix} 3 & 1 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} 1 & 2 \\\\ 2 & 3 \\end{pmatrix} = \\begin{pmatrix} 5 & 9 \\\\ 1 & 2 \\end{pmatrix} \\ne AB$。"
+    },
+    {
+      "id": "L_e02_020",
+      "content": "如果 $A^k=O$（O为零矩阵），则称A为幂零矩阵。证明：如果A是幂零矩阵，则A必为奇异矩阵（即不可逆）。",
+      "solution_method": "利用行列式性质证明",
+      "detailed_solution": "我们要证明如果 $A^k=O$，那么 $|A|=0$。\\n1. **对已知条件 $A^k=O$ 两边取行列式：**\\n   $|A^k| = |O|$。\\n2. **计算两边的行列式：**\\n   - **左边：** 根据行列式乘法性质的推广， $|A^k| = (|A|)^k$。\\n   - **右边：** 零矩阵O的行列式为0。\\n3. **建立方程并求解 $|A|$：**\\n   我们得到方程 $(|A|)^k = 0$。\\n   一个数的k次幂等于0，当且仅当这个数本身等于0。\\n   所以，$|A|=0$。\\n4. **得出结论：**\\n   根据矩阵可逆的充分必要条件，一个方阵可逆当且仅当其行列式不为0。\\n   由于我们证明了 $|A|=0$，所以矩阵A是奇异矩阵，即A不可逆。\\n**结论：** 证明完毕。任何幂零矩阵都是不可逆的。"
+    },
+    {
+      "id": "L_e02_021",
+      "content": "设 $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$, $B = \\begin{pmatrix} 3 & 5 \\\\ 5 & 9 \\end{pmatrix}$，求矩阵X使得 $XA=B$。",
+      "solution_method": "解矩阵方程（利用逆矩阵）",
+      "detailed_solution": "方程为 $XA=B$。为了解出X，我们需要在方程右边乘以 $A^{-1}$。\\n$XAA^{-1} = BA^{-1} \\implies XE = BA^{-1} \\implies X=BA^{-1}$。\\n1. **求A的逆矩阵 $A^{-1}$：**\\n   - 计算行列式：$|A| = 1 \\times 4 - 2 \\times 3 = 4 - 6 = -2$。\\n   - 因为 $|A| \\ne 0$，所以A可逆。\\n   - 使用二阶逆矩阵公式：$A^{-1} = \\frac{1}{|A|} \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix} = \\frac{1}{-2} \\begin{pmatrix} 4 & -2 \\\\ -3 & 1 \\end{pmatrix} = \\begin{pmatrix} -2 & 1 \\\\ 3/2 & -1/2 \\end{pmatrix}$。\\n2. **计算乘积 $X=BA^{-1}$：**\\n   $$ X = \\begin{pmatrix} 3 & 5 \\\\ 5 & 9 \\end{pmatrix} \\begin{pmatrix} -2 & 1 \\\\ 3/2 & -1/2 \\end{pmatrix} $$\\n   $$ X = \\begin{pmatrix} 3(-2)+5(3/2) & 3(1)+5(-1/2) \\\\ 5(-2)+9(3/2) & 5(1)+9(-1/2) \\end{pmatrix} $$\\n   $$ X = \\begin{pmatrix} -6+7.5 & 3-2.5 \\\\ -10+13.5 & 5-4.5 \\end{pmatrix} = \\begin{pmatrix} 1.5 & 0.5 \\\\ 3.5 & 0.5 \\end{pmatrix} = \\begin{pmatrix} 3/2 & 1/2 \\\\ 7/2 & 1/2 \\end{pmatrix} $$\\n**结论：** $X = \\begin{pmatrix} 3/2 & 1/2 \\\\ 7/2 & 1/2 \\end{pmatrix}$。"
+    },
+    {
+      "id": "L_e02_022",
+      "content": "设A, B为n阶方阵。若 $(A+B)^2 = A^2+2AB+B^2$ 成立，可以得出什么关于A和B的结论？",
+      "solution_method": "矩阵乘法运算律",
+      "detailed_solution": "1. **展开 $(A+B)^2$：**\\n   根据矩阵乘法的分配律：\\n   $(A+B)^2 = (A+B)(A+B) = A(A+B) + B(A+B)$。\\n   $= A^2 + AB + BA + B^2$。\\n2. **与已知条件比较：**\\n   题目给出的条件是 $(A+B)^2 = A^2+2AB+B^2$。\\n   将我们展开的结果与此进行比较：\\n   $A^2 + AB + BA + B^2 = A^2 + 2AB + B^2$。\\n   两边消去 $A^2$ 和 $B^2$ 项，得到：\\n   $AB + BA = 2AB$。\\n   将AB移到等式左边：\\n   $BA = 2AB - AB$。\\n   $BA = AB$。\\n**结论：** 如果 $(A+B)^2 = A^2+2AB+B^2$ 成立，那么矩阵A和B的乘法必须是 **可交换** 的，即 $AB=BA$。"
+    },
+    {
+      "id": "L_e02_023",
+      "content": "设A, B为n阶方阵，且 $A+B=AB$。证明矩阵 $A-E$ 可逆，并求其逆矩阵。",
+      "solution_method": "逆矩阵的定义与矩阵变形",
+      "detailed_solution": "要证明 $A-E$ 可逆，我们需要找到一个矩阵C，使得 $(A-E)C=E$ 或 $C(A-E)=E$。\\n1. **对已知条件进行变形：**\\n   $AB - A - B = O$。\\n   这个形式提示我们尝试配方法，类似于代数中的 $(x-1)(y-1)=xy-x-y+1$。\\n   在方程两边加上单位矩阵E：\\n   $AB - A - B + E = E$。\\n2. **因式分解：**\\n   将变形后的方程左边进行因式分解：\\n   $A(B-E) - (B-E) = E$。\\n   $(A-E)(B-E) = E$。\\n3. **得出结论：**\\n   根据逆矩阵的定义，我们找到了一个矩阵 $C = B-E$，使得 $(A-E)C = E$。\\n   因此，矩阵 $A-E$ 是可逆的。\\n   其逆矩阵就是 $C=B-E$。\\n**结论：** 矩阵 $A-E$ 可逆，且 $(A-E)^{-1} = B-E$。"
+    },
+    {
+      "id": "L_e02_024",
+      "content": "证明：任何n阶方阵A都可以表示为一个对称矩阵和一个反对称矩阵之和。",
+      "solution_method": "对称与反对称矩阵的构造",
+      "detailed_solution": "设A为任意n阶方阵。我们需要找到一个对称矩阵S和一个反对称矩阵K，使得 $A=S+K$。\\n对称矩阵满足 $S^T=S$，反对称矩阵满足 $K^T=-K$。\\n1. **构造S和K：**\\n   考虑A和其转置 $A^T$。\\n   - 构造 $S = \\frac{1}{2}(A+A^T)$。\\n   - 构造 $K = \\frac{1}{2}(A-A^T)$。\\n2. **验证S的对称性：**\\n   $S^T = [\\frac{1}{2}(A+A^T)]^T = \\frac{1}{2}(A^T + (A^T)^T) = \\frac{1}{2}(A^T+A) = S$。\\n   所以S是对称矩阵。\\n3. **验证K的反对称性：**\\n   $K^T = [\\frac{1}{2}(A-A^T)]^T = \\frac{1}{2}(A^T - (A^T)^T) = \\frac{1}{2}(A^T-A) = -\\frac{1}{2}(A-A^T) = -K$。\\n   所以K是反对称矩阵。\\n4. **验证和为A：**\\n   $S+K = \\frac{1}{2}(A+A^T) + \\frac{1}{2}(A-A^T) = \\frac{1}{2}A + \\frac{1}{2}A^T + \\frac{1}{2}A - \\frac{1}{2}A^T = A$。\\n**结论：** 证明完毕。任何方阵A都可以唯一地分解为一个对称矩阵 $S=\\frac{1}{2}(A+A^T)$ 和一个反对称矩阵 $K=\\frac{1}{2}(A-A^T)$ 之和。"
+    },
+    {
+      "id": "L_e02_025",
+      "content": "设 $A = \\begin{pmatrix} a & 1 \\\\ 0 & a \\end{pmatrix}$，求 $A^n$。",
+      "solution_method": "矩阵的幂（分解法/二项式定理）",
+      "detailed_solution": "我们可以将矩阵A分解为两个更简单的、可交换的矩阵之和。\\n1. **矩阵分解：**\\n   $A = \\begin{pmatrix} a & 0 \\\\ 0 & a \\end{pmatrix} + \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix} = aE + N$。\\n   其中 $E$ 是单位矩阵，$N = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$。\\n2. **验证交换性：**\\n   $(aE)N = a(EN) = aN$。\\n   $N(aE) = a(NE) = aN$。\\n   因为 $(aE)N = N(aE)$，所以这两个矩阵是可交换的。我们可以对 $(aE+N)^n$ 使用二项式定理。\\n3. **计算N的幂：**\\n   $N^2 = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix} \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix} = O$。\\n   因此，对于 $k \\ge 2$，$N^k = O$。N是一个幂零矩阵。\\n4. **应用二项式定理：**\\n   $A^n = (aE+N)^n = C_n^0 (aE)^n N^0 + C_n^1 (aE)^{n-1} N^1 + C_n^2 (aE)^{n-2} N^2 + ...$\\n   由于 $N^k=O$ for $k \\ge 2$，所有从第三项开始的项都为0。\\n   $A^n = C_n^0 a^n E^n N^0 + C_n^1 a^{n-1} E^{n-1} N^1$。\\n   $A^n = 1 \\cdot a^n E + n \\cdot a^{n-1} N$。\\n5. **代回矩阵形式：**\\n   $A^n = a^n \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} + na^{n-1} \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix} = \\begin{pmatrix} a^n & 0 \\\\ 0 & a^n \\end{pmatrix} + \\begin{pmatrix} 0 & na^{n-1} \\\\ 0 & 0 \\end{pmatrix} = \\begin{pmatrix} a^n & na^{n-1} \\\\ 0 & a^n \\end{pmatrix}$。\\n**结论：** $A^n = \\begin{pmatrix} a^n & na^{n-1} \\\\ 0 & a^n \\end{pmatrix}$。"
+    },
+    {
+      "id": "L_e02_026",
+      "content": "设A为n阶可逆矩阵，k为非零常数，A*为A的伴随矩阵。求 $(kA)^*$ 与 $A^*$ 的关系。",
+      "solution_method": "伴随矩阵的性质",
+      "detailed_solution": "我们利用伴随矩阵和逆矩阵的关系来推导。\\n1. **基础公式：**\\n   对于任意可逆矩阵B，其伴随矩阵 $B^* = |B|B^{-1}$。\\n2. **应用公式：**\\n   令 $B = kA$。则 $(kA)^* = |kA|(kA)^{-1}$。\\n3. **分别计算各部分：**\\n   - $|kA| = k^n |A|$。\\n   - $(kA)^{-1} = \\frac{1}{k} A^{-1}$。\\n4. **合并结果：**\\n   $(kA)^* = (k^n|A|) (\\frac{1}{k}A^{-1}) = k^{n-1} (|A|A^{-1})$。\\n5. **替换回 $A^*$：**\\n   我们知道 $|A|A^{-1} = A^*$。\\n   所以，$(kA)^* = k^{n-1}A^*$。\\n**结论：** $(kA)^* = k^{n-1}A^*$。"
+    },
+    {
+      "id": "L_e02_027",
+      "content": "若方阵A满足 $A^T A = E$，则称A为正交矩阵。证明：若A是正交矩阵，则 $A^{-1}=A^T$ 且 $|A|=\\pm1$。",
+      "solution_method": "逆矩阵与行列式的定义和性质",
+      "detailed_solution": "**1. 证明 $A^{-1}=A^T$：**\\n   - 根据逆矩阵的定义，如果一个矩阵B满足 $AB=E$ 和 $BA=E$，那么B就是A的逆矩阵。\\n   - 题目已知 $A^TA=E$。对于方阵，单边的 $BA=E$ 或 $AB=E$ 就足以保证B是A的逆矩阵。\\n   - 因此，根据定义，矩阵 $A^T$ 就是A的逆矩阵，即 $A^{-1}=A^T$。\\n**2. 证明 $|A|=\\pm1$：**\\n   - 我们对条件 $A^TA=E$ 两边取行列式：\\n     $|A^TA| = |E|$。\\n   - **左边：** 根据行列式乘法定理和转置性质， $|A^TA| = |A^T||A| = |A||A| = |A|^2$。\\n   - **右边：** 单位矩阵的行列式 $|E|=1$。\\n   - 因此，我们得到方程 $|A|^2 = 1$。\\n   - 解这个关于实数 $|A|$ 的方程，得到 $|A|=1$ 或 $|A|=-1$。\\n**结论：** 证明完毕。正交矩阵的逆矩阵就是其转置矩阵，其行列式的值必定为1或-1。"
+    },
+    {
+      "id": "L_e02_028",
+      "content": "设A为可逆矩阵，证明其伴随矩阵 $A^*$ 也可逆，并求 $(A^*)^{-1}$。",
+      "solution_method": "逆矩阵与伴随矩阵的性质",
+      "detailed_solution": "1. **证明 $A^*$ 可逆：**\\n   一个矩阵可逆的充要条件是其行列式不为0。\\n   我们知道 $|A^*| = |A|^{n-1}$。\\n   因为A是可逆矩阵，所以 $|A| \\ne 0$。\\n   因此，$|A|^{n-1} \\ne 0$，即 $|A^*| \\ne 0$。\\n   所以，伴随矩阵 $A^*$ 也是可逆的。\\n2. **求 $(A^*)^{-1}$：**\\n   我们从基础关系式 $AA^* = |A|E$ 出发。\\n   - 在方程两边 **左乘** $A^{-1}$：\\n     $A^{-1}(AA^*) = A^{-1}(|A|E)$。\\n     $(A^{-1}A)A^* = |A|(A^{-1}E)$。\\n     $EA^* = |A|A^{-1}$。\\n     $A^* = |A|A^{-1}$。\\n   - 我们要求 $(A^*)^{-1}$，可以在上式两边同时取逆矩阵：\\n     $(A^*)^{-1} = (|A|A^{-1})^{-1}$。\\n   - 利用性质 $(kB)^{-1} = (1/k)B^{-1}$ 和 $(B^{-1})^{-1}=B$：\\n     $(A^*)^{-1} = \\frac{1}{|A|}(A^{-1})^{-1} = \\frac{1}{|A|}A$。\\n**结论：** 伴随矩阵 $A^*$ 可逆，其逆矩阵为 $(A^*)^{-1} = \\frac{1}{|A|}A$。"
+    },
+    {
+      "id": "L_e02_029",
+      "content": "利用初等行变换解矩阵方程 $AX=B$，其中 $A=\\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 2 & 1 \\\\ 2 & 3 & 3 \\end{pmatrix}$, $B=\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\\\ 1 & 1 \\end{pmatrix}$。",
+      "solution_method": "初等变换法解矩阵方程",
+      "detailed_solution": "解方程 $AX=B$ 等价于求 $X=A^{-1}B$。我们可以通过对增广矩阵 $[A|B]$ 进行初等行变换，将其化为 $[E|X]$ 的形式，此时右侧的矩阵就是解X。\\n$[A|B] = \\left[ \\begin{array}{ccc|cc} 1 & 1 & 1 & 1 & 0 \\\\ 1 & 2 & 1 & 0 & 1 \\\\ 2 & 3 & 3 & 1 & 1 \\end{array} \\right]$。\\n1. **消去第一列主元下方元素：** $r_2-r_1, r_3-2r_1$。\\n   $\\left[ \\begin{array}{ccc|cc} 1 & 1 & 1 & 1 & 0 \\\\ 0 & 1 & 0 & -1 & 1 \\\\ 0 & 1 & 1 & -1 & 1 \\end{array} \\right]$。\\n2. **消去第二列主元下方元素：** $r_3-r_2$。\\n   $\\left[ \\begin{array}{ccc|cc} 1 & 1 & 1 & 1 & 0 \\\\ 0 & 1 & 0 & -1 & 1 \\\\ 0 & 0 & 1 & 0 & 0 \\end{array} \\right]$。\\n3. **消去第三列主元上方元素 (回代)：** $r_1-r_3$。\\n   $\\left[ \\begin{array}{ccc|cc} 1 & 1 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & -1 & 1 \\\\ 0 & 0 & 1 & 0 & 0 \\end{array} \\right]$。\\n4. **消去第二列主元上方元素：** $r_1-r_2$。\\n   $\\left[ \\begin{array}{ccc|cc} 1 & 0 & 0 & 2 & -1 \\\\ 0 & 1 & 0 & -1 & 1 \\\\ 0 & 0 & 1 & 0 & 0 \\end{array} \\right]$。\\n左侧已经化为单位矩阵E，所以右侧就是解X。\\n**结论：** $X = \\begin{pmatrix} 2 & -1 \\\\ -1 & 1 \\\\ 0 & 0 \\end{pmatrix}$。"
+    },
+    {
+      "id": "L_e02_030",
+      "content": "求矩阵 $A = \\begin{pmatrix} 1 & 0 & -1 \\\\ 0 & 2 & 1 \\\\ 1 & 0 & k \\end{pmatrix}$ 的逆矩阵，并指出k为何值时A不可逆。",
+      "solution_method": "初等变换法求逆矩阵（含参数）",
+      "detailed_solution": "1. **判断可逆性：**\\n   矩阵A可逆当且仅当 $|A|\\ne 0$。\\n   $|A| = 1\\begin{vmatrix} 2 & 1 \\\\ 0 & k \\end{vmatrix} - 0 + (-1)\\begin{vmatrix} 0 & 2 \\\\ 1 & 0 \\end{vmatrix} = 1(2k) - 1(-2) = 2k+2$。\\n   $|A|=0 \\iff 2k+2=0 \\iff k=-1$。\\n   **结论：** 当 $k=-1$ 时，A不可逆。当 $k \\ne -1$ 时，A可逆。\\n2. **求逆矩阵 (当 $k \\ne -1$ 时)：**\\n   构造增广矩阵 $[A|E]$。\\n   $\\left[ \\begin{array}{ccc|ccc} 1 & 0 & -1 & 1 & 0 & 0 \\\\ 0 & 2 & 1 & 0 & 1 & 0 \\\\ 1 & 0 & k & 0 & 0 & 1 \\end{array} \\right]$。\\n   $r_3-r_1$: $\\left[ \\begin{array}{ccc|ccc} 1 & 0 & -1 & 1 & 0 & 0 \\\\ 0 & 2 & 1 & 0 & 1 & 0 \\\\ 0 & 0 & k+1 & -1 & 0 & 1 \\end{array} \\right]$。\\n   $r_2 \\times (1/2), r_3 \\times (1/(k+1))$ (因为 $k\\ne -1$)：\\n   $\\left[ \\begin{array}{ccc|ccc} 1 & 0 & -1 & 1 & 0 & 0 \\\\ 0 & 1 & 1/2 & 0 & 1/2 & 0 \\\\ 0 & 0 & 1 & -\\frac{1}{k+1} & 0 & \\frac{1}{k+1} \\end{array} \\right]$。\\n   $r_1+r_3, r_2 - (1/2)r_3$ (回代)：\\n   $r_1$: $(1, 0, 0 | 1-\\frac{1}{k+1}, 0, \\frac{1}{k+1}) = (1, 0, 0 | \\frac{k}{k+1}, 0, \\frac{1}{k+1})$。\\n   $r_2$: $(0, 1, 0 | 0 - \\frac{1}{2}(-\\frac{1}{k+1}), \\frac{1}{2}, 0 - \\frac{1}{2}\\frac{1}{k+1}) = (0, 1, 0 | \\frac{1}{2(k+1)}, \\frac{1}{2}, -\\frac{1}{2(k+1)})$。\\n**结论：** 当 $k \\ne -1$ 时，\\n   $$ A^{-1} = \\begin{pmatrix} \\frac{k}{k+1} & 0 & \\frac{1}{k+1} \\\\ \\frac{1}{2(k+1)} & \\frac{1}{2} & -\\frac{1}{2(k+1)} \\\\ -\\frac{1}{k+1} & 0 & \\frac{1}{k+1} \\end{pmatrix} = \\frac{1}{2(k+1)} \\begin{pmatrix} 2k & 0 & 2 \\\\ 1 & k+1 & -1 \\\\ -2 & 0 & 2 \\end{pmatrix} $$"
+    },
+    {
+      "id": "L_e02_031",
+      "content": "将可逆矩阵 $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 5 \\end{pmatrix}$ 表示为初等矩阵的乘积。",
+      "solution_method": "矩阵与初等矩阵的关系",
+      "detailed_solution": "一个矩阵A可逆，当且仅当它可以表示为一系列初等矩阵的乘积。求这个乘积的过程，就是对A进行初等行变换将其化为单位矩阵E的过程的逆过程。\\n1. **对A进行初等行变换化为E：**\\n   $\\begin{pmatrix} 1 & 2 \\\\ 3 & 5 \\end{pmatrix} \\xrightarrow{r_2 - 3r_1} \\begin{pmatrix} 1 & 2 \\\\ 0 & -1 \\end{pmatrix} \\xrightarrow{r_2 \\times (-1)} \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix} \\xrightarrow{r_1 - 2r_2} \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} = E$。\\n   这个过程可以表示为 $P_3P_2P_1A = E$，其中 $P_1, P_2, P_3$ 是与行变换对应的初等矩阵。\\n   所以 $A = (P_3P_2P_1)^{-1} = P_1^{-1}P_2^{-1}P_3^{-1}$。\\n2. **写出每个变换对应的初等矩阵P及其逆矩阵 $P^{-1}$：**\\n   - $r_2-3r_1$: $P_1 = \\begin{pmatrix} 1 & 0 \\\\ -3 & 1 \\end{pmatrix}$。其逆变换是 $r_2+3r_1$，所以 $P_1^{-1} = \\begin{pmatrix} 1 & 0 \\\\ 3 & 1 \\end{pmatrix}$。\\n   - $r_2 \\times (-1)$: $P_2 = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$。其逆变换是 $r_2 \\times (-1)$，所以 $P_2^{-1} = P_2 = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}$。\\n   - $r_1-2r_2$: $P_3 = \\begin{pmatrix} 1 & -2 \\\\ 0 & 1 \\end{pmatrix}$。其逆变换是 $r_1+2r_2$，所以 $P_3^{-1} = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$。\\n3. **写出A的表达式：**\\n   $A = P_1^{-1}P_2^{-1}P_3^{-1} = \\begin{pmatrix} 1 & 0 \\\\ 3 & 1 \\end{pmatrix} \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix} \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$。\\n**结论：** A可以表示为三个初等矩阵的乘积，如上式所示。"
+    },
+    {
+      "id": "L_e02_032",
+      "content": "设A, B, C, D均为n阶方阵，计算分块矩阵的乘积 $\\begin{pmatrix} A & B \\\\ O & C \\end{pmatrix} \\begin{pmatrix} D & E \\\\ O & F \\end{pmatrix}$。",
+      "solution_method": "分块矩阵乘法",
+      "detailed_solution": "分块矩阵的乘法规则与普通矩阵乘法类似，将子块视为元素进行运算。\\n设 $M = \\begin{pmatrix} A & B \\\\ O & C \\end{pmatrix}$, $N = \\begin{pmatrix} D & E \\\\ O & F \\end{pmatrix}$。\\n$MN = \\begin{pmatrix} A \\cdot D + B \\cdot O & A \\cdot E + B \\cdot F \\\\ O \\cdot D + C \\cdot O & O \\cdot E + C \\cdot F \\end{pmatrix}$。\\n1. **计算(1,1)位置的子块：** $A \\cdot D + B \\cdot O = AD + O = AD$。\\n2. **计算(1,2)位置的子块：** $A \\cdot E + B \\cdot F = AE + BF$。\\n3. **计算(2,1)位置的子块：** $O \\cdot D + C \\cdot O = O + O = O$。\\n4. **计算(2,2)位置的子块：** $O \\cdot E + C \\cdot F = O + CF = CF$。\\n**结论：** 乘积为 $\\begin{pmatrix} AD & AE+BF \\\\ O & CF \\end{pmatrix}$。这个结果表明，两个分块上三角矩阵的乘积仍然是分块上三角矩阵。"
+    },
+    {
+      "id": "L_e02_033",
+      "content": "设A为可逆n阶方阵，求分块矩阵 $M = \\begin{pmatrix} O & A \\\\ E & O \\end{pmatrix}$ 的逆矩阵。",
+      "solution_method": "分块矩阵求逆",
+      "detailed_solution": "设 $M^{-1} = \\begin{pmatrix} X & Y \\\\ Z & W \\end{pmatrix}$。我们需要 $MM^{-1} = E_{2n}$。\\n$$ \\begin{pmatrix} O & A \\\\ E & O \\end{pmatrix} \\begin{pmatrix} X & Y \\\\ Z & W \\end{pmatrix} = \\begin{pmatrix} AZ & AW \\\\ EX & EY \\end{pmatrix} = \\begin{pmatrix} E_n & O \\\\ O & E_n \\end{pmatrix} $$\\n这给出了四个矩阵方程：\\n1. $AZ = E_n$。因为A可逆，所以 $Z = A^{-1}$。\\n2. $AW = O$。因为A可逆，所以 $W = O$。\\n3. $EX = X = O$。\\n4. $EY = Y = E_n$。\\n将求出的X, Y, Z, W代回 $M^{-1}$ 的表达式。\\n**结论：** $M^{-1} = \\begin{pmatrix} O & E_n \\\\ A^{-1} & O \\end{pmatrix}$。"
+    },
+    {
+      "id": "L_e02_034",
+      "content": "设A是3阶方阵，其伴随矩阵 $A^* = \\begin{pmatrix} 1 & -1 & 0 \\\\ 0 & 1 & -1 \\\\ 0 & 0 & 1 \\end{pmatrix}$。求矩阵A。",
+      "solution_method": "伴随矩阵的性质",
+      "detailed_solution": "我们利用伴随矩阵的两个重要性质：\\n1. $(A^*)^* = |A|^{n-2}A$。\\n2. $|A^*| = |A|^{n-1}$。\\n\\n1. **计算 $|A^*|$：**\\n   $A^*$ 是一个上三角矩阵，其行列式等于主对角线元素的乘积。\\n   $|A^*| = 1 \\times 1 \\times 1 = 1$。\\n2. **利用性质2求 $|A|$：**\\n   对于n=3，我们有 $|A^*| = |A|^{3-1} = |A|^2$。\\n   所以 $|A|^2 = 1$，解得 $|A| = 1$ 或 $|A| = -1$。\\n3. **利用性质1求A：**\\n   对于n=3，我们有 $(A^*)^* = |A|^{3-2}A = |A|A$。\\n   因此 $A = \\frac{1}{|A|}(A^*)^*$。\\n   我们先计算 $A^*$ 的伴随矩阵 $(A^*)^*$。设 $B = A^*$。\\n   $B_{11}=1, B_{12}=0, B_{13}=0$。\\n   $B_{21}=-(-1)=1, B_{22}=1, B_{23}=0$。\\n   $B_{31}=1, B_{32}=-(-1)=1, B_{33}=1$。\\n   $(A^*)^* = B^* = \\begin{pmatrix} 1 & 1 & 1 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 1 \\end{pmatrix}^T = \\begin{pmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 1 & 1 & 1 \\end{pmatrix}$。\\n4. **得出A：**\\n   $A = \\frac{1}{|A|} \\begin{pmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 1 & 1 & 1 \\end{pmatrix}$。\\n   由于 $|A|$ 可能是1或-1，我们需要验证。\\n   - 假设 $|A|=1$, 则 $A = \\begin{pmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 1 & 1 & 1 \\end{pmatrix}$。计算A的伴随矩阵，会发现就是题目给的 $A^*$。\\n   - 假设 $|A|=-1$, 则 $A = -\\begin{pmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 1 & 1 & 1 \\end{pmatrix}$。计算它的伴随矩阵 $(-A)^* = (-1)^{3-1}A^* = A^*$，也满足条件。但 $|-A|=(-1)^3|A|=-1(1)=-1$，所以这个解也是正确的。\\n**结论：** 这个问题有两个解，$A = \\begin{pmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 1 & 1 & 1 \\end{pmatrix}$ 或 $A = -\\begin{pmatrix} 1 & 0 & 0 \\\\ 1 & 1 & 0 \\\\ 1 & 1 & 1 \\end{pmatrix}$。"
+    },
+    {
+      "id": "L_e02_035",
+      "content": "设 $A^3 = O$（O为零矩阵）。证明 $E-A$ 可逆，并求其逆矩阵。",
+      "solution_method": "利用代数恒等式求逆矩阵",
+      "detailed_solution": "这是一个利用类似于等比数列求和的代数技巧来求逆矩阵的问题。\\n1. **启发：**\\n   对于实数x，我们有 $(1-x)(1+x+x^2) = 1-x^3$。\\n   我们尝试将这个思想推广到矩阵。\\n2. **构造逆矩阵：**\\n   我们猜测 $E-A$ 的逆矩阵可能是 $E+A+A^2$。\\n   让我们来验证这个猜测。\\n3. **验证：**\\n   计算 $(E-A)(E+A+A^2)$。根据矩阵乘法的分配律：\\n   $(E-A)(E+A+A^2) = E(E+A+A^2) - A(E+A+A^2)$。\\n   $= (E^2+EA+EA^2) - (AE+A^2+A^3)$。\\n   $= (E+A+A^2) - (A+A^2+A^3)$。\\n   $= E + A + A^2 - A - A^2 - A^3$。\\n   $= E - A^3$。\\n4. **利用已知条件：**\\n   题目已知 $A^3 = O$。\\n   所以，$(E-A)(E+A+A^2) = E - O = E$。\\n5. **得出结论：**\\n   根据逆矩阵的定义，既然我们找到了一个矩阵 $B = E+A+A^2$ 使得 $(E-A)B=E$，那么 $E-A$ 就是可逆的。\\n   其逆矩阵就是 $B$。\\n**结论：** 矩阵 $E-A$ 可逆，且 $(E-A)^{-1} = E+A+A^2$。"
+    },
+    {
+      "id": "L_e02_036",
+      "content": "设A为可逆矩阵，A*为其伴随矩阵。证明 $(A^T)^{-1} = (A^{-1})^T$。",
+      "solution_method": "逆矩阵和转置的性质",
+      "detailed_solution": "我们要证明 $(A^{-1})^T$ 是 $A^T$ 的逆矩阵。根据逆矩阵的定义，我们只需验证 $(A^T)(A^{-1})^T = E$。\\n1. **从关系式 $AA^{-1}=E$ 出发：**\\n   这是逆矩阵的基本定义。\\n2. **对关系式两边同时取转置：**\\n   $(AA^{-1})^T = E^T$。\\n3. **应用转置的性质：**\\n   - **左边：** 根据乘积的转置性质 $(BC)^T=C^TB^T$，我们有 $(AA^{-1})^T = (A^{-1})^T A^T$。\\n   - **右边：** 单位矩阵E是对称矩阵，所以 $E^T=E$。\\n4. **得到结论：**\\n   将变换后的结果代回方程，得到：\\n   $(A^{-1})^T A^T = E$。\\n   根据逆矩阵的定义，这表明矩阵 $(A^{-1})^T$ 正是矩阵 $A^T$ 的逆矩阵。\\n   即 $(A^T)^{-1} = (A^{-1})^T$。\\n**结论：** 证明完毕。这个性质说明“求逆”和“求转置”这两种运算的顺序可以交换。"
+    },
+    {
+      "id": "L_e02_037",
+      "content": "设A是4阶方阵，其行列式 $|A|=2$。求 $|(A^*)^T|$ 的值。",
+      "solution_method": "行列式的性质与伴随矩阵",
+      "detailed_solution": "我们分步利用行列式的性质。\\n1. **转置不改变行列式的值：**\\n   根据性质1，一个矩阵的行列式等于其转置矩阵的行列式。\\n   $|(A^*)^T| = |A^*|$。\\n2. **伴随矩阵的行列式：**\\n   根据性质 $|A^*| = |A|^{n-1}$。\\n   这里，矩阵是4阶的，所以 n=4。\\n   $|A^*| = |A|^{4-1} = |A|^3$。\\n3. **代入数值：**\\n   题目已知 $|A|=2$。\\n   $|A^*| = 2^3 = 8$。\\n**结论：** $|(A^*)^T|$ 的值为8。"
+    },
+    {
+      "id": "L_e02_038",
+      "content": "设矩阵 $A=\\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix}$，B是2阶方阵且 $B(E-A)=E+A$。求矩阵B。",
+      "solution_method": "解矩阵方程",
+      "detailed_solution": "方程为 $B(E-A)=E+A$。为了解出B，我们需要在方程右边乘以 $(E-A)^{-1}$。\\n$B = (E+A)(E-A)^{-1}$。\\n1. **计算 $E-A$ 和 $E+A$：**\\n   $E-A = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} - \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix} = \\begin{pmatrix} 0 & -2 \\\\ -2 & 0 \\end{pmatrix}$。\\n   $E+A = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} + \\begin{pmatrix} 1 & 2 \\\\ 2 & 1 \\end{pmatrix} = \\begin{pmatrix} 2 & 2 \\\\ 2 & 2 \\end{pmatrix}$。\\n2. **求 $(E-A)^{-1}$：**\\n   令 $C = E-A = \\begin{pmatrix} 0 & -2 \\\\ -2 & 0 \\end{pmatrix}$。\\n   $|C| = 0 \\times 0 - (-2) \\times (-2) = -4$。\\n   $C^{-1} = \\frac{1}{-4} \\begin{pmatrix} 0 & 2 \\\\ 2 & 0 \\end{pmatrix} = \\begin{pmatrix} 0 & -1/2 \\\\ -1/2 & 0 \\end{pmatrix}$。\\n3. **计算 $B = (E+A)C^{-1}$：**\\n   $B = \\begin{pmatrix} 2 & 2 \\\\ 2 & 2 \\end{pmatrix} \\begin{pmatrix} 0 & -1/2 \\\\ -1/2 & 0 \\end{pmatrix}$。\\n   $B = \\begin{pmatrix} 2\\cdot0+2(-1/2) & 2(-1/2)+2\\cdot0 \\\\ 2\\cdot0+2(-1/2) & 2(-1/2)+2\\cdot0 \\end{pmatrix} = \\begin{pmatrix} -1 & -1 \\\\ -1 & -1 \\end{pmatrix}$。\\n**结论：** $B = \\begin{pmatrix} -1 & -1 \\\\ -1 & -1 \\end{pmatrix}$。"
+    },
+    {
+      "id": "L_e02_039",
+      "content": "设 $A_1, A_2$ 为方阵，求分块对角矩阵 $M = \\begin{pmatrix} A_1 & O \\\\ O & A_2 \\end{pmatrix}$ 的k次幂 $M^k$。",
+      "solution_method": "分块矩阵的幂",
+      "detailed_solution": "我们通过计算 $M^2$ 来寻找规律。\\n$M^2 = M \\cdot M = \\begin{pmatrix} A_1 & O \\\\ O & A_2 \\end{pmatrix} \\begin{pmatrix} A_1 & O \\\\ O & A_2 \\end{pmatrix}$。\\n根据分块矩阵乘法法则：\\n$M^2 = \\begin{pmatrix} A_1A_1+OO & A_1O+OA_2 \\\\ OA_1+A_2O & OO+A_2A_2 \\end{pmatrix} = \\begin{pmatrix} A_1^2 & O \\\\ O & A_2^2 \\end{pmatrix}$。\\n\\n**归纳规律：**\\n我们发现，分块对角矩阵的幂等于对角线上每个子块分别取幂。\\n可以猜测 $M^k = \\begin{pmatrix} A_1^k & O \\\\ O & A_2^k \\end{pmatrix}$。\\n这个结论可以用数学归纳法严格证明。\\n**结论：** $M^k = \\begin{pmatrix} A_1^k & O \\\\ O & A_2^k \\end{pmatrix}$。"
+    }
+  ]
+}

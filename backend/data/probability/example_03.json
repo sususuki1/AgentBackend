@@ -1,0 +1,256 @@
+{
+  "examples": [
+    {
+      "id": "P_e03_001",
+      "content": "设二维离散型随机变量(X, Y)的联合概率分布律如下表所示：\n\nY\\X |  0  |  1  |  2\n----|-----|-----|-----\n-1  | 0.1 |  c  | 0.2\n 0  | 0.2 | 0.1 | 0.1\n 1  | 0.1 | 0.1 | 0.0\n\n(1) 求常数 c 的值。\n(2) 求 P(X ≥ Y)。\n(3) 求 X 和 Y 的边缘分布律。",
+      "solution_method": "利用分布律性质求和、边缘分布律定义",
+      "detailed_solution": "1. **求常数 c：**\n   根据联合分布律的性质，所有概率之和必须等于1。\n   $$\\sum_i \\sum_j p_{ij} = 1$$\n   $$0.1 + c + 0.2 + 0.2 + 0.1 + 0.1 + 0.1 + 0.1 + 0.0 = 1$$\n   $$0.9 + c = 1$$\n   $$c = 0.1$$\n\n2. **求 P(X ≥ Y)：**\n   事件 (X ≥ Y) 包含的点 (x, y) 有：(0, -1), (1, -1), (2, -1), (0, 0), (1, 0), (2, 0), (1, 1)。\n   将这些点对应的概率相加：\n   $$P(X \\ge Y) = P(X=0,Y=-1) + P(X=1,Y=-1) + P(X=2,Y=-1) + P(X=0,Y=0) + P(X=1,Y=0) + P(X=2,Y=0) + P(X=1,Y=1)$$\n   $$P(X \\ge Y) = 0.1 + 0.1 + 0.2 + 0.2 + 0.1 + 0.1 + 0.1 = 0.9$$\n\n3. **求边缘分布律：**\n   **X 的边缘分布律**是通过将每一列的概率相加得到的：\n   $P(X=0) = P(X=0,Y=-1) + P(X=0,Y=0) + P(X=0,Y=1) = 0.1 + 0.2 + 0.1 = 0.4$\n   $P(X=1) = P(X=1,Y=-1) + P(X=1,Y=0) + P(X=1,Y=1) = 0.1 + 0.1 + 0.1 = 0.3$\n   $P(X=2) = P(X=2,Y=-1) + P(X=2,Y=0) + P(X=2,Y=1) = 0.2 + 0.1 + 0.0 = 0.3$\n   X的分布律为：\n\nX |  0  |  1  |  2\n--|-----|-----|-----\np | 0.4 | 0.3 | 0.3\n\n   **Y 的边缘分布律**是通过将每一行的概率相加得到的：\n   $P(Y=-1) = P(X=0,Y=-1) + P(X=1,Y=-1) + P(X=2,Y=-1) = 0.1 + 0.1 + 0.2 = 0.4$\n   $P(Y=0)  = P(X=0,Y=0)  + P(X=1,Y=0)  + P(X=2,Y=0)  = 0.2 + 0.1 + 0.1 = 0.4$\n   $P(Y=1)  = P(X=0,Y=1)  + P(X=1,Y=1)  + P(X=2,Y=1)  = 0.1 + 0.1 + 0.0 = 0.2$\n   Y的分布律为：\n\nY | -1  |  0  |  1\n--|-----|-----|-----\np | 0.4 | 0.4 | 0.2"
+    },
+    {
+      "id": "P_e03_002",
+      "content": "设二维随机变量(X,Y)的联合概率密度函数为：\n$$ f(x, y) = \\begin{cases} C(x+2y) & 0 < x < 1, 0 < y < 2 \\\\ 0 & \\text{其他} \\end{cases} $$\n求：(1) 常数 C； (2) X 和 Y 的边缘概率密度函数； (3) 概率 P(X+Y > 2)。",
+      "solution_method": "二重积分、概率密度函数性质、边缘密度函数定义",
+      "detailed_solution": "1. **求常数 C：**\n   根据概率密度函数的归一性，有 $\\int_{-\\infty}^{+\\infty} \\int_{-\\infty}^{+\\infty} f(x, y)dxdy = 1$。\n   $$\\int_0^1 dx \\int_0^2 C(x+2y) dy = C \\int_0^1 [xy+y^2]_0^2 dx = C \\int_0^1 (2x+4) dx = C [x^2+4x]_0^1 = C(1+4) = 5C$$\n   $5C = 1 \\implies C = \\frac{1}{5}$。\n\n2. **求边缘概率密度函数：**\n   对于 $0 < x < 1$，$X$ 的边缘概率密度为：\n   $$f_X(x) = \\int_{-\\infty}^{+\\infty} f(x,y)dy = \\int_0^2 \\frac{1}{5}(x+2y)dy = \\frac{1}{5}[xy+y^2]_0^2 = \\frac{1}{5}(2x+4)$$\n   对于其他 $x$，$f_X(x)=0$。\n\n   对于 $0 < y < 2$，$Y$ 的边缘概率密度为：\n   $$f_Y(y) = \\int_{-\\infty}^{+\\infty} f(x,y)dx = \\int_0^1 \\frac{1}{5}(x+2y)dx = \\frac{1}{5}[\\frac{x^2}{2}+2xy]_0^1 = \\frac{1}{5}(\\frac{1}{2}+2y)$$\n   对于其他 $y$，$f_Y(y)=0$。\n\n3. **求概率 P(X+Y > 2)：**\n   需要在区域 $D = \\{(x,y)|0<x<1, 0<y<2, x+y>2\\}$ 上对 $f(x,y)$ 进行积分。\n   区域 $D$ 可表示为 $0<x<1, 2-x<y<2$。\n   $$P(X+Y>2) = \\iint_D f(x,y)dxdy = \\frac{1}{5} \\int_0^1 dx \\int_{2-x}^2 (x+2y)dy$$\n   内层积分：\n   $$\\int_{2-x}^2 (x+2y)dy = [xy+y^2]_{2-x}^2 = (2x+4) - (x(2-x)+(2-x)^2) = (2x+4) - (2x-x^2+4-4x+x^2) = (2x+4) - (4-2x) = 4x$$\n   外层积分：\n   $$P(X+Y>2) = \\frac{1}{5} \\int_0^1 4x dx = \\frac{4}{5}[\\frac{x^2}{2}]_0^1 = \\frac{4}{5} \\cdot \\frac{1}{2} = \\frac{2}{5}$$"
+    },
+    {
+      "id": "P_e03_003",
+      "content": "设二维随机变量(X, Y)在区域 $D = \\{(x,y) | 0 \\le y \\le x, 0 \\le x \\le 1\\}$ 上服从均匀分布。求(X,Y)的联合概率密度函数以及边缘概率密度函数。",
+      "solution_method": "均匀分布定义、二重积分、边缘密度函数",
+      "detailed_solution": "1. **求联合概率密度函数：**\n   区域 $D$ 是由 $y=0, x=1, y=x$ 三条直线围成的三角形区域。其面积为：\n   $$A = \\int_0^1 x dx = [\\frac{x^2}{2}]_0^1 = \\frac{1}{2}$$\n   因为(X, Y)在D上服从均匀分布，所以其联合概率密度函数为：\n   $$ f(x, y) = \\begin{cases} 1/A = 2 & (x,y) \\in D \\\\ 0 & \\text{其他} \\end{cases} $$\n\n2. **求边缘概率密度函数：**\n   当 $0 \\le x \\le 1$ 时，X的边缘概率密度为：\n   $$f_X(x) = \\int_{-\\infty}^{+\\infty} f(x,y)dy = \\int_0^x 2 dy = 2[y]_0^x = 2x$$\n   所以，$f_X(x) = \\begin{cases} 2x & 0 \\le x \\le 1 \\\\ 0 & \\text{其他} \\end{cases}$\n\n   当 $0 \\le y \\le 1$ 时，Y的边缘概率密度为：\n   $$f_Y(y) = \\int_{-\\infty}^{+\\infty} f(x,y)dx = \\int_y^1 2 dx = 2[x]_y^1 = 2(1-y)$$\n   所以，$f_Y(y) = \\begin{cases} 2(1-y) & 0 \\le y \\le 1 \\\\ 0 & \\text{其他} \\end{cases}$"
+    },
+    {
+      "id": "P_e03_004",
+      "content": "设二维离散型随机变量(X,Y)的联合分布律为：\n\nY\\X |  0  |  1\n----|-----|-----\n 0  | 0.2 | 0.2\n 1  | 0.3 | 0.3\n\n判断X和Y是否相互独立。",
+      "solution_method": "随机变量独立性判断",
+      "detailed_solution": "1. **计算边缘分布律：**\n   X的边缘分布律：\n   $P(X=0) = P(X=0,Y=0) + P(X=0,Y=1) = 0.2 + 0.3 = 0.5$\n   $P(X=1) = P(X=1,Y=0) + P(X=1,Y=1) = 0.2 + 0.3 = 0.5$\n\n   Y的边缘分布律：\n   $P(Y=0) = P(X=0,Y=0) + P(X=1,Y=0) = 0.2 + 0.2 = 0.4$\n   $P(Y=1) = P(X=0,Y=1) + P(X=1,Y=1) = 0.3 + 0.3 = 0.6$\n\n2. **检验独立性：**\n   根据独立性的定义，需要检验是否对所有的i, j都有 $P(X=x_i, Y=y_j) = P(X=x_i)P(Y=y_j)$。\n   我们检验点(0, 0)：\n   $P(X=0, Y=0) = 0.2$\n   $P(X=0)P(Y=0) = 0.5 \\times 0.4 = 0.2$\n   这个点满足条件，我们继续检验其他点。\n   检验点(0, 1)：\n   $P(X=0, Y=1) = 0.3$\n   $P(X=0)P(Y=1) = 0.5 \\times 0.6 = 0.3$\n   这个点也满足条件。\n   检验点(1, 0)：\n   $P(X=1, Y=0) = 0.2$\n   $P(X=1)P(Y=0) = 0.5 \\times 0.4 = 0.2$\n   这个点也满足条件。\n   检验点(1, 1)：\n   $P(X=1, Y=1) = 0.3$\n   $P(X=1)P(Y=1) = 0.5 \\times 0.6 = 0.3$\n   这个点也满足条件。\n\n   因为对所有可能的(x, y)取值，都有 $P(X=x, Y=y) = P(X=x)P(Y=y)$ 成立，所以随机变量X和Y是相互独立的。"
+    },
+    {
+      "id": "P_e03_005",
+      "content": "设二维随机变量(X,Y)的联合概率密度为\n$$ f(x, y) = \\begin{cases} 8xy & 0 < x < y < 1 \\\\ 0 & \\text{其他} \\end{cases} $$\n判断X和Y是否相互独立。",
+      "solution_method": "随机变量独立性判断（连续型）",
+      "detailed_solution": "1. **分析支撑域：**\n   随机变量(X,Y)的取值范围（支撑域）是 $D = \\{(x,y)|0<x<y<1\\}$。这是一个三角形区域，不是一个矩形区域。对于连续型随机变量，如果其联合概率密度函数的支撑域不是一个矩形区域（或者可以表示为矩形区域的并集），则这两个随机变量必然不是相互独立的。\n\n2. **通过计算验证：**\n   我们也可以通过计算边缘密度并检验 $f(x,y) = f_X(x)f_Y(y)$ 来判断。\n   计算边缘密度函数：\n   对于 $0<x<1$：\n   $f_X(x) = \\int_x^1 8xy dy = 8x[\\frac{y^2}{2}]_x^1 = 4x(1-x^2)$\n   对于 $0<y<1$：\n   $f_Y(y) = \\int_0^y 8xy dx = 8y[\\frac{x^2}{2}]_0^y = 4y^3$\n   计算边缘密度的乘积：\n   $f_X(x)f_Y(y) = 4x(1-x^2) \\cdot 4y^3 = 16xy^3(1-x^2)$\n   显然，$f_X(x)f_Y(y) \\neq f(x,y)$。\n   因此，X和Y不相互独立。"
+    },
+    {
+      "id": "P_e03_006",
+      "content": "根据例题e03_001中的联合分布律，求在 Y=0 的条件下，X的条件分布律。",
+      "solution_method": "条件分布律定义",
+      "detailed_solution": "1. **回忆联合分布律和边缘分布律：**\n   联合分布律表 (c=0.1):\n\nY\\X |  0  |  1  |  2\n----|-----|-----|-----\n-1  | 0.1 | 0.1 | 0.2\n 0  | 0.2 | 0.1 | 0.1\n 1  | 0.1 | 0.1 | 0.0\n\n   Y的边缘分布律为 $P(Y=-1)=0.4, P(Y=0)=0.4, P(Y=1)=0.2$。\n\n2. **应用条件分布律公式：**\n   公式为 $P(X=x_i | Y=y_j) = \\frac{P(X=x_i, Y=y_j)}{P(Y=y_j)}$。\n   我们需要求 $P(X=x_i | Y=0)$。已知 $P(Y=0) = 0.4$。\n\n   $P(X=0|Y=0) = \\frac{P(X=0, Y=0)}{P(Y=0)} = \\frac{0.2}{0.4} = 0.5$\n\n   $P(X=1|Y=0) = \\frac{P(X=1, Y=0)}{P(Y=0)} = \\frac{0.1}{0.4} = 0.25$\n\n   $P(X=2|Y=0) = \\frac{P(X=2, Y=0)}{P(Y=0)} = \\frac{0.1}{0.4} = 0.25$\n\n3. **写出条件分布律表：**\n   在 Y=0 的条件下，X 的条件分布律为：\n\nX |  0  |  1   |  2\n--|-----|------|-----\np | 0.5 | 0.25 | 0.25\n\n   注意：条件概率之和应为1 ($0.5+0.25+0.25=1$)。"
+    },
+    {
+      "id": "P_e03_007",
+      "content": "根据例题e03_002中的概率密度函数，求：\n(1) 在 X=0.5 的条件下，Y 的条件概率密度函数 $f_{Y|X}(y|0.5)$。\n(2) 条件概率 P(Y > 1 | X = 0.5)。",
+      "solution_method": "条件概率密度函数定义",
+      "detailed_solution": "1. **回忆联合和边缘密度函数：**\n   $f(x,y) = \\frac{1}{5}(x+2y)$ for $0<x<1, 0<y<2$。\n   $f_X(x) = \\frac{1}{5}(2x+4)$ for $0<x<1$。\n\n2. **求条件概率密度函数 $f_{Y|X}(y|x)$：**\n   根据公式 $f_{Y|X}(y|x) = \\frac{f(x,y)}{f_X(x)}$，对于 $0<x<1, 0<y<2$：\n   $$f_{Y|X}(y|x) = \\frac{\\frac{1}{5}(x+2y)}{\\frac{1}{5}(2x+4)} = \\frac{x+2y}{2x+4}$$\n   当 X=0.5 时，我们得到 Y 的条件概率密度函数：\n   $$f_{Y|X}(y|0.5) = \\frac{0.5+2y}{2(0.5)+4} = \\frac{0.5+2y}{5} = \\frac{1+4y}{10}, \\quad 0<y<2$$\n\n3. **求条件概率 P(Y > 1 | X = 0.5)：**\n   使用上面求出的条件密度函数进行积分：\n   $$P(Y > 1 | X = 0.5) = \\int_1^2 f_{Y|X}(y|0.5) dy = \\int_1^2 \\frac{1+4y}{10} dy$$\n   $$= \\frac{1}{10} [y+2y^2]_1^2 = \\frac{1}{10} [(2+2(4)) - (1+2(1))] = \\frac{1}{10} [(2+8) - (3)] = \\frac{7}{10} = 0.7$$"
+    },
+    {
+      "id": "P_e03_008",
+      "content": "设随机变量 X 和 Y 相互独立，都服从参数为 $\\lambda$ 的指数分布。求概率 $P(X > Y)$。",
+      "solution_method": "利用独立性和二重积分",
+      "detailed_solution": "1. **写出联合概率密度函数：**\n   因为 X 和 Y 相互独立，所以它们的联合PDF是各自PDF的乘积。\n   X 的 PDF 为 $f_X(x) = \\lambda e^{-\\lambda x}, x > 0$。\n   Y 的 PDF 为 $f_Y(y) = \\lambda e^{-\\lambda y}, y > 0$。\n   联合 PDF 为 $f(x,y) = f_X(x)f_Y(y) = \\lambda^2 e^{-\\lambda(x+y)}$ for $x>0, y>0$。\n\n2. **建立积分表达式：**\n   概率 $P(X>Y)$ 是在区域 $D = \\{(x,y)|x>y, x>0, y>0\\}$ 上对联合PDF的积分。\n   $$P(X>Y) = \\iint_D \\lambda^2 e^{-\\lambda(x+y)} dxdy$$\n\n3. **计算积分：**\n   我们可以选择积分次序为 $dydx$ 或 $dxdy$。选择 $dxdy$ 更方便。\n   积分区域可以描述为 $0 < y < \\infty$ 和 $y < x < \\infty$。\n   $$P(X>Y) = \\int_0^{\\infty} dy \\int_y^{\\infty} \\lambda^2 e^{-\\lambda x} e^{-\\lambda y} dx$$\n   先对 x 积分：\n   $$\\int_y^{\\infty} \\lambda^2 e^{-\\lambda x} e^{-\\lambda y} dx = \\lambda e^{-\\lambda y} \\int_y^{\\infty} \\lambda e^{-\\lambda x} dx = \\lambda e^{-\\lambda y} [-e^{-\\lambda x}]_y^{\\infty} = \\lambda e^{-\\lambda y} (0 - (-e^{-\\lambda y})) = \\lambda e^{-2\\lambda y}$$\n   再对 y 积分：\n   $$\\int_0^{\\infty} \\lambda e^{-2\\lambda y} dy = \\frac{1}{2} \\int_0^{\\infty} 2\\lambda e^{-2\\lambda y} dy = \\frac{1}{2}[-e^{-2\\lambda y}]_0^{\\infty} = \\frac{1}{2}(0 - (-1)) = \\frac{1}{2}$$\n   **另解（利用对称性）：**\n   由于 X 和 Y 是独立同分布的连续型随机变量，那么 $P(X>Y) = P(Y>X)$。又因为 $P(X=Y)=0$，所以 $P(X>Y) + P(Y>X) = 1$。因此 $2P(X>Y)=1$，解得 $P(X>Y) = 1/2$。"
+    },
+    {
+      "id": "P_e03_009",
+      "content": "设随机变量X和Y相互独立，都服从[0, 1]上的均匀分布。求 Z = X+Y 的概率密度函数 $f_Z(z)$。",
+      "solution_method": "卷积公式",
+      "detailed_solution": "1. **写出X和Y的PDF：**\n   $$ f_X(x) = \\begin{cases} 1 & 0 \\le x \\le 1 \\\\ 0 & \\text{其他} \\end{cases} \\quad f_Y(y) = \\begin{cases} 1 & 0 \\le y \\le 1 \\\\ 0 & \\text{其他} \\end{cases} $$\n2. **应用卷积公式：**\n   因为X和Y独立，Z=X+Y的PDF为：\n   $$f_Z(z) = \\int_{-\\infty}^{+\\infty} f_X(x)f_Y(z-x)dx$$\n   被积函数 $f_X(x)f_Y(z-x)$ 非零的条件是 $0 \\le x \\le 1$ 且 $0 \\le z-x \\le 1$。 \n   $0 \\le z-x \\le 1 \\implies z-1 \\le x \\le z$。\n   所以，积分的非零区间为 $[0, 1] \\cap [z-1, z]$。\n\n3. **分情况讨论z的范围：**\n   Z = X+Y 的取值范围是 [0, 2]。\n   - **当 $0 \\le z < 1$ 时：**\n     积分区间为 $[0, z]$。此时 $f_Y(z-x)$ 为1。\n     $$f_Z(z) = \\int_0^z 1 \\cdot 1 dx = z$$\n   - **当 $1 \\le z \\le 2$ 时：**\n     积分区间为 $[z-1, 1]$。此时 $f_Y(z-x)$ 为1。\n     $$f_Z(z) = \\int_{z-1}^1 1 \\cdot 1 dx = [x]_{z-1}^1 = 1 - (z-1) = 2-z$$\n   - **当 z < 0 或 z > 2 时：**\n     积分区间为空集，积分为0。\n\n4. **总结Z的PDF：**\n   $$ f_Z(z) = \\begin{cases} z & 0 \\le z < 1 \\\\ 2-z & 1 \\le z \\le 2 \\\\ 0 & \\text{其他} \\end{cases} $$\n   这被称为三角分布。"
+    },
+    {
+      "id": "P_e03_010",
+      "content": "设X和Y是相互独立的随机变量，X服从参数为 $\\lambda$ 的指数分布，Y服从参数为 $\\mu$ 的指数分布。求Z=X+Y的概率密度函数。",
+      "solution_method": "卷积公式",
+      "detailed_solution": "1. **写出X和Y的PDF：**\n   $f_X(x) = \\lambda e^{-\\lambda x}, x>0$\n   $f_Y(y) = \\mu e^{-\\mu y}, y>0$\n\n2. **应用卷积公式：**\n   $f_Z(z) = \\int_{-\\infty}^{+\\infty} f_X(x)f_Y(z-x)dx$。\n   被积函数非零的条件是 $x>0$ 和 $z-x>0$，即 $0<x<z$。所以 $z>0$。\n   $$f_Z(z) = \\int_0^z (\\lambda e^{-\\lambda x})(\\mu e^{-\\mu(z-x)})dx = \\lambda \\mu e^{-\\mu z} \\int_0^z e^{-(\\lambda - \\mu)x} dx$$\n\n3. **分情况讨论 $\\lambda$ 和 $\\mu$ 的关系：**\n   - **情况一：$\\lambda \\neq \\mu$**\n     $$\\int_0^z e^{-(\\lambda - \\mu)x} dx = [\\frac{e^{-(\\lambda - \\mu)x}}{-(\\lambda - \\mu)}]_0^z = \\frac{e^{-(\\lambda - \\mu)z}-1}{\\mu - \\lambda}$$\n     $$f_Z(z) = \\lambda \\mu e^{-\\mu z} \\frac{e^{-\\lambda z}e^{\\mu z}-1}{\\mu - \\lambda} = \\frac{\\lambda \\mu}{\\mu - \\lambda}(e^{-\\lambda z} - e^{-\\mu z}), \\quad z>0$$\n\n   - **情况二：$\\lambda = \\mu$**\n     此时积分变为 $\\int_0^z e^0 dx = z$。\n     $$f_Z(z) = \\lambda^2 e^{-\\lambda z} \\int_0^z 1 dx = \\lambda^2 z e^{-\\lambda z}, \\quad z>0$$\n     这正是参数为 $k=2, \\lambda$ 的伽玛分布的PDF。\n\n4. **总结Z的PDF：**\n   $$ f_Z(z) = \\begin{cases} \\frac{\\lambda \\mu}{\\mu - \\lambda}(e^{-\\lambda z} - e^{-\\mu z}) & \\text{if } \\lambda \\neq \\mu, z>0 \\\\ \\lambda^2 z e^{-\\lambda z} & \\text{if } \\lambda = \\mu, z>0 \\\\ 0 & \\text{其他} \\end{cases} $$"
+    },
+    {
+      "id": "P_e03_011",
+      "content": "设随机变量(X,Y)的联合概率密度函数为 $f(x,y)$。求Z=Y/X的概率密度函数 $f_Z(z)$ 的一般公式。",
+      "solution_method": "分布函数法",
+      "detailed_solution": "1. **求Z的分布函数 $F_Z(z)$：**\n   $F_Z(z) = P(Z \\le z) = P(Y/X \\le z)$。\n   这个概率是在区域 $D_z = \\{(x,y) | y/x \\le z\\}$ 上对 $f(x,y)$ 的二重积分。\n   我们需要分 $x>0$ 和 $x<0$ 两种情况来讨论不等式 $y/x \\le z$。\n   - 如果 $x>0$, 不等式变为 $y \\le zx$。\n   - 如果 $x<0$, 不等式变为 $y \\ge zx$。\n   所以，\n   $$F_Z(z) = \\iint_{D_z} f(x,y)dxdy = \\int_0^{\\infty}dx \\int_{-\\infty}^{zx} f(x,y)dy + \\int_{-\\infty}^0 dx \\int_{zx}^{\\infty} f(x,y)dy$$\n\n2. **求Z的概率密度函数 $f_Z(z)$：**\n   对 $F_Z(z)$ 关于z求导，根据莱布尼茨积分法则：\n   $$\\frac{d}{dz} \\int_0^{\\infty}dx \\int_{-\\infty}^{zx} f(x,y)dy = \\int_0^{\\infty}dx [\\frac{\\partial}{\\partial z} \\int_{-\\infty}^{zx} f(x,y)dy] = \\int_0^{\\infty} x f(x, zx) dx$$\n   $$\\frac{d}{dz} \\int_{-\\infty}^0 dx \\int_{zx}^{\\infty} f(x,y)dy = \\int_{-\\infty}^0 dx [\\frac{\\partial}{\\partial z} \\int_{zx}^{\\infty} f(x,y)dy] = \\int_{-\\infty}^0 -x f(x, zx) dx$$\n   将两部分相加：\n   $$f_Z(z) = F_Z'(z) = \\int_0^{\\infty} x f(x, zx) dx - \\int_{-\\infty}^0 x f(x, zx) dx$$ \n   这个表达式可以统一写成一个积分：\n   $$f_Z(z) = \\int_{-\\infty}^{\\infty} |x| f(x, zx) dx$$"
+    },
+    {
+      "id": "P_e03_012",
+      "content": "设X和Y是相互独立的标准正态随机变量，即 $X \\sim N(0,1), Y \\sim N(0,1)$。求 $Z=Y/X$ 的概率密度函数。",
+      "solution_method": "变量替换法或利用商的分布公式",
+      "detailed_solution": "1. **写出联合PDF：**\n   由于独立性，$f(x,y) = f_X(x)f_Y(y) = \\frac{1}{\\sqrt{2\\pi}}e^{-x^2/2} \\cdot \\frac{1}{\\sqrt{2\\pi}}e^{-y^2/2} = \\frac{1}{2\\pi}e^{-(x^2+y^2)/2}$。\n\n2. **方法一：利用商的分布公式**\n   使用上一题的结论 $f_Z(z) = \\int_{-\\infty}^{\\infty} |x| f(x, zx) dx$。\n   $$f_Z(z) = \\int_{-\\infty}^{\\infty} |x| \\frac{1}{2\\pi} e^{-(x^2+(zx)^2)/2} dx = \\frac{1}{2\\pi} \\int_{-\\infty}^{\\infty} |x| e^{-x^2(1+z^2)/2} dx$$\n   由于被积函数是偶函数，我们可以计算正半轴的积分再乘以2：\n   $$f_Z(z) = 2 \\cdot \\frac{1}{2\\pi} \\int_0^{\\infty} x e^{-x^2(1+z^2)/2} dx = \\frac{1}{\\pi} \\int_0^{\\infty} x e^{-x^2(1+z^2)/2} dx$$\n   做换元，令 $u = x^2(1+z^2)/2$，则 $du = x(1+z^2)dx$，所以 $xdx = \\frac{du}{1+z^2}$。\n   $$f_Z(z) = \\frac{1}{\\pi} \\int_0^{\\infty} e^{-u} \\frac{du}{1+z^2} = \\frac{1}{\\pi(1+z^2)} \\int_0^{\\infty} e^{-u} du = \\frac{1}{\\pi(1+z^2)} [-e^{-u}]_0^{\\infty} = \\frac{1}{\\pi(1+z^2)}$$\n   这就是柯西(Cauchy)分布的PDF。\n\n3. **方法二：变量替换(极坐标法)**\n   令 $x = r\\cos\\theta, y = r\\sin\\theta$。则 $z=y/x = \\tan\\theta$。\n   联合PDF在极坐标下为 $f(r,\\theta) = \\frac{1}{2\\pi}e^{-r^2/2}$。注意这里的 $f(r,\\theta)$ 是关于 $(r,\\theta)$ 的密度，需要雅可比行列式 $J=r$。\n   $f(r,\\theta) = \\frac{r}{2\\pi}e^{-r^2/2}$ for $r>0, 0 \\le \\theta < 2\\pi$。\n   为了求 $\\theta$ 的边际分布，对 $r$ 积分：\n   $$f_\\Theta(\\theta) = \\int_0^{\\infty} \\frac{r}{2\\pi}e^{-r^2/2} dr = \\frac{1}{2\\pi}[-e^{-r^2/2}]_0^{\\infty} = \\frac{1}{2\\pi}$$\n   所以 $\\Theta$ 在 $[0, 2\\pi)$ 上服从均匀分布。 \n   $Z = \\tan\\Theta$。我们求Z的分布函数。\n   $F_Z(z) = P(Z \\le z) = P(\\tan\\Theta \\le z)$。在一个周期 $(-\\pi/2, \\pi/2)$ 内，$\\Theta$ 的取值是 $\\arctan(z)$，所以 $P(\\Theta \\le \\arctan(z)) = \\int_{-\\pi/2}^{\\arctan z} \\frac{1}{2\\pi} d\\theta + \\int_{\\pi/2}^{\\pi+\\arctan z} \\frac{1}{2\\pi}d\\theta = \\frac{1}{2\\pi}(\\arctan(z)+\\frac{\\pi}{2}) + \\frac{1}{2\\pi}(\\pi+\\arctan(z)-\\frac{\\pi}{2}) = \\frac{\\arctan(z)}{\\pi} + \\frac{1}{2}$。\n   $f_Z(z) = F_Z'(z) = \\frac{1}{\\pi(1+z^2)}$。"
+    },
+    {
+      "id": "P_e03_013",
+      "content": "已知随机变量 $X \\sim N(10, 6^2)$，$Y \\sim N(5, 8^2)$，且X与Y相互独立。求Z=X-Y的分布以及概率 P(Z < 3)。",
+      "solution_method": "正态分布的可加性（推广到线性组合）",
+      "detailed_solution": "1. **求 Z=X-Y 的分布：**\n   根据正态分布的性质，相互独立的正态随机变量的线性组合仍然服从正态分布。\n   设 $Z = aX+bY$，则 $E(Z) = aE(X)+bE(Y)$ 且 $D(Z) = a^2D(X)+b^2D(Y)$ (因为X,Y独立)。\n   在本题中，Z = X - Y，即 a=1, b=-1。\n   $E(Z) = E(X) - E(Y) = 10 - 5 = 5$。\n   $D(Z) = (1)^2D(X) + (-1)^2D(Y) = D(X)+D(Y) = 6^2 + 8^2 = 36 + 64 = 100 = 10^2$。\n   所以，$Z \\sim N(5, 10^2)$。\n\n2. **计算概率 P(Z < 3)：**\n   将 Z 标准化：\n   $$P(Z < 3) = P\\left(\\frac{Z - E(Z)}{\\sqrt{D(Z)}} < \\frac{3 - 5}{10}\\right)$$\n   $$= P\\left(\\text{StandardNormal} < -0.2\\right) = \\Phi(-0.2)$$\n   根据标准正态分布的对称性，$\\Phi(-0.2) = 1 - \\Phi(0.2)$。\n   查标准正态分布表得 $\\Phi(0.2) \\approx 0.5793$。\n   所以，$P(Z < 3) \\approx 1 - 0.5793 = 0.4207$。"
+    },
+    {
+      "id": "P_e03_014",
+      "content": "某商店的两个收银台在1小时内接待的顾客数分别为随机变量X和Y，设X和Y相互独立，且都服从泊松分布，参数分别为 $\\lambda_1=10, \\lambda_2=15$。求在这1小时内，两个收银台总共接待的顾客数少于20人的概率。",
+      "solution_method": "泊松分布的可加性",
+      "detailed_solution": "1. **确定总顾客数的分布：**\n   设 $Z$ 为两个收银台接待的总顾客数，则 $Z = X+Y$。\n   已知 $X \\sim P(10)$，$Y \\sim P(15)$，且X与Y相互独立。\n   根据泊松分布的可加性，两个独立泊松变量之和仍服从泊松分布，其参数为原来参数之和。\n   所以，$Z \\sim P(10+15) = P(25)$。\n\n2. **计算概率：**\n   Z 的分布律为 $P(Z=k) = \\frac{e^{-25}25^k}{k!}, k=0,1,2,...$\n   我们需要计算 $P(Z < 20) = P(Z \\le 19)$。\n   $$P(Z < 20) = \\sum_{k=0}^{19} P(Z=k) = \\sum_{k=0}^{19} \\frac{e^{-25}25^k}{k!}$$\n   这是一个累积概率。在没有计算器或软件的情况下，这个值很难精确计算。题目旨在考察对泊松分布可加性的理解。如果需要数值解，通常会使用统计软件或正态近似（因为 $\\lambda=25$ 很大）。\n\n   **正态近似（补充）：**\n   当 $\\lambda$ 很大时（通常 $\\lambda > 20$），泊松分布 $P(\\lambda)$ 可以用正态分布 $N(\\lambda, \\lambda)$ 来近似。\n   $Z \\sim P(25)$ 近似于 $N(25, 25)$。\n   使用连续性校正：\n   $P(Z < 20) = P(Z \\le 19) \\approx P(\\text{Normal} \\le 19.5)$\n   标准化：\n   $$P\\left(\\frac{Z_{norm}-25}{\\sqrt{25}} \\le \\frac{19.5-25}{5}\\right) = P(\\text{StandardNormal} \\le -1.1) = \\Phi(-1.1)$$\n   $$= 1 - \\Phi(1.1) \\approx 1 - 0.8643 = 0.1357$$"
+    },
+    {
+      "id": "P_e03_015",
+      "content": "设两个电子元件的寿命 $X_1, X_2$ 相互独立，且都服从参数为 $\\lambda=0.1$ 的指数分布。将这两个元件串联使用，求整个系统的寿命 $N$ 的分布；将它们并联使用，求整个系统的寿命 $M$ 的分布。",
+      "solution_method": "最大值与最小值的分布",
+      "detailed_solution": "1. **确定系统寿命与随机变量的关系：**\n   - **串联系统：** 系统在一个元件损坏时即失效。所以系统寿命 $N = \\min(X_1, X_2)$。\n   - **并联系统：** 系统在一个元件尚能工作时即可工作。所以系统寿命 $M = \\max(X_1, X_2)$。\n\n2. **写出单个元件寿命的分布函数：**\n   单个元件的寿命 $X \\sim Exp(0.1)$，其CDF为：\n   $$F_X(x) = P(X \\le x) = 1 - e^{-0.1x}, \\quad x > 0$$\n\n3. **求串联系统寿命 N 的分布：**\n   $N = \\min(X_1, X_2)$。其CDF为：\n   $$F_N(z) = P(N \\le z) = 1 - P(N > z) = 1 - P(X_1>z, X_2>z)$$\n   因为独立，所以：\n   $$F_N(z) = 1 - P(X_1>z)P(X_2>z) = 1 - (1-F_{X_1}(z))(1-F_{X_2}(z))$$\n   $$F_N(z) = 1 - (e^{-0.1z})(e^{-0.1z}) = 1 - e^{-0.2z}, \\quad z > 0$$\n   这正是参数为 $2\\lambda = 0.2$ 的指数分布的CDF。所以串联系统的寿命 $N \\sim Exp(0.2)$。\n   其PDF为 $f_N(z) = 0.2e^{-0.2z}, z>0$。\n\n4. **求并联系统寿命 M 的分布：**\n   $M = \\max(X_1, X_2)$。其CDF为：\n   $$F_M(z) = P(M \\le z) = P(X_1 \\le z, X_2 \\le z)$$\n   因为独立，所以：\n   $$F_M(z) = P(X_1 \\le z)P(X_2 \\le z) = F_{X_1}(z)F_{X_2}(z) = (1 - e^{-0.1z})^2, \\quad z > 0$$\n   其PDF为对CDF求导：\n   $$f_M(z) = F_M'(z) = 2(1 - e^{-0.1z})(-e^{-0.1z})(-0.1) = 0.2e^{-0.1z}(1-e^{-0.1z}), \\quad z > 0$$"
+    },
+    {
+      "id": "P_e03_016",
+      "content": "设 $X_1, ..., X_n$ 是独立同分布的随机变量，其共同的分布函数为 $F(x)$，概率密度函数为 $f(x)$。令 $M = \\max(X_1, ..., X_n)$，$N = \\min(X_1, ..., X_n)$。求 M 和 N 的概率密度函数。",
+      "solution_method": "最大值与最小值的分布（一般情况）",
+      "detailed_solution": "1. **求 M 的分布函数与密度函数：**\n   $M = \\max(X_1, ..., X_n)$。\n   其分布函数 $F_M(z) = P(M \\le z)$。\n   事件 $\\{M \\le z\\}$ 等价于事件 $\\{X_1 \\le z, X_2 \\le z, ..., X_n \\le z\\}$。\n   由于 $X_i$ 相互独立，所以：\n   $$F_M(z) = P(X_1 \\le z) P(X_2 \\le z) \\cdots P(X_n \\le z) = [F(z)]^n$$\n   其概率密度函数为对CDF求导：\n   $$f_M(z) = F_M'(z) = n[F(z)]^{n-1}F'(z) = n[F(z)]^{n-1}f(z)$$\n\n2. **求 N 的分布函数与密度函数：**\n   $N = \\min(X_1, ..., X_n)$。\n   其分布函数 $F_N(z) = P(N \\le z) = 1 - P(N > z)$。\n   事件 $\\{N > z\\}$ 等价于事件 $\\{X_1 > z, X_2 > z, ..., X_n > z\\}$。\n   由于 $X_i$ 相互独立，所以：\n   $$P(N > z) = P(X_1 > z)P(X_2 > z) \\cdots P(X_n > z) = [1-F(z)]^n$$\n   因此，N的分布函数为：\n   $$F_N(z) = 1 - [1-F(z)]^n$$\n   其概率密度函数为对CDF求导：\n   $$f_N(z) = F_N'(z) = -n[1-F(z)]^{n-1}(-f(z)) = n[1-F(z)]^{n-1}f(z)$$"
+    },
+    {
+      "id": "P_e03_017",
+      "content": "设二维随机变量(X,Y)的联合概率密度为\n$$ f(x, y) = \\begin{cases} e^{-y} & 0 < x < y < \\infty \\\\ 0 & \\text{其他} \\end{cases} $$\n求：(1) 边缘密度函数 $f_X(x)$ 和 $f_Y(y)$；(2) 条件密度函数 $f_{X|Y}(x|y)$ 和 $f_{Y|X}(y|x)$。",
+      "solution_method": "边缘密度与条件密度函数的计算",
+      "detailed_solution": "1. **求边缘密度函数：**\n   对于 $x>0$：\n   $$f_X(x) = \\int_{-\\infty}^{\\infty} f(x,y)dy = \\int_x^{\\infty} e^{-y}dy = [-e^{-y}]_x^{\\infty} = 0 - (-e^{-x}) = e^{-x}$$\n   所以 $X \\sim Exp(1)$。\n\n   对于 $y>0$：\n   $$f_Y(y) = \\int_{-\\infty}^{\\infty} f(x,y)dx = \\int_0^y e^{-y}dx = e^{-y} [x]_0^y = y e^{-y}$$\n   所以 Y 服从参数为 $k=2, \\lambda=1$ 的伽玛分布。\n\n2. **求条件密度函数：**\n   当 $f_Y(y) > 0$ (即 $y>0$) 时，在 $0<x<y$ 的范围内：\n   $$f_{X|Y}(x|y) = \\frac{f(x,y)}{f_Y(y)} = \\frac{e^{-y}}{y e^{-y}} = \\frac{1}{y}$$\n   所以，在给定 $Y=y$ 的条件下，X 服从 $[0, y]$ 上的均匀分布。\n   $$f_{X|Y}(x|y) = \\begin{cases} 1/y & 0 < x < y \\\\ 0 & \\text{其他} \\end{cases}$$\n\n   当 $f_X(x)>0$ (即 $x>0$) 时，在 $y>x$ 的范围内：\n   $$f_{Y|X}(y|x) = \\frac{f(x,y)}{f_X(x)} = \\frac{e^{-y}}{e^{-x}} = e^{-(y-x)}$$\n   所以，在给定 $X=x$ 的条件下，Y 的分布是一个平移的指数分布。\n   $$f_{Y|X}(y|x) = \\begin{cases} e^{-(y-x)} & y>x \\\\ 0 & \\text{其他} \\end{cases}$$"
+    },
+    {
+      "id": "P_e03_018",
+      "content": "设随机变量X和Y相互独立，都服从[0,1]上的均匀分布。求 U=X+Y 和 V=X-Y 的联合概率密度函数 $f_{U,V}(u,v)$。",
+      "solution_method": "二维随机变量的函数分布（雅可比变换法）",
+      "detailed_solution": "1. **确定变换和反变换：**\n   变换：$u=x+y, v=x-y$。\n   反变换：求解x, y关于u, v的表达式。两式相加得 $2x=u+v \\implies x=\\frac{u+v}{2}$。两式相减得 $2y=u-v \\implies y=\\frac{u-v}{2}$。\n\n2. **计算雅可比行列式：**\n   $$J = \\det \\begin{pmatrix} \\frac{\\partial x}{\\partial u} & \\frac{\\partial x}{\\partial v} \\\\ \\frac{\\partial y}{\\partial u} & \\frac{\\partial y}{\\partial v} \\end{pmatrix} = \\det \\begin{pmatrix} 1/2 & 1/2 \\\\ 1/2 & -1/2 \\end{pmatrix} = (1/2)(-1/2) - (1/2)(1/2) = -1/4 - 1/4 = -1/2$$\n   其绝对值为 $|J| = 1/2$。\n\n3. **确定(U,V)的取值范围：**\n   原始范围是 $D_{XY} = \\{(x,y)|0<x<1, 0<y<1\\}$，这是一个正方形，顶点为 (0,0), (1,0), (1,1), (0,1)。\n   将顶点变换到UV平面：\n   - (0,0) -> u=0, v=0\n   - (1,0) -> u=1, v=1\n   - (1,1) -> u=2, v=0\n   - (0,1) -> u=1, v=-1\n   新的区域 $D_{UV}$ 是一个由点 (0,0), (1,1), (2,0), (1,-1) 构成的菱形（旋转了的正方形）。\n   这个区域可以由四个不等式描述：$0<u+v<2, 0<u-v<2$。\n\n4. **写出联合PDF：**\n   $f_{X,Y}(x,y) = 1$ 在 $D_{XY}$ 上。\n   $f_{U,V}(u,v) = f_{X,Y}(x(u,v), y(u,v)) \\cdot |J| = 1 \\cdot \\frac{1}{2} = \\frac{1}{2}$。\n   所以，(U,V)的联合概率密度函数为：\n   $$ f_{U,V}(u,v) = \\begin{cases} 1/2 & (u,v) \\in D_{UV} \\\\ 0 & \\text{其他} \\end{cases} $$\n   其中 $D_{UV}$ 是由 $v=u, v=u-2, v=-u, v=2-u$ 四条直线围成的区域。"
+    },
+    {
+      "id": "P_e03_019",
+      "content": "向一个边长为2的正方形区域内随机投掷一个点，该正方形的中心在原点，边与坐标轴平行。求该点到原点的距离的平方Z小于等于1的概率。",
+      "solution_method": "几何概型",
+      "detailed_solution": "1. **确定随机变量和区域：**\n   设投掷点的坐标为(X,Y)。根据题意，(X,Y)在区域 $D = \\{(x,y)| -1 \\le x \\le 1, -1 \\le y \\le 1\\}$ 上服从均匀分布。\n   区域D的面积 $A_D = 2 \\times 2 = 4$。\n   该点的联合PDF为 $f(x,y)=1/4$ for $(x,y) \\in D$。\n\n2. **确定所求事件：**\n   点到原点的距离的平方为 $Z = X^2+Y^2$。\n   我们要求的是概率 $P(Z \\le 1) = P(X^2+Y^2 \\le 1)$。\n\n3. **计算概率：**\n   根据几何概型的思想，该概率等于有利区域的面积与总区域面积之比。\n   有利区域是 $D_{fav} = \\{(x,y)|-1 \\le x \\le 1, -1 \\le y \\le 1, x^2+y^2 \\le 1\\}$。\n   这个区域就是以原点为中心，半径为1的圆盘，因为它完全包含在边长为2的正方形内。\n   有利区域的面积 $A_{fav} = \\pi (1)^2 = \\pi$。\n\n   所以，所求概率为：\n   $$P(X^2+Y^2 \\le 1) = \\frac{A_{fav}}{A_D} = \\frac{\\pi}{4}$$\n\n   **另解（积分法）：**\n   $$P(X^2+Y^2 \\le 1) = \\iint_{x^2+y^2 \\le 1} f(x,y)dxdy = \\iint_{x^2+y^2 \\le 1} \\frac{1}{4} dxdy$$\n   $$= \\frac{1}{4} \\times (\\text{单位圆的面积}) = \\frac{1}{4} \\times \\pi = \\frac{\\pi}{4}$$"
+    },
+    {
+      "id": "P_e03_020",
+      "content": "一个盒子里有3个红球，4个白球，5个蓝球。从中不放回地随机抽取3个球。设X为抽到的红球数，Y为抽到的白球数。求(X,Y)的联合分布律 $P(X=x, Y=y)$ 和概率 $P(X=1, Y=1)$。",
+      "solution_method": "组合计数（超几何分布的推广）",
+      "detailed_solution": "1. **确定变量的取值范围：**\n   抽3个球，所以 $x, y$ 都是非负整数，且 $x+y \\le 3$。\n   $x$ 的可能取值为 0, 1, 2, 3。\n   $y$ 的可能取值为 0, 1, 2, 3。\n\n2. **计算总的样本空间大小：**\n   总共有 $3+4+5=12$ 个球。从中抽取3个的总方法数为：\n   $$N = C_{12}^3 = \\frac{12 \\times 11 \\times 10}{3 \\times 2 \\times 1} = 2 \\times 11 \\times 10 = 220$$\n\n3. **推导联合分布律公式：**\n   事件 $\\{X=x, Y=y\\}$ 意味着抽到了 $x$ 个红球，$y$ 个白球，以及 $3-x-y$ 个蓝球。\n   要实现这一点，需要满足 $0 \\le x \\le 3, 0 \\le y \\le 4, 0 \\le 3-x-y \\le 5$。\n   抽到 $x$ 个红球的方法数是 $C_3^x$。\n   抽到 $y$ 个白球的方法数是 $C_4^y$。\n   抽到 $3-x-y$ 个蓝球的方法数是 $C_5^{3-x-y}$。\n   根据乘法原理，实现 $\\{X=x, Y=y\\}$ 的方法数为 $C_3^x C_4^y C_5^{3-x-y}$。\n\n   所以，联合分布律为：\n   $$P(X=x, Y=y) = \\frac{C_3^x C_4^y C_5^{3-x-y}}{C_{12}^3}, \\quad \\text{其中 } x,y \\ge 0, x+y \\le 3$$\n\n4. **计算 P(X=1, Y=1)：**\n   将 $x=1, y=1$ 代入公式。此时抽到的蓝球数为 $3-1-1=1$。\n   $$P(X=1, Y=1) = \\frac{C_3^1 C_4^1 C_5^1}{C_{12}^3}$$\n   $$= \\frac{3 \\times 4 \\times 5}{220} = \\frac{60}{220} = \\frac{6}{22} = \\frac{3}{11}$$"
+    },
+    {
+      "id": "P_e03_021",
+      "content": "设二维随机变量(X,Y)的联合分布函数为：\n$$ F(x, y) = \\begin{cases} (1-e^{-ax})(1-e^{-by}) & x > 0, y > 0 \\\\ 0 & \\text{其他} \\end{cases} $$\n其中 a>0, b>0。求(X,Y)的联合概率密度函数 $f(x,y)$，并判断X,Y是否独立。",
+      "solution_method": "利用分布函数与密度函数关系求导、独立性判断",
+      "detailed_solution": "1. **求联合概率密度函数：**\n   对于连续型随机变量，联合概率密度函数是联合分布函数关于x和y的二阶混合偏导数：\n   $$f(x,y) = \\frac{\\partial^2 F(x,y)}{\\partial x \\partial y}$$\n   当 $x>0, y>0$ 时：\n   先对x求偏导：\n   $$\\frac{\\partial F(x,y)}{\\partial x} = \\frac{\\partial}{\\partial x}[(1-e^{-ax})(1-e^{-by})] = (ae^{-ax})(1-e^{-by})$$\n   再对y求偏导：\n   $$f(x,y) = \\frac{\\partial}{\\partial y}[(ae^{-ax})(1-e^{-by})] = ae^{-ax}(be^{-by}) = abe^{-ax-by}$$\n   所以，联合概率密度函数为：\n   $$ f(x, y) = \\begin{cases} abe^{-ax-by} & x > 0, y > 0 \\\\ 0 & \\text{其他} \\end{cases} $$\n\n2. **判断独立性：**\n   我们需要求出边缘概率密度函数。\n   对于 $x>0$:\n   $$f_X(x) = \\int_0^{\\infty} abe^{-ax-by} dy = ae^{-ax} \\int_0^{\\infty} be^{-by} dy = ae^{-ax}[-e^{-by}]_0^{\\infty} = ae^{-ax}(0 - (-1)) = ae^{-ax}$$\n   所以 $X \\sim Exp(a)$。\n\n   对于 $y>0$:\n   $$f_Y(y) = \\int_0^{\\infty} abe^{-ax-by} dx = be^{-by} \\int_0^{\\infty} ae^{-ax} dx = be^{-by}[-e^{-ax}]_0^{\\infty} = be^{-by}$$\n   所以 $Y \\sim Exp(b)$。\n\n   检验 $f(x,y) = f_X(x)f_Y(y)$：\n   $f_X(x)f_Y(y) = (ae^{-ax})(be^{-by}) = abe^{-ax-by} = f(x,y)$。\n   由于联合概率密度函数等于边缘概率密度函数的乘积，且支撑域是矩形区域 $(0, \\infty) \\times (0, \\infty)$，所以X和Y相互独立。"
+    },
+    {
+      "id": "P_e03_022",
+      "content": "设随机变量(X,Y)的联合概率密度函数为 $f(x,y)=2e^{-x-2y}$，其中 $x>0, y>0$。求：\n(1) $P(X>1, Y<1)$；\n(2) $P(X<Y)$。",
+      "solution_method": "二重积分在指定区域上的计算",
+      "detailed_solution": "1. **计算 $P(X>1, Y<1)$：**\n   该概率对应于在矩形区域 $D_1 = \\{(x,y)|1<x<\\infty, 0<y<1\\}$ 上的积分。\n   $$P(X>1, Y<1) = \\int_1^{\\infty} dx \\int_0^1 2e^{-x-2y} dy$$\n   积分可以分离，因为被积函数可分离且积分域是矩形：\n   $$= \\left(\\int_1^{\\infty} e^{-x} dx\\right) \\left(\\int_0^1 2e^{-2y} dy\\right)$$\n   $$= ([-e^{-x}]_1^{\\infty}) ([-e^{-2y}]_0^1) = (0 - (-e^{-1})) ((-e^{-2}) - (-e^0)) = e^{-1}(1-e^{-2})$$\n\n2. **计算 $P(X<Y)$：**\n   该概率对应于在区域 $D_2 = \\{(x,y)|0<x<y<\\infty\\}$ 上的积分。\n   $$P(X<Y) = \\iint_{D_2} 2e^{-x-2y} dxdy$$\n   选择积分次序为 $dxdy$ 更方便：\n   $$= \\int_0^{\\infty} dy \\int_0^y 2e^{-x-2y} dx$$\n   先对x积分：\n   $$\\int_0^y 2e^{-x-2y} dx = 2e^{-2y} \\int_0^y e^{-x}dx = 2e^{-2y}[-e^{-x}]_0^y = 2e^{-2y}(-e^{-y}+1) = 2e^{-3y} - 2e^{-2y}$$\n   再对y积分：\n   $$\\int_0^{\\infty} (2e^{-3y} - 2e^{-2y}) dy = [-\\frac{2}{3}e^{-3y} + e^{-2y}]_0^{\\infty}$$\n   $$= (0 - 0) - (-\\frac{2}{3} + 1) = -\\frac{1}{3}$$\n   计算有误，重新计算。积分次序换为 $dydx$：\n   区域为 $0<x<\\infty, x<y<\\infty$。\n   $$P(X<Y) = \\int_0^{\\infty} dx \\int_x^{\\infty} 2e^{-x-2y} dy$$\n   先对y积分：\n   $$\\int_x^{\\infty} 2e^{-x-2y} dy = e^{-x} \\int_x^{\\infty} 2e^{-2y} dy = e^{-x}[-e^{-2y}]_x^{\\infty} = e^{-x}(0 - (-e^{-2x})) = e^{-3x}$$\n   再对x积分：\n   $$\\int_0^{\\infty} e^{-3x} dx = [-\\frac{1}{3}e^{-3x}]_0^{\\infty} = 0 - (-\\frac{1}{3}) = \\frac{1}{3}$$"
+    },
+    {
+      "id": "P_e03_023",
+      "content": "设随机变量(X,Y)在由四个顶点(0,0), (2,0), (3,1), (1,1)构成的平行四边形区域D上服从均匀分布。求常数C，以及边缘概率密度函数 $f_X(x)$。",
+      "solution_method": "几何图形面积计算、分段积分",
+      "detailed_solution": "1. **求区域面积和联合PDF：**\n   该平行四边形的底为2（从x=0到x=2），高为1。所以面积 $A=2 \\times 1 = 2$。\n   因为是均匀分布，所以联合PDF为：\n   $$f(x,y) = C = 1/A = 1/2, \\quad (x,y) \\in D$$\n\n2. **描述积分区域D：**\n   区域D由四条直线围成：\n   $y=0$ (下边)\n   $y=1$ (上边)\n   $y = x-1$ 或 $x=y+1$ (左斜边，过(1,0)和(2,1) -> 错误, 是过(1,1)和(2,0) -> $y=-x+2$)\n   $y = x$ (左斜边，过(0,0)和(1,1))\n   $y = x-2$ (右斜边，过(2,0)和(3,1))\n   所以区域D是 $0 \\le y \\le 1$，$y \\le x \\le y+2$。\n\n3. **求边缘密度函数 $f_X(x)$：**\n   需要对y积分，但x的范围决定了y的积分限，需要分段讨论x。\n   - 当 $0 \\le x < 1$ 时, y的范围是 $0 \\le y \\le x$。 $f_X(x) = \\int_0^x \\frac{1}{2} dy = \\frac{x}{2}$。\n   - 当 $1 \\le x < 2$ 时, y的范围是 $0 \\le y \\le 1$。 $f_X(x) = \\int_0^1 \\frac{1}{2} dy = \\frac{1}{2}$。\n   - 当 $2 \\le x \\le 3$ 时, y的范围是 $x-2 \\le y \\le 1$。 $f_X(x) = \\int_{x-2}^1 \\frac{1}{2} dy = \\frac{1}{2}(1-(x-2)) = \\frac{3-x}{2}$。\n\n4. **总结 $f_X(x)$：**\n   $$ f_X(x) = \\begin{cases} x/2 & 0 \\le x < 1 \\\\ 1/2 & 1 \\le x < 2 \\\\ (3-x)/2 & 2 \\le x \\le 3 \\\\ 0 & \\text{其他} \\end{cases} $$"
+    },
+    {
+      "id": "P_e03_024",
+      "content": "设随机变量X, Y i.i.d.服从 $N(0, \\sigma^2)$。证明 $U=X+Y$ 和 $V=X-Y$ 相互独立。",
+      "solution_method": "雅可比变换法，验证联合密度等于边缘密度之积",
+      "detailed_solution": "1. **求U和V的分布：**\n   根据正态分布的线性组合性质，U和V都服从正态分布。\n   $E(U) = E(X)+E(Y) = 0$\n   $D(U) = D(X)+D(Y) = 2\\sigma^2$\n   $E(V) = E(X)-E(Y) = 0$\n   $D(V) = D(X)+D(Y) = 2\\sigma^2$\n   所以 $U \\sim N(0, 2\\sigma^2)$，$V \\sim N(0, 2\\sigma^2)$。\n\n2. **求(U,V)的联合PDF：**\n   使用雅可比变换法。反变换为 $x = (u+v)/2, y=(u-v)/2$。雅可比行列式的绝对值为 $|J|=1/2$。\n   X,Y的联合PDF为 $f_{X,Y}(x,y) = \\frac{1}{2\\pi\\sigma^2}e^{-(x^2+y^2)/(2\\sigma^2)}$。\n   $x^2+y^2 = (\\frac{u+v}{2})^2 + (\\frac{u-v}{2})^2 = \\frac{1}{4}(u^2+2uv+v^2 + u^2-2uv+v^2) = \\frac{u^2+v^2}{2}$。\n   所以(U,V)的联合PDF为：\n   $$f_{U,V}(u,v) = f_{X,Y}(x(u,v), y(u,v))|J| = \\frac{1}{2\\pi\\sigma^2} e^{-\\frac{u^2+v^2}{4\\sigma^2}} \\cdot \\frac{1}{2} = \\frac{1}{4\\pi\\sigma^2} e^{-(u^2+v^2)/(4\\sigma^2)}$$\n\n3. **判断独立性：**\n   U的PDF为 $f_U(u) = \\frac{1}{\\sqrt{2\\pi(2\\sigma^2)}}e^{-u^2/(2(2\\sigma^2))} = \\frac{1}{2\\sigma\\sqrt{\\pi}}e^{-u^2/(4\\sigma^2)}$。\n   V的PDF为 $f_V(v) = \\frac{1}{2\\sigma\\sqrt{\\pi}}e^{-v^2/(4\\sigma^2)}$。\n   两者的乘积为：\n   $$f_U(u)f_V(v) = (\\frac{1}{2\\sigma\\sqrt{\\pi}})^2 e^{-(u^2+v^2)/(4\\sigma^2)} = \\frac{1}{4\\pi\\sigma^2} e^{-(u^2+v^2)/(4\\sigma^2)}$$\n   可见 $f_{U,V}(u,v) = f_U(u)f_V(v)$。因此U和V相互独立。"
+    },
+    {
+      "id": "P_e03_025",
+      "content": "设X, Y是相互独立的标准正态随机变量。求 $R = \\sqrt{X^2+Y^2}$ 的概率密度函数。",
+      "solution_method": "分布函数法结合极坐标变换",
+      "detailed_solution": "1. **求R的分布函数 $F_R(r)$：**\n   $R$的取值范围是 $r \\ge 0$。当 $r < 0$ 时，$F_R(r)=0$。\n   当 $r \\ge 0$ 时：\n   $F_R(r) = P(R \\le r) = P(\\sqrt{X^2+Y^2} \\le r) = P(X^2+Y^2 \\le r^2)$。\n   这个概率是在以原点为圆心，半径为r的圆盘区域上对(X,Y)的联合PDF进行积分。\n   (X,Y)的联合PDF为 $f(x,y) = \\frac{1}{2\\pi}e^{-(x^2+y^2)/2}$。\n\n2. **使用极坐标计算积分：**\n   令 $x=\\rho\\cos\\theta, y=\\rho\\sin\\theta$，则 $dxdy = \\rho d\\rho d\\theta$。\n   积分区域变为 $0 \\le \\rho \\le r, 0 \\le \\theta \\le 2\\pi$。\n   $$F_R(r) = \\iint_{x^2+y^2 \\le r^2} \\frac{1}{2\\pi}e^{-(x^2+y^2)/2} dxdy = \\int_0^{2\\pi}d\\theta \\int_0^r \\frac{1}{2\\pi}e^{-\\rho^2/2} \\rho d\\rho$$\n   $$= \\frac{2\\pi}{2\\pi} \\int_0^r \\rho e^{-\\rho^2/2} d\\rho = [-e^{-\\rho^2/2}]_0^r = -e^{-r^2/2} - (-e^0) = 1-e^{-r^2/2}$$\n\n3. **求R的概率密度函数 $f_R(r)$：**\n   对CDF求导：\n   $$f_R(r) = F_R'(r) = \\frac{d}{dr}(1-e^{-r^2/2}) = -e^{-r^2/2} \\cdot (-r) = re^{-r^2/2}, \\quad r \\ge 0$$\n   这被称为瑞利(Rayleigh)分布。"
+    },
+    {
+      "id": "P_e03_026",
+      "content": "设二维随机变量(X,Y)的联合PDF为 $f(x,y)=2, 0<x<y<1$。求条件期望 $E(X|Y=y)$。",
+      "solution_method": "求条件密度函数后计算期望",
+      "detailed_solution": "1. **求Y的边缘密度函数 $f_Y(y)$：**\n   对于 $0<y<1$:\n   $$f_Y(y) = \\int_0^y 2 dx = 2[x]_0^y = 2y$$\n\n2. **求条件密度函数 $f_{X|Y}(x|y)$：**\n   对于 $0<x<y<1$:\n   $$f_{X|Y}(x|y) = \\frac{f(x,y)}{f_Y(y)} = \\frac{2}{2y} = \\frac{1}{y}$$\n   这表明在给定 $Y=y$ 的条件下，X服从 $(0,y)$ 上的均匀分布。\n\n3. **计算条件期望 $E(X|Y=y)$：**\n   $$E(X|Y=y) = \\int_{-\\infty}^{\\infty} x f_{X|Y}(x|y) dx = \\int_0^y x \\cdot \\frac{1}{y} dx$$\n   $$= \\frac{1}{y} [\\frac{x^2}{2}]_0^y = \\frac{1}{y} \\frac{y^2}{2} = \\frac{y}{2}$$\n   所以 $E(X|Y=y) = y/2$。"
+    },
+    {
+      "id": "P_e03_027",
+      "content": "设 $X \\sim P(\\lambda_1)$, $Y \\sim P(\\lambda_2)$ 且相互独立。求在 $X+Y=n$ 的条件下，X的条件分布律。",
+      "solution_method": "条件分布律定义和泊松分布性质",
+      "detailed_solution": "1. **确定相关分布：**\n   $X \\sim P(\\lambda_1) \\implies P(X=k) = \\frac{e^{-\\lambda_1}\\lambda_1^k}{k!}, k=0,1,2,...$\n   $Y \\sim P(\\lambda_2) \\implies P(Y=m) = \\frac{e^{-\\lambda_2}\\lambda_2^m}{m!}, m=0,1,2,...$\n   由于独立性，$Z = X+Y \\sim P(\\lambda_1+\\lambda_2)$，所以 $P(X+Y=n) = \\frac{e^{-(\\lambda_1+\\lambda_2)}(\\lambda_1+\\lambda_2)^n}{n!}$。\n\n2. **应用条件分布律公式：**\n   我们要求 $P(X=k | X+Y=n)$，其中 $k$ 是整数且 $0 \\le k \\le n$。\n   $$P(X=k | X+Y=n) = \\frac{P(X=k, X+Y=n)}{P(X+Y=n)} = \\frac{P(X=k, Y=n-k)}{P(X+Y=n)}$$\n   由于X,Y独立，分子为 $P(X=k)P(Y=n-k)$。\n   $$P(X=k | X+Y=n) = \\frac{(\\frac{e^{-\\lambda_1}\\lambda_1^k}{k!}) \\cdot (\\frac{e^{-\\lambda_2}\\lambda_2^{n-k}}{(n-k)!})}{\\frac{e^{-(\\lambda_1+\\lambda_2)}(\\lambda_1+\\lambda_2)^n}{n!}}$$\n\n3. **化简表达式：**\n   $$= \\frac{e^{-(\\lambda_1+\\lambda_2)}\\lambda_1^k \\lambda_2^{n-k} n!}{k!(n-k)! e^{-(\\lambda_1+\\lambda_2)}(\\lambda_1+\\lambda_2)^n} = \\frac{n!}{k!(n-k)!} \\frac{\\lambda_1^k \\lambda_2^{n-k}}{(\\lambda_1+\\lambda_2)^n}$$\n   $$= C_n^k \\left(\\frac{\\lambda_1}{\\lambda_1+\\lambda_2}\\right)^k \\left(\\frac{\\lambda_2}{\\lambda_1+\\lambda_2}\\right)^{n-k} = C_n^k p^k (1-p)^{n-k}$$\n   其中 $p = \\frac{\\lambda_1}{\\lambda_1+\\lambda_2}$。\n\n   这正是二项分布 $B(n, p)$ 的概率分布律。所以，在 $X+Y=n$ 的条件下，X服从参数为n和 $p=\\frac{\\lambda_1}{\\lambda_1+\\lambda_2}$ 的二项分布。"
+    },
+    {
+      "id": "P_e03_028",
+      "content": "设随机变量X和Y独立同分布于[0,1]上的均匀分布。求 Z=|X-Y| 的概率密度函数。",
+      "solution_method": "几何法或分布函数法",
+      "detailed_solution": "**方法一：几何法**\n1. (X,Y)在边长为1的正方形区域 $D=[0,1]\\times[0,1]$ 上服从均匀分布，其联合PDF为1。\n2. 概率 $P(Z \\le z) = P(|X-Y| \\le z) = P(-z \\le X-Y \\le z)$。其中 $0 \\le z \\le 1$。\n3. 这个不等式 $-z \\le x-y \\le z$ 在正方形区域内定义了一个“有利区域”。其边界为 $y=x-z$ 和 $y=x+z$。\n4. “不利区域”由两个小三角形组成：\n   - 右上角：$x-y > z \\implies y < x-z$。该三角形顶点为 (z,0), (1,0), (1, 1-z)。面积为 $\\frac{1}{2}(1-z)(1-z) = \\frac{1}{2}(1-z)^2$。\n   - 左下角：$x-y < -z \\implies y > x+z$。该三角形顶点为 (0,z), (0,1), (1-z, 1)。面积为 $\\frac{1}{2}(1-z)(1-z) = \\frac{1}{2}(1-z)^2$。\n5. 不利区域总面积为 $(1-z)^2$。有利区域面积为 $1 - (1-z)^2 = 1 - (1-2z+z^2) = 2z-z^2$。\n6. Z的分布函数 $F_Z(z) = P(Z \\le z) = \\frac{\\text{有利面积}}{\\text{总面积}} = 2z-z^2$ for $0 \\le z \\le 1$。\n7. Z的概率密度函数 $f_Z(z) = F_Z'(z) = 2-2z$ for $0 \\le z \\le 1$。\n\n**方法二：分布函数法（略）**\n可以计算 $F_Z(z) = \\iint_{|x-y|\\le z} 1 dxdy$，过程与几何法类似但用积分表达，结果相同。"
+    },
+    {
+      "id": "P_e03_029",
+      "content": "设随机变量Y在给定X=x的条件下的分布为(0,x)上的均匀分布，而X的边缘分布为参数是1的指数分布。求(X,Y)的联合密度函数和Y的边缘密度函数。",
+      "solution_method": "利用公式 $f(x,y)=f_{Y|X}(y|x)f_X(x)$",
+      "detailed_solution": "1. **写出已知的PDF：**\n   $X \\sim Exp(1) \\implies f_X(x) = e^{-x}, x>0$。\n   $Y|(X=x) \\sim U(0,x) \\implies f_{Y|X}(y|x) = 1/x, 0<y<x$。\n\n2. **求联合密度函数 $f(x,y)$：**\n   根据公式 $f(x,y) = f_{Y|X}(y|x)f_X(x)$，我们得到：\n   $$f(x,y) = \\frac{1}{x} e^{-x}$$\n   这个公式成立的区域是 $x>0$ 且 $0<y<x$。所以在其他地方 $f(x,y)=0$。\n   $$ f(x, y) = \\begin{cases} \\frac{1}{x}e^{-x} & 0 < y < x \\\\ 0 & \\text{其他} \\end{cases} $$\n\n3. **求Y的边缘密度函数 $f_Y(y)$：**\n   需要对x积分。对于给定的 $y>0$，x的积分范围是 $y < x < \\infty$。\n   $$f_Y(y) = \\int_{-\\infty}^{\\infty} f(x,y)dx = \\int_y^{\\infty} \\frac{1}{x}e^{-x} dx$$\n   这个积分 $\\int \\frac{e^{-x}}{x} dx$ 不是初等函数，它定义了指数积分函数 $Ei(x)$。因此，Y的边缘密度函数不能用初等函数表示。本题重点在于考察联合密度的构造。"
+    },
+    {
+      "id": "P_e03_030",
+      "content": "设随机变量X和Y独立同分布于[0,1]上的均匀分布。求 Z=XY 的概率密度函数。",
+      "solution_method": "分布函数法",
+      "detailed_solution": "1. **求Z的分布函数 $F_Z(z)$：**\n   Z的取值范围是[0,1]。当 $z<0, F_Z(z)=0$; 当 $z>1, F_Z(z)=1$。\n   当 $0 \\le z \\le 1$ 时：\n   $F_Z(z) = P(Z \\le z) = P(XY \\le z)$。\n   (X,Y)在单位正方形 $D=[0,1]\\times[0,1]$ 上均匀分布，联合PDF为1。\n   $F_Z(z)$ 等于区域 $D_z = \\{(x,y)|0\\le x \\le 1, 0\\le y \\le 1, xy \\le z\\}$ 的面积。\n\n2. **计算区域面积：**\n   区域 $D_z$ 在双曲线 $y=z/x$ 的下方。我们将积分区域分为两部分：\n   - 当 $0 \\le x \\le z$ 时，y的范围是 $0 \\le y \\le 1$。这部分的面积是 $\\int_0^z 1 dx = z$。\n   - 当 $z < x \\le 1$ 时，y的范围是 $0 \\le y \\le z/x$。这部分的面积是 $\\int_z^1 \\frac{z}{x} dx = z[\\ln x]_z^1 = z(\\ln 1 - \\ln z) = -z\\ln z$。\n   总面积为 $F_Z(z) = z - z\\ln z$。\n\n3. **求Z的概率密度函数 $f_Z(z)$：**\n   对CDF求导：\n   $f_Z(z) = F_Z'(z) = \\frac{d}{dz}(z-z\\ln z) = 1 - (1 \\cdot \\ln z + z \\cdot \\frac{1}{z}) = 1 - (\\ln z + 1) = -\\ln z$。\n\n4. **总结Z的PDF：**\n   $$ f_Z(z) = \\begin{cases} -\\ln z & 0 < z \\le 1 \\\\ 0 & \\text{其他} \\end{cases} $$"
+    },
+    {
+      "id": "P_e03_031",
+      "content": "使用例题e03_001中的联合分布律，计算随机变量X和Y的协方差 $Cov(X,Y)$。",
+      "solution_method": "协方差公式 $Cov(X,Y)=E(XY)-E(X)E(Y)$",
+      "detailed_solution": "1. **计算边缘分布和期望：**\n   从e03_001的解中，我们有：\n   X的分布律：$P(X=0)=0.4, P(X=1)=0.3, P(X=2)=0.3$\n   $E(X) = 0(0.4) + 1(0.3) + 2(0.3) = 0.9$\n   Y的分布律：$P(Y=-1)=0.4, P(Y=0)=0.4, P(Y=1)=0.2$\n   $E(Y) = -1(0.4) + 0(0.4) + 1(0.2) = -0.4 + 0.2 = -0.2$\n\n2. **计算 $E(XY)$：**\n   $E(XY) = \\sum_i \\sum_j x_i y_j P(X=x_i, Y=y_j)$\n   我们需要遍历所有联合概率非零的点：\n   $E(XY) = (0)(-1)(0.1) + (1)(-1)(0.1) + (2)(-1)(0.2) + (0)(0)(0.2) + (1)(0)(0.1) + (2)(0)(0.1) + (0)(1)(0.1) + (1)(1)(0.1) + (2)(1)(0.0)$\n   $E(XY) = 0 - 0.1 - 0.4 + 0 + 0 + 0 + 0 + 0.1 + 0 = -0.4$\n\n3. **计算协方差：**\n   $Cov(X,Y) = E(XY) - E(X)E(Y) = -0.4 - (0.9)(-0.2) = -0.4 - (-0.18) = -0.22$"
+    },
+    {
+      "id": "P_e03_032",
+      "content": "构造一个例子，说明两个随机变量X,Y不相关（即协方差为0），但它们不相互独立。",
+      "solution_method": "利用对称性构造联合分布",
+      "detailed_solution": "1. **构造随机变量X：**\n   设随机变量X的分布律为：\n\nX | -1  |  0  |  1\n--|-----|-----|-----\np | 1/3 | 1/3 | 1/3\n\n2. **构造随机变量Y：**\n   令 $Y = X^2$。显然，Y是完全由X决定的，因此它们是相关的，不相互独立。\n   Y的取值为 0 和 1。我们来求Y的分布律：\n   $P(Y=0) = P(X^2=0) = P(X=0) = 1/3$\n   $P(Y=1) = P(X^2=1) = P(X=-1 \\text{ or } X=1) = P(X=-1) + P(X=1) = 1/3 + 1/3 = 2/3$\n\n3. **计算协方差 $Cov(X,Y)$：**\n   首先计算期望：\n   $E(X) = (-1)(1/3) + (0)(1/3) + (1)(1/3) = 0$\n   $E(Y) = E(X^2) = (-1)^2(1/3) + (0)^2(1/3) + (1)^2(1/3) = 1/3 + 0 + 1/3 = 2/3$\n   接下来计算 $E(XY)$：\n   $E(XY) = E(X \\cdot X^2) = E(X^3)$\n   $E(X^3) = (-1)^3(1/3) + (0)^3(1/3) + (1)^3(1/3) = -1/3 + 0 + 1/3 = 0$\n   最后计算协方差：\n   $Cov(X,Y) = E(XY) - E(X)E(Y) = 0 - (0)(2/3) = 0$\n\n4. **结论：**\n   我们构造的X和Y，其协方差为0（不相关），但Y是X的函数，因此它们不相互独立。这证明了不相关不一定独立。"
+    },
+    {
+      "id": "P_e03_033",
+      "content": "设随机变量 $X \\sim U(0,1)$，$Y \\sim Exp(1)$，且X,Y相互独立。求Z=X+Y的概率密度函数。",
+      "solution_method": "卷积公式",
+      "detailed_solution": "1. **写出PDFs和卷积公式：**\n   $f_X(x) = 1, 0<x<1$。\n   $f_Y(y) = e^{-y}, y>0$。\n   $f_Z(z) = \\int_{-\\infty}^{\\infty} f_X(x)f_Y(z-x)dx$。\n   被积函数非零的条件是 $0<x<1$ 且 $z-x>0$ (即 $x<z$)。\n   所以积分区间是 $[0,1] \\cap (-\\infty, z)$。\n\n2. **分情况讨论z的范围：**\n   Z=X+Y的取值范围是 $(0, \\infty)$。\n   - **当 $0 < z \\le 1$ 时：**\n     积分区间是 $0<x<z$。\n     $$f_Z(z) = \\int_0^z 1 \\cdot e^{-(z-x)} dx = e^{-z} \\int_0^z e^x dx = e^{-z}[e^x]_0^z = e^{-z}(e^z-1) = 1-e^{-z}$$\n   - **当 $z > 1$ 时：**\n     积分区间是 $0<x<1$。\n     $$f_Z(z) = \\int_0^1 1 \\cdot e^{-(z-x)} dx = e^{-z} \\int_0^1 e^x dx = e^{-z}[e^x]_0^1 = e^{-z}(e-1)$$\n\n3. **总结Z的PDF：**\n   $$ f_Z(z) = \\begin{cases} 1-e^{-z} & 0 < z \\le 1 \\\\ (e-1)e^{-z} & z > 1 \\\\ 0 & \\text{其他} \\end{cases} $$"
+    },
+    {
+      "id": "P_e03_034",
+      "content": "设X, Y是来自总体 $N(0,1)$ 的简单随机样本。求 $U = X/|Y|$ 的概率密度函数。",
+      "solution_method": "分布函数法",
+      "detailed_solution": "1. **确定相关分布：**\n   $X \\sim N(0,1)$。\n   $|Y|$ 的分布需要先求。令 $W=|Y|$。对于 $w>0$:\n   $F_W(w) = P(|Y| \\le w) = P(-w \\le Y \\le w) = \\Phi(w) - \\Phi(-w) = 2\\Phi(w)-1$。\n   $f_W(w) = F_W'(w) = 2\\phi(w) = 2 \\frac{1}{\\sqrt{2\\pi}}e^{-w^2/2} = \\sqrt{\\frac{2}{\\pi}}e^{-w^2/2}$ for $w>0$。\n\n2. **求U的分布函数 $F_U(u)$：**\n   $F_U(u) = P(U \\le u) = P(X/|Y| \\le u) = P(X \\le u|Y|)$。\n   由于X和|Y|独立，其联合PDF为 $f(x,w) = f_X(x)f_W(w)$。\n   $$F_U(u) = \\int_0^{\\infty} dw \\int_{-\\infty}^{uw} f_X(x)f_W(w) dx = \\int_0^{\\infty} f_W(w) [\\int_{-\\infty}^{uw} f_X(x)dx] dw$$\n   $$= \\int_0^{\\infty} f_W(w) \\Phi(uw) dw$$\n\n3. **对 $F_U(u)$ 求导得到 $f_U(u)$：**\n   $$f_U(u) = \\frac{d}{du} \\int_0^{\\infty} f_W(w) \\Phi(uw) dw = \\int_0^{\\infty} f_W(w) \\frac{\\partial}{\\partial u}\\Phi(uw) dw$$\n   $$= \\int_0^{\\infty} f_W(w) \\cdot w \\phi(uw) dw$$\n   代入 $f_W(w)$ 和 $\\phi(uw)$:\n   $$= \\int_0^{\\infty} (\\sqrt{\\frac{2}{\\pi}}e^{-w^2/2}) \\cdot w \\cdot (\\frac{1}{\\sqrt{2\\pi}}e^{-(uw)^2/2}) dw$$\n   $$= \\frac{1}{\\pi} \\int_0^{\\infty} w e^{-w^2(1+u^2)/2} dw$$\n   这个积分与e03_012中的类似。令 $t = w^2(1+u^2)/2$, $dt=w(1+u^2)dw$。\n   $$f_U(u) = \\frac{1}{\\pi} \\int_0^{\\infty} e^{-t} \\frac{dt}{1+u^2} = \\frac{1}{\\pi(1+u^2)}$$\n   这正是标准柯西分布。与 $X/Y$ 的分布相同。"
+    },
+    {
+      "id": "P_e03_035",
+      "content": "设 $X_1, X_2, X_3$ 是相互独立的连续型随机变量，它们同分布。求概率 $P(X_1 < X_2 < X_3)$。",
+      "solution_method": "对称性分析",
+      "detailed_solution": "1. **列出所有可能的排序：**\n   对于三个不同的数值，总共有 $3! = 6$ 种可能的排序方式：\n   1. $X_1 < X_2 < X_3$\n   2. $X_1 < X_3 < X_2$\n   3. $X_2 < X_1 < X_3$\n   4. $X_2 < X_3 < X_1$\n   5. $X_3 < X_1 < X_2$\n   6. $X_3 < X_2 < X_1$\n\n2. **利用对称性：**\n   因为 $X_1, X_2, X_3$ 是独立同分布 (i.i.d.) 的，这意味着它们在统计上是无法区分的。因此，任何一种特定的排序发生的概率都应该是相同的。\n   令 $p = P(X_1 < X_2 < X_3)$。则上述6种排序中，每一种发生的概率都是 $p$。\n\n3. **考虑等号情况：**\n   因为 $X_1, X_2, X_3$ 是连续型随机变量，任意两个变量取值相等的概率为0。例如 $P(X_1=X_2)=0$。\n   因此，所有样本点几乎必然会对应于这6种严格不等的排序之一。\n\n4. **求解概率：**\n   这6个互斥事件的概率之和为1。\n   $$6p = 1$$\n   $$p = \\frac{1}{6}$$\n   所以，$P(X_1 < X_2 < X_3) = 1/6$。\n   这个结论可以推广到n个i.i.d.的连续随机变量，任意一种特定排序的概率是 $1/n!$。"
+    },
+    {
+      "id": "P_e03_036",
+      "content": "设X,Y是独立同分布的参数为1的指数随机变量。证明 $U = X+Y$ 和 $V = X/(X+Y)$ 相互独立。",
+      "solution_method": "雅可比变换法",
+      "detailed_solution": "1. **确定变换和反变换：**\n   变换：$u=x+y, v=x/(x+y)$。\n   反变换：从 $v=x/u$ 得到 $x=uv$。代入第一个式子 $u=uv+y$，得到 $y=u-uv=u(1-v)$。\n   所以 $x=uv, y=u(1-v)$。\n\n2. **计算雅可比行列式：**\n   $$J = \\det \\begin{pmatrix} \\frac{\\partial x}{\\partial u} & \\frac{\\partial x}{\\partial v} \\\\ \\frac{\\partial y}{\\partial u} & \\frac{\\partial y}{\\partial v} \\end{pmatrix} = \\det \\begin{pmatrix} v & u \\\\ 1-v & -u \\end{pmatrix} = -uv - u(1-v) = -uv - u + uv = -u$$\n   其绝对值为 $|J| = u$ (因为 $x,y>0$,所以$u=x+y>0$)\n\n3. **确定(U,V)的取值范围：**\n   原区域 $x>0, y>0$。\n   $u=x+y > 0$。\n   $v=x/(x+y)$，因为 $x>0, y>0$，所以 $0 < v < 1$。\n   所以新区域是 $u>0, 0<v<1$。\n\n4. **写出联合PDF并判断独立性：**\n   $f_{X,Y}(x,y) = e^{-x}e^{-y} = e^{-(x+y)}$ for $x,y>0$。\n   $$f_{U,V}(u,v) = f_{X,Y}(uv, u(1-v)) |J| = e^{-u} \\cdot u$$\n   这个联合PDF在区域 $u>0, 0<v<1$ 上成立。\n   我们可以将 $f_{U,V}(u,v)$ 分解为两个函数的乘积：\n   $g(u) = ue^{-u}, u>0$\n   $h(v) = 1, 0<v<1$\n   即 $f_{U,V}(u,v) = g(u)h(v)$。\n   U的边缘密度 $f_U(u) = \\int_0^1 ue^{-u}dv = ue^{-u}$ (Gamma(2,1)分布)。\n   V的边缘密度 $f_V(v) = \\int_0^{\\infty} ue^{-u}du = 1$ (U(0,1)分布)。\n   由于 $f_{U,V}(u,v) = f_U(u)f_V(v)$ 且支撑域为矩形，所以U和V相互独立。"
+    },
+    {
+      "id": "P_e03_037",
+      "content": "设(X,Y)的联合PDF为 $f(x,y)=e^{-x-y}, x>0, y>0$。计算条件概率 $P(X>2 | X+Y>3)$。",
+      "solution_method": "利用条件概率定义和二重积分",
+      "detailed_solution": "1. **应用条件概率公式：**\n   $$P(A|B) = \\frac{P(A \\cap B)}{P(B)}$$\n   令事件 $A = \\{X>2\\}$，事件 $B = \\{X+Y>3\\}$。\n   $A \\cap B = \\{X>2, X+Y>3\\}$。\n\n2. **计算分母 $P(B) = P(X+Y>3)$：**\n   令 $Z=X+Y$。由于X,Y是独立的Exp(1)变量，Z服从Gamma(2,1)分布，其PDF为 $f_Z(z)=ze^{-z}, z>0$。\n   $$P(Z>3) = \\int_3^{\\infty} ze^{-z}dz$$\n   使用分部积分法： $\\int ze^{-z}dz = -ze^{-z} - \\int -e^{-z}dz = -ze^{-z}-e^{-z}$。\n   $$P(Z>3) = [-e^{-z}(z+1)]_3^{\\infty} = 0 - (-e^{-3}(3+1)) = 4e^{-3}$$\n\n3. **计算分子 $P(A \\cap B) = P(X>2, X+Y>3)$：**\n   这是一个二重积分：\n   $$P(A \\cap B) = \\iint_{x>2, x+y>3} e^{-x-y} dxdy = \\int_2^{\\infty} e^{-x} dx \\int_{3-x}^{\\infty} e^{-y} dy$$\n   当 $x>2$时，有 $3-x>0$ 和 $3-x<1$ 两种情况。这里$y>0$始终成立。所以\n   内层积分：$\\int_{\\max(0, 3-x)}^{\\infty} e^{-y}dy$。因为 $x>2$, $3-x<1$, 所以 $3-x$可能为负，但$y$的定义域是$y>0$,所以下限是$\\max(0,3-x)$。\n   - 若 $2<x<3$, 下限是 $3-x$。$\\int_{3-x}^{\\infty} e^{-y}dy = e^{-(3-x)}$。\n   - 若 $x \\ge 3$, 下限是 $0$。$\\int_0^{\\infty} e^{-y}dy = 1$。\n   外层积分需要分段：\n   $$\\int_2^3 e^{-x} e^{-(3-x)} dx + \\int_3^{\\infty} e^{-x} \\cdot 1 dx$$ \n   $$= \\int_2^3 e^{-3} dx + [-e^{-x}]_3^{\\infty} = e^{-3}[x]_2^3 + (0 - (-e^{-3})) = e^{-3}(3-2) + e^{-3} = e^{-3} + e^{-3} = 2e^{-3}$$\n\n4. **计算最终概率：**\n   $$P(X>2 | X+Y>3) = \\frac{2e^{-3}}{4e^{-3}} = \\frac{1}{2}$$"
+    },
+    {
+      "id": "P_e03_038",
+      "content": "设随机变量(X,Y)的联合分布函数为 $F(x,y)$。求概率 $P(a < X \\le b, c < Y \\le d)$ 的表达式。",
+      "solution_method": "利用联合分布函数的性质",
+      "detailed_solution": "1. **几何解释：**\n   所求概率对应于随机点(X,Y)落入矩形区域 $D = (a,b] \\times (c,d]$ 的概率。\n   我们可以通过四个无限大的区域的概率进行加减来得到这个矩形区域的概率。\n   $P(X \\le x, Y \\le y) = F(x,y)$ 是点落在 $(-\\infty, x] \\times (-\\infty, y]$ 区域的概率。\n\n2. **推导公式：**\n   考虑区域 $R_1 = \\{(x,y)|x \\le b, y \\le d\\}$，其概率为 $F(b,d)$。\n   区域 $R_1$ 包含了我们想要的矩形D，但还多了一些部分。\n   我们需要减去区域 $R_2 = \\{(x,y)|x \\le a, y \\le d\\}$ 和 $R_3 = \\{(x,y)|x \\le b, y \\le c\\}$。\n   $P(R_2) = F(a,d)$, $P(R_3) = F(b,c)$。\n   但是，当我们减去 $R_2$ 和 $R_3$ 时，区域 $R_4 = \\{(x,y)|x \\le a, y \\le c\\}$ 被减去了两次。\n   所以需要把 $P(R_4) = F(a,c)$ 加回来。\n\n3. **最终公式：**\n   根据容斥原理，可得：\n   $$P(a < X \\le b, c < Y \\le d) = P(R_1) - P(R_2) - P(R_3) + P(R_4)$$\n   $$= F(b,d) - F(a,d) - F(b,c) + F(a,c)$$\n   这是计算任意矩形区域概率的基本公式。"
+    },
+    {
+      "id": "P_e03_039",
+      "content": "设(X,Y)在由 $y=x^2$ 和 $y=1$ 所围成的区域D上服从均匀分布。\n(1) 求X和Y的边缘概率密度函数。\n(2) X和Y是否独立？",
+      "solution_method": "均匀分布、边缘密度计算、独立性判断",
+      "detailed_solution": "1. **求区域面积和联合PDF：**\n   区域D为 $D = \\{(x,y)| -1 \\le x \\le 1, x^2 \\le y \\le 1\\}$。\n   面积 $A = \\int_{-1}^1 (1-x^2)dx = [x - \\frac{x^3}{3}]_{-1}^1 = (1-\\frac{1}{3}) - (-1+\\frac{1}{3}) = \\frac{2}{3} - (-\\frac{2}{3}) = \\frac{4}{3}$。\n   联合PDF为 $f(x,y) = 1/A = 3/4$ 在区域D上。\n\n2. **求边缘PDF：**\n   对于 $f_X(x)$，当 $-1 \\le x \\le 1$ 时：\n   $$f_X(x) = \\int_{x^2}^1 \\frac{3}{4} dy = \\frac{3}{4}[y]_{x^2}^1 = \\frac{3}{4}(1-x^2)$$\n   对于 $f_Y(y)$，当 $0 \\le y \\le 1$ 时, x的范围是 $-\\sqrt{y} \\le x \\le \\sqrt{y}$。\n   $$f_Y(y) = \\int_{-\\sqrt{y}}^{\\sqrt{y}} \\frac{3}{4} dx = \\frac{3}{4}[x]_{-\\sqrt{y}}^{\\sqrt{y}} = \\frac{3}{4}(\\sqrt{y} - (-\\sqrt{y})) = \\frac{3}{2}\\sqrt{y}$$\n\n3. **判断独立性：**\n   支撑域D不是矩形区域，所以X,Y不独立。\n   我们也可以通过计算验证：\n   $f_X(x)f_Y(y) = \\frac{3}{4}(1-x^2) \\cdot \\frac{3}{2}\\sqrt{y} = \\frac{9}{8}(1-x^2)\\sqrt{y}$。\n   显然 $f_X(x)f_Y(y) \\neq f(x,y)$。\n   因此，X和Y不独立。"
+    },
+    {
+      "id": "P_e03_040",
+      "content": "设随机变量X和Y相互独立，且 $X \\sim N(\\mu_1, \\sigma_1^2)$, $Y \\sim N(\\mu_2, \\sigma_2^2)$。求 $Z = aX+bY+c$ 的概率密度函数，其中a,b,c为常数且ab≠0。",
+      "solution_method": "正态分布的线性组合性质",
+      "detailed_solution": "1. **确定Z的分布类型：**\n   根据正态分布的一个重要性质，相互独立的正态随机变量的线性组合仍然服从正态分布。因此，Z服从正态分布。\n\n2. **求Z的期望 $E(Z)$：**\n   利用期望的线性性质：\n   $$E(Z) = E(aX+bY+c) = aE(X) + bE(Y) + c$$\n   $$E(Z) = a\\mu_1 + b\\mu_2 + c$$\n\n3. **求Z的方差 $D(Z)$：**\n   利用方差的性质：\n   $D(aX+bY+c) = D(aX+bY)$ (常数c不影响方差)\n   由于X和Y相互独立，所以 $D(aX+bY) = D(aX)+D(bY)$。\n   $D(aX) = a^2D(X) = a^2\\sigma_1^2$\n   $D(bY) = b^2D(Y) = b^2\\sigma_2^2$\n   因此，\n   $$D(Z) = a^2\\sigma_1^2 + b^2\\sigma_2^2$$\n\n4. **写出Z的概率密度函数：**\n   既然Z服从正态分布，且我们已经求出了它的期望和方差，我们可以直接写出其概率密度函数。\n   令 $\\mu_Z = a\\mu_1 + b\\mu_2 + c$ 和 $\\sigma_Z^2 = a^2\\sigma_1^2 + b^2\\sigma_2^2$。\n   则 $Z \\sim N(\\mu_Z, \\sigma_Z^2)$。\n   其PDF为：\n   $$f_Z(z) = \\frac{1}{\\sqrt{2\\pi\\sigma_Z^2}} e^{-\\frac{(z-\\mu_Z)^2}{2\\sigma_Z^2}} = \\frac{1}{\\sqrt{2\\pi(a^2\\sigma_1^2 + b^2\\sigma_2^2)}} e^{-\\frac{(z-(a\\mu_1 + b\\mu_2 + c))^2}{2(a^2\\sigma_1^2 + b^2\\sigma_2^2)}}$$"
+    },
+    {
+      "id": "P_e03_041",
+      "content": "甲乙两人约定在中午12点到1点之间在某地会面。设两人的到达时间是相互独立的，且都在[0, 60]分钟内服从均匀分布。先到者等候另一人15分钟，过时即离去。求两人能会面的概率。",
+      "solution_method": "几何概型",
+      "detailed_solution": "1. **建立模型：**\n   设甲的到达时间为随机变量X，乙的到达时间为随机变量Y。根据题意，X和Y相互独立，且都服从[0, 60]上的均匀分布。\n   (X,Y)的联合分布是在一个边长为60的正方形区域 $D = [0,60] \\times [0,60]$ 上的均匀分布。\n   该区域的总面积为 $A_{total} = 60 \\times 60 = 3600$。\n\n2. **确定会面条件：**\n   两人能会面的条件是他们到达的时间差的绝对值不超过15分钟。\n   即 $|X-Y| \\le 15$。\n   这个不等式等价于 $-15 \\le X-Y \\le 15$，也即 $Y \\le X+15$ 和 $Y \\ge X-15$。\n\n3. **计算有利区域面积：**\n   我们可以在XY平面上画出总区域（正方形）和有利区域。\n   有利区域是夹在直线 $y=x+15$ 和 $y=x-15$ 之间的部分，且在正方形内部。\n   计算不利区域的面积更容易。不利区域为 $|X-Y| > 15$，即 $Y > X+15$ 或 $Y < X-15$。\n   - 区域1 ($Y > X+15$)：在正方形左上角的一个三角形。其顶点为(0, 15), (0, 60), (45, 60)。底为45，高为45。面积 $A_1 = \\frac{1}{2} \\times 45 \\times 45 = 1012.5$。\n   - 区域2 ($Y < X-15$)：在正方形右下角的一个三角形。其顶点为(15, 0), (60, 0), (60, 45)。底为45，高为45。面积 $A_2 = \\frac{1}{2} \\times 45 \\times 45 = 1012.5$。\n   不利区域的总面积 $A_{unfav} = A_1 + A_2 = 2025$。\n   有利区域的面积 $A_{fav} = A_{total} - A_{unfav} = 3600 - 2025 = 1575$。\n\n4. **计算概率：**\n   $$P(\\text{会面}) = \\frac{A_{fav}}{A_{total}} = \\frac{1575}{3600} = \\frac{63}{144} = \\frac{7}{16}$$\n   所以，两人能会面的概率是 7/16。"
+    },
+    {
+      "id": "P_e03_042",
+      "content": "设随机变量X的概率密度函数为 $f(x) = \\frac{1}{2} e^{-|x|}, -\\infty < x < \\infty$。令 $Y=X^2$，求Y的概率密度函数 $f_Y(y)$。",
+      "solution_method": "分布函数法",
+      "detailed_solution": "1. **确定Y的取值范围：**\n   由于 $Y=X^2$，所以Y的取值范围是 $y \\ge 0$。\n\n2. **求Y的分布函数 $F_Y(y)$：**\n   对于 $y<0$, $F_Y(y) = 0$。\n   对于 $y \\ge 0$：\n   $F_Y(y) = P(Y \\le y) = P(X^2 \\le y) = P(-\\sqrt{y} \\le X \\le \\sqrt{y})$\n   $$= \\int_{-\\sqrt{y}}^{\\sqrt{y}} f(x) dx = \\int_{-\\sqrt{y}}^{\\sqrt{y}} \\frac{1}{2} e^{-|x|} dx$$\n   由于被积函数是偶函数，积分区间关于原点对称，所以：\n   $$= 2 \\int_0^{\\sqrt{y}} \\frac{1}{2} e^{-x} dx = \\int_0^{\\sqrt{y}} e^{-x} dx$$\n   $$= [-e^{-x}]_0^{\\sqrt{y}} = -e^{-\\sqrt{y}} - (-e^0) = 1 - e^{-\\sqrt{y}}$$\n\n3. **求Y的概率密度函数 $f_Y(y)$：**\n   对CDF求导：\n   $$f_Y(y) = F_Y'(y) = \\frac{d}{dy}(1-e^{-\\sqrt{y}}) = -e^{-\\sqrt{y}} \\cdot (-\\frac{1}{2\\sqrt{y}}) = \\frac{1}{2\\sqrt{y}} e^{-\\sqrt{y}}$$\n\n4. **总结Y的PDF：**\n   $$ f_Y(y) = \\begin{cases} \\frac{1}{2\\sqrt{y}} e^{-\\sqrt{y}} & y > 0 \\\\ 0 & \\text{其他} \\end{cases} $$"
+    }
+  ]
+}

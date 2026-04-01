@@ -1,0 +1,310 @@
+{
+  "examples": [
+    {
+      "id": "C_e02_001",
+      "content": "设函数 $f(x) = \\begin{cases} x^2 \\sin(\\frac{1}{x}) + ax, & x \\neq 0 \\\\ 0, & x = 0 \\end{cases}$，讨论 $a$ 为何值时，$f(x)$ 在 $x=0$ 处可导。",
+      "solution_method": "利用导数定义求导",
+      "detailed_solution": "要使函数 $f(x)$ 在 $x=0$ 处可导，其在 $x=0$ 处的导数必须存在。根据导数的定义，我们有：\\n$$f'(0) = \\lim_{x \\to 0} \\frac{f(x) - f(0)}{x - 0}$$\\n将函数表达式代入：\\n$$f'(0) = \\lim_{x \\to 0} \\frac{x^2 \\sin(\\frac{1}{x}) + ax - 0}{x}$$\\n$$= \\lim_{x \\to 0} (x \\sin(\\frac{1}{x}) + a)$$\\n现在，我们分别计算这个极限的两个部分：\\n第一部分是 $\\lim_{x \\to 0} x \\sin(\\frac{1}{x})$。\\n因为 $-1 \\leq \\sin(\\frac{1}{x}) \\leq 1$，所以当 $x > 0$ 时，$-x \\leq x \\sin(\\frac{1}{x}) \\leq x$；当 $x < 0$ 时，$-x \\geq x \\sin(\\frac{1}{x}) \\geq x$。两种情况都可以表示为 $0 \\leq |x \\sin(\\frac{1}{x})| \\leq |x|$。\\n由于 $\\lim_{x \\to 0} |x| = 0$，根据夹逼准则，我们得到 $\\lim_{x \\to 0} x \\sin(\\frac{1}{x}) = 0$。\\n第二部分是 $\\lim_{x \\to 0} a = a$。\\n因此，$$f'(0) = \\lim_{x \\to 0} x \\sin(\\frac{1}{x}) + \\lim_{x \\to 0} a = 0 + a = a$$\\n由于极限存在且等于 $a$，所以无论 $a$ 取何值，函数 $f(x)$ 在 $x=0$ 处都可导，且其导数为 $a$。"
+    },
+    {
+      "id": "C_e02_002",
+      "content": "求函数 $y = \\frac{\\sin(x^2)}{e^{2x}}$ 的导数。",
+      "solution_method": "导数的商法则和链式法则",
+      "detailed_solution": "这是一个商形式的函数，我们设 $u(x) = \\sin(x^2)$，$v(x) = e^{2x}$。\\n根据导数的商法则：$(\\frac{u}{v})' = \\frac{u'v - uv'}{v^2}$。\\n首先，分别求 $u(x)$ 和 $v(x)$ 的导数。\\n对于 $u(x) = \\sin(x^2)$，这是一个复合函数，根据链式法则：\\n$u'(x) = (\\sin(x^2))' = \\cos(x^2) \\cdot (x^2)' = 2x \\cos(x^2)$。\\n对于 $v(x) = e^{2x}$，根据链式法则：\\n$v'(x) = (e^{2x})' = e^{2x} \\cdot (2x)' = 2e^{2x}$。\\n现在，将 $u, v, u', v'$ 代入商法则公式：\\n$$y' = \\frac{(2x \\cos(x^2)) \\cdot e^{2x} - \\sin(x^2) \\cdot (2e^{2x})}{(e^{2x})^2}$$\\n$$= \\frac{2e^{2x}(x \\cos(x^2) - \\sin(x^2))}{e^{4x}}$$\\n化简得到：\\n$$y' = \\frac{2(x \\cos(x^2) - \\sin(x^2))}{e^{2x}}$$"
+    },
+    {
+      "id": "C_e02_003",
+      "content": "由方程 $e^y + xy - 1 = 0$ 确定函数 $y=y(x)$，求 $\\frac{dy}{dx}$ 以及 $\\frac{d^2y}{dx^2}$ 在点 $(0,0)$ 处的值。",
+      "solution_method": "隐函数求导法",
+      "detailed_solution": "首先，验证点 $(0,0)$ 是否在曲线上。将 $x=0, y=0$ 代入方程：$e^0 + 0 \\cdot 0 - 1 = 1 - 1 = 0$，等式成立，点 $(0,0)$ 在曲线上。\\n1. 求 $\\frac{dy}{dx}$：\\n将方程两边同时对 $x$ 求导，注意 $y$ 是 $x$ 的函数，需要使用链式法则：\\n$$\\frac{d}{dx}(e^y + xy - 1) = \\frac{d}{dx}(0)$$\\n$$e^y \\frac{dy}{dx} + (1 \\cdot y + x \\cdot \\frac{dy}{dx}) - 0 = 0$$\\n$$e^y \\frac{dy}{dx} + y + x \\frac{dy}{dx} = 0$$\\n整理得到：\\n$$(e^y + x) \\frac{dy}{dx} = -y$$\\n$$\\frac{dy}{dx} = -\\frac{y}{e^y + x}$$\\n将点 $(0,0)$ 代入：\\n$$\\left. \\frac{dy}{dx} \\right|_{(0,0)} = -\\frac{0}{e^0 + 0} = -\\frac{0}{1} = 0$$\\n2. 求 $\\frac{d^2y}{dx^2}$：\\n将 $\\frac{dy}{dx} = -\\frac{y}{e^y + x}$ 两边再对 $x$ 求导，使用商法则：\\n$$\\frac{d^2y}{dx^2} = -\\frac{\\frac{dy}{dx}(e^y+x) - y(e^y \\frac{dy}{dx} + 1)}{(e^y+x)^2}$$\\n现在，将 $x=0, y=0$ 以及 $\\left. \\frac{dy}{dx} \\right|_{(0,0)} = 0$ 代入上式：\\n$$\\left. \\frac{d^2y}{dx^2} \\right|_{(0,0)} = -\\frac{0 \\cdot (e^0+0) - 0 \\cdot (e^0 \\cdot 0 + 1)}{(e^0+0)^2}$$\\n$$= -\\frac{0 - 0 \\cdot (0+1)}{(1)^2} = 0$$\\n因此，在点 $(0,0)$ 处，$\\frac{dy}{dx}=0$，$ \\frac{d^2y}{dx^2}=0$。"
+    },
+    {
+      "id": "C_e02_004",
+      "content": "设参数方程为 $\\begin{cases} x = \\ln(1+t^2) \\\\ y = t - \\arctan t \\end{cases}$，求 $\\frac{dy}{dx}$ 和 $\\frac{d^2y}{dx^2}$。",
+      "solution_method": "参数方程求导法则",
+      "detailed_solution": "1. 求 $\\frac{dy}{dx}$：\\n首先，分别求 $x$ 和 $y$ 对参数 $t$ 的导数。\\n$$\\frac{dx}{dt} = \\frac{1}{1+t^2} \\cdot (1+t^2)' = \\frac{2t}{1+t^2}$$\\n$$\\frac{dy}{dt} = 1 - \\frac{1}{1+t^2} = \\frac{1+t^2-1}{1+t^2} = \\frac{t^2}{1+t^2}$$\\n根据参数方程求导法则，$\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$：\\n$$\\frac{dy}{dx} = \\frac{t^2/(1+t^2)}{2t/(1+t^2)} = \\frac{t^2}{2t} = \\frac{t}{2} \\quad (t \\neq 0)$$\\n2. 求 $\\frac{d^2y}{dx^2}$：\\n根据二阶导数公式 $\\frac{d^2y}{dx^2} = \\frac{d(dy/dx)/dt}{dx/dt}$：\\n首先计算 $\\frac{d}{dt}(\\frac{dy}{dx})$：\\n$$\\frac{d}{dt}(\\frac{t}{2}) = \\frac{1}{2}$$\\n然后代入公式：\\n$$\\frac{d^2y}{dx^2} = \\frac{1/2}{2t/(1+t^2)} = \\frac{1}{2} \\cdot \\frac{1+t^2}{2t} = \\frac{1+t^2}{4t} \\quad (t \\neq 0)$$"
+    },
+    {
+      "id": "C_e02_005",
+      "content": "求函数 $y = (\\cos x)^{\\sin x}$ 的导数（其中 $\\cos x > 0$）。",
+      "solution_method": "对数求导法",
+      "detailed_solution": "这是一个幂指函数，适合使用对数求导法。\\n1. 两边取自然对数：\\n$$\\ln y = \\ln[(\\cos x)^{\\sin x}]$$\\n利用对数的性质，将指数提下来：\\n$$\\ln y = \\sin x \\cdot \\ln(\\cos x)$$\\n2. 两边同时对 $x$ 求导，左边是隐函数求导，右边是乘积法则：\\n$$\\frac{d}{dx}(\\ln y) = \\frac{d}{dx}[\\sin x \\cdot \\ln(\\cos x)]$$\\n$$\\frac{1}{y} \\frac{dy}{dx} = (\\sin x)' \\cdot \\ln(\\cos x) + \\sin x \\cdot [\\ln(\\cos x)]'$$\\n分别计算右侧的导数：\\n$(\\sin x)' = \\cos x$\\n$[\\ln(\\cos x)]' = \\frac{1}{\\cos x} \\cdot (\\cos x)' = \\frac{1}{\\cos x} \\cdot (-\\sin x) = -\\tan x$\\n代入得到：\\n$$\\frac{1}{y} \\frac{dy}{dx} = \\cos x \\cdot \\ln(\\cos x) + \\sin x \\cdot (-\\tan x)$$\\n$$\\frac{1}{y} \\frac{dy}{dx} = \\cos x \\ln(\\cos x) - \\sin x \\frac{\\sin x}{\\cos x} = \\cos x \\ln(\\cos x) - \\frac{\\sin^2 x}{\\cos x}$$\\n3. 解出 $\\frac{dy}{dx}$：\\n$$\\frac{dy}{dx} = y \\left( \\cos x \\ln(\\cos x) - \\frac{\\sin^2 x}{\\cos x} \\right)$$\\n将 $y = (\\cos x)^{\\sin x}$ 代回：\\n$$\\frac{dy}{dx} = (\\cos x)^{\\sin x} \\left( \\cos x \\ln(\\cos x) - \\frac{\\sin^2 x}{\\cos x} \\right)$$"
+    },
+    {
+      "id": "C_e02_006",
+      "content": "设函数 $f(x) = |x^2 - 1|$，求 $f'(1)$。",
+      "solution_method": "利用左右导数定义判断可导性",
+      "detailed_solution": "函数 $f(x) = |x^2 - 1|$ 是一个分段函数：\\n$$f(x) = \\begin{cases} x^2 - 1, & x \\geq 1 \\text{ 或 } x \\leq -1 \\\\ -(x^2 - 1) = 1 - x^2, & -1 < x < 1 \\end{cases}$$\\n要判断在 $x=1$ 处的可导性，我们需要分别计算其左导数和右导数。\\n1. 右导数 $f'_+(1)$：\\n$$f'_+(1) = \\lim_{x \\to 1^+} \\frac{f(x) - f(1)}{x - 1}$$\\n当 $x \\to 1^+$ 时，$x>1$，所以 $f(x) = x^2 - 1$。$f(1) = 1^2 - 1 = 0$。\\n$$f'_+(1) = \\lim_{x \\to 1^+} \\frac{(x^2 - 1) - 0}{x - 1} = \\lim_{x \\to 1^+} \\frac{(x-1)(x+1)}{x-1} = \\lim_{x \\to 1^+} (x+1) = 2$$\\n2. 左导数 $f'_-(1)$：\\n$$f'_-(1) = \\lim_{x \\to 1^-} \\frac{f(x) - f(1)}{x - 1}$$\\n当 $x \\to 1^-$ 时，$-1 < x < 1$，所以 $f(x) = 1 - x^2$。$f(1) = 0$。\\n$$f'_-(1) = \\lim_{x \\to 1^-} \\frac{(1 - x^2) - 0}{x - 1} = \\lim_{x \\to 1^-} \\frac{-(x^2 - 1)}{x - 1} = \\lim_{x \\to 1^-} \\frac{-(x-1)(x+1)}{x-1} = \\lim_{x \\to 1^-} -(x+1) = -2$$\\n因为右导数 $f'_+(1) = 2$ 不等于左导数 $f'_-(1) = -2$，所以函数 $f(x)$ 在 $x=1$ 处不可导，即 $f'(1)$ 不存在。"
+    },
+    {
+      "id": "C_e02_007",
+      "content": "求函数 $y = \\sin^2 x$ 的 $n$ 阶导数 $y^{(n)}$。",
+      "solution_method": "降幂与高阶导数归纳",
+      "detailed_solution": "直接对 $\\sin^2 x$ 求高阶导数比较复杂，我们先用三角恒等式对其进行降幂处理。\\n$$y = \\sin^2 x = \\frac{1 - \\cos(2x)}{2} = \\frac{1}{2} - \\frac{1}{2}\\cos(2x)$$\\n现在对上式求 $n$ 阶导数。\\n$$y^{(n)} = (\\frac{1}{2})^{(n)} - (\\frac{1}{2}\\cos(2x))^{(n)} = 0 - \\frac{1}{2}(\\cos(2x))^{(n)}$$\\n我们来找 $(\\cos(2x))^{(n)}$ 的规律。\\n一阶导：$(\\cos(2x))' = -2\\sin(2x) = 2\\cos(2x + \\frac{\\pi}{2})$\\n二阶导：$(2\\cos(2x + \\frac{\\pi}{2}))' = -2^2\\sin(2x + \\frac{\\pi}{2}) = 2^2\\cos(2x + 2 \\cdot \\frac{\\pi}{2})$\\n三阶导：$(2^2\\cos(2x + \\pi))' = -2^3\\sin(2x + \\pi) = 2^3\\cos(2x + 3 \\cdot \\frac{\\pi}{2})$\\n...\\n通过归纳法，我们可以得到 $n$ 阶导数的公式：\\n$$(\\cos(ax+b))^{(n)} = a^n \\cos(ax+b + \\frac{n\\pi}{2})$$\\n在本题中，$a=2, b=0$。所以：\\n$$(\\cos(2x))^{(n)} = 2^n \\cos(2x + \\frac{n\\pi}{2})$$\\n因此，原函数的 $n$ 阶导数为：\\n$$y^{(n)} = -\\frac{1}{2} \\cdot 2^n \\cos(2x + \\frac{n\\pi}{2}) = -2^{n-1} \\cos(2x + \\frac{n\\pi}{2})$$"
+    },
+    {
+      "id": "C_e02_008",
+      "content": "求函数 $y = x^2 e^{2x}$ 的 $n$ 阶导数 $y^{(n)}$（$n \\geq 2$）。",
+      "solution_method": "莱布尼茨公式",
+      "detailed_solution": "这是一个乘积形式的函数，求其高阶导数适合使用莱布尼茨公式。\\n设 $u(x) = e^{2x}$，$v(x) = x^2$。\\n莱布尼茨公式为：$$(uv)^{(n)} = \\sum_{k=0}^{n} C_n^k u^{(n-k)} v^{(k)}$$\\n其中 $C_n^k = \\frac{n!}{k!(n-k)!}$。\\n首先，求 $u(x)$ 和 $v(x)$ 的各阶导数。\\n$u^{(k)}(x) = (e^{2x})^{(k)} = 2^k e^{2x}$，所以 $u^{(n-k)}(x) = 2^{n-k} e^{2x}$。\\n$v^{(0)}(x) = x^2$\\n$v^{(1)}(x) = 2x$\\n$v^{(2)}(x) = 2$\\n$v^{(k)}(x) = 0$ 对于所有 $k \\geq 3$。\\n由于当 $k \\geq 3$ 时 $v^{(k)}=0$，莱布尼茨公式的求和项中只有 $k=0, 1, 2$ 的项非零。\\n$$y^{(n)} = C_n^0 u^{(n)}v^{(0)} + C_n^1 u^{(n-1)}v^{(1)} + C_n^2 u^{(n-2)}v^{(2)}$$\\n代入各项：\\n$C_n^0 = 1$\\n$C_n^1 = n$\\n$C_n^2 = \\frac{n(n-1)}{2}$\\n所以：\\n$$y^{(n)} = 1 \\cdot (2^n e^{2x}) \\cdot x^2 + n \\cdot (2^{n-1} e^{2x}) \\cdot 2x + \\frac{n(n-1)}{2} \\cdot (2^{n-2} e^{2x}) \\cdot 2$$\\n提取公因式 $2^{n-2}e^{2x}$：\\n$$y^{(n)} = 2^{n-2}e^{2x} [2^2 x^2 + n \\cdot 2 \\cdot 2x + n(n-1)]$$\\n$$y^{(n)} = 2^{n-2}e^{2x} [4x^2 + 4nx + n(n-1)]$$"
+    },
+    {
+      "id": "C_e02_009",
+      "content": "求摆线 $\\begin{cases} x = a(t - \\sin t) \\\\ y = a(1 - \\cos t) \\end{cases}$ 在 $t = \\frac{\\pi}{2}$ 对应点处的切线方程和法线方程。",
+      "solution_method": "参数方程求导与切线法线方程",
+      "detailed_solution": "1. 求切线的斜率：\\n首先计算导数 $\\frac{dy}{dx}$。\\n$$\\frac{dx}{dt} = a(1 - \\cos t)$$\\n$$\\frac{dy}{dt} = a(0 - (-\\sin t)) = a \\sin t$$\\n$$\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} = \\frac{a \\sin t}{a(1 - \\cos t)} = \\frac{\\sin t}{1 - \\cos t}$$\\n将 $t = \\frac{\\pi}{2}$ 代入，得到切线斜率 $k_t$：\\n$$k_t = \\left. \\frac{dy}{dx} \\right|_{t=\\pi/2} = \\frac{\\sin(\\pi/2)}{1 - \\cos(\\pi/2)} = \\frac{1}{1 - 0} = 1$$\\n2. 求切点坐标：\\n将 $t = \\frac{\\pi}{2}$ 代入原方程，得到切点 $(x_0, y_0)$：\\n$$x_0 = a(\\frac{\\pi}{2} - \\sin \\frac{\\pi}{2}) = a(\\frac{\\pi}{2} - 1)$$\\n$$y_0 = a(1 - \\cos \\frac{\\pi}{2}) = a(1 - 0) = a$$\\n3. 写出切线方程：\\n使用点斜式方程 $y - y_0 = k_t(x - x_0)$：\\n$$y - a = 1 \\cdot [x - a(\\frac{\\pi}{2} - 1)]$$\\n$$y - a = x - \\frac{a\\pi}{2} + a$$\\n整理得切线方程：$x - y + 2a - \\frac{a\\pi}{2} = 0$。\\n4. 写出法线方程：\\n法线斜率 $k_n = -\\frac{1}{k_t} = -\\frac{1}{1} = -1$。\\n使用点斜式方程 $y - y_0 = k_n(x - x_0)$：\\n$$y - a = -1 \\cdot [x - a(\\frac{\\pi}{2} - 1)]$$\\n$$y - a = -x + \\frac{a\\pi}{2} - a$$\\n整理得法线方程：$x + y - \\frac{a\\pi}{2} = 0$。"
+    },
+    {
+      "id": "C_e02_010",
+      "content": "利用微分计算 $\\sin 29^\\circ$ 的近似值。",
+      "solution_method": "微分在近似计算中的应用",
+      "detailed_solution": "我们使用近似公式 $f(x_0 + \\Delta x) \\approx f(x_0) + f'(x_0)\\Delta x$。\\n1. 确定函数和变量：\\n我们想求 $\\sin 29^\\circ$，这是一个正弦函数的值。所以，设函数为 $f(x) = \\sin x$。\\n我们选择一个离 $29^\\circ$ 很近且其正弦值容易计算的角度作为 $x_0$。显然，$x_0 = 30^\\circ$ 是最佳选择。\\n在进行微积分运算时，角度必须使用弧度制。\\n$$x_0 = 30^\\circ = \\frac{30 \\cdot \\pi}{180} = \\frac{\\pi}{6}$$\\n自变量的增量 $\\Delta x$（也记作 $dx$）是：\\n$$\\Delta x = 29^\\circ - 30^\\circ = -1^\\circ = -\\frac{1 \\cdot \\pi}{180} = -\\frac{\\pi}{180}$$\\n2. 计算所需的值：\\n$f(x_0) = f(\\frac{\\pi}{6}) = \\sin(\\frac{\\pi}{6}) = \\frac{1}{2} = 0.5$。\\n求函数的导数：$f'(x) = (\\sin x)' = \\cos x$。\\n计算导数在 $x_0$ 处的值：$f'(x_0) = f'(\\frac{\\pi}{6}) = \\cos(\\frac{\\pi}{6}) = \\frac{\\sqrt{3}}{2}$。\\n3. 代入近似公式：\\n$$\\sin 29^\\circ = f(x_0 + \\Delta x) \\approx f(x_0) + f'(x_0) \\Delta x$$\\n$$\\sin 29^\\circ \\approx \\frac{1}{2} + \\frac{\\sqrt{3}}{2} \\cdot (-\\frac{\\pi}{180})$$\\n$$\\approx 0.5 - \\frac{\\sqrt{3}}{2} \\frac{\\pi}{180}$$\\n使用近似值 $\\pi \\approx 3.14159$ 和 $\\sqrt{3} \\approx 1.732$：\\n$$\\sin 29^\\circ \\approx 0.5 - \\frac{1.732}{2} \\times \\frac{3.14159}{180} \\approx 0.5 - 0.866 \\times 0.01745 \\approx 0.5 - 0.01511 \\approx 0.48489$$\\n因此，$\\sin 29^\\circ$ 的近似值为 $0.4849$。"
+    },
+    {
+      "id": "C_e02_011",
+      "content": "求曲线 $x^y = y^x$ 在点 $(e, e)$ 处的切线方程。",
+      "solution_method": "对数求导法与隐函数求导",
+      "detailed_solution": "这是一个由隐函数形式给出的幂指函数，我们对方程两边同时取自然对数：\\n$$\\ln(x^y) = \\ln(y^x)$$\\n$$y \\ln x = x \\ln y$$\\n现在，我们将方程两边同时对 $x$ 求导，记住 $y$ 是 $x$ 的函数：\\n$$\\frac{d}{dx}(y \\ln x) = \\frac{d}{dx}(x \\ln y)$$\\n使用乘积法则：\\n$$(\\frac{dy}{dx} \\cdot \\ln x + y \\cdot \\frac{1}{x}) = (1 \\cdot \\ln y + x \\cdot \\frac{1}{y} \\frac{dy}{dx})$$\\n整理含有 $\\frac{dy}{dx}$ 的项：\\n$$\\frac{dy}{dx} \\ln x - \\frac{x}{y} \\frac{dy}{dx} = \\ln y - \\frac{y}{x}$$\\n$$(\\ln x - \\frac{x}{y}) \\frac{dy}{dx} = \\ln y - \\frac{y}{x}$$\\n解出 $\\frac{dy}{dx}$：\\n$$\\frac{dy}{dx} = \\frac{\\ln y - y/x}{\\ln x - x/y}$$\\n现在，我们计算在点 $(e, e)$ 处的斜率，将 $x=e, y=e$ 代入：\\n$$k_t = \\left. \\frac{dy}{dx} \\right|_{(e,e)} = \\frac{\\ln e - e/e}{\\ln e - e/e} = \\frac{1 - 1}{1 - 1} = \\frac{0}{0}$$\\n这是一种未定式，说明在该点可能存在垂直切线或者计算方法需要调整。让我们回到 $y \\ln x = x \\ln y$ 这一步。\\n在点 $(e,e)$ 附近，我们观察到 $y=x$ 是方程的一个解，因为 $x \\ln x = x \\ln x$。让我们来验证其导数。如果 $y=x$，则 $\\frac{dy}{dx} = 1$。我们将这个结果代入到导数表达式的分母和分子中，看看是否满足洛必达法则的条件。\\n令 $F(x,y) = y \\ln x - x \\ln y = 0$。则 $\\frac{dy}{dx} = -\\frac{F_x}{F_y} = -\\frac{y/x - \\ln y}{\\ln x - x/y} = \\frac{\\ln y - y/x}{\\ln x - x/y}$。这与我们之前的结果一致。\\n在 $(e, e)$ 点，分子和分母都为0。这表明该点是奇点。但是，对于所有满足 $y=x$ 的点，我们都有 $\\frac{dy}{dx} = 1$。\\n因此，在点 $(e, e)$ 处的切线斜率为 $k_t = 1$。\\n使用点斜式方程 $y - y_0 = k_t(x - x_0)$：\\n$$y - e = 1(x - e)$$\\n整理得切线方程为：$y = x$。"
+    },
+    {
+      "id": "C_e02_012",
+      "content": "一个质点沿直线运动，其位置函数为 $s(t) = t^3 - 6t^2 + 9t + 5$（$s$ 的单位为米，$t$ 的单位为秒）。求：(1) 质点在何时速度为零？ (2) 质点在何时加速，何时减速？ (3) 在前4秒内走过的总路程。",
+      "solution_method": "导数的物理意义应用",
+      "detailed_solution": "(1) 求速度为零的时刻：\\n速度是位移对时间的导数：$v(t) = s'(t) = 3t^2 - 12t + 9$。\\n令 $v(t) = 0$，即 $3t^2 - 12t + 9 = 0$。\\n$t^2 - 4t + 3 = 0$。\\n$(t-1)(t-3) = 0$。\\n解得 $t=1$ 秒和 $t=3$ 秒。所以在第1秒末和第3秒末，质点速度为零。\\n(2) 判断加速与减速：\\n加速度是速度对时间的导数：$a(t) = v'(t) = 6t - 12$。\\n加速意味着速度和加速度同号 ($v(t)a(t) > 0$)，减速意味着速度和加速度异号 ($v(t)a(t) < 0$)。\\n$v(t) = 3(t-1)(t-3)$，在 $(0,1) \\cup (3, \\infty)$ 上 $v(t)>0$；在 $(1,3)$ 上 $v(t)<0$。\\n$a(t) = 6(t-2)$，在 $(2, \\infty)$ 上 $a(t)>0$；在 $(0,2)$ 上 $a(t)<0$。\\n- 当 $t \\in (0,1)$ 时，$v>0, a<0$，减速。\\n- 当 $t \\in (1,2)$ 时，$v<0, a<0$，加速。\\n- 当 $t \\in (2,3)$ 时，$v<0, a>0$，减速。\\n- 当 $t \\in (3, \\infty)$ 时，$v>0, a>0$，加速。\\n(3) 求总路程：\\n质点在 $t=1$ 和 $t=3$ 时改变运动方向。我们需要计算各段的路程。\\n- $t=0$ 时的位置：$s(0) = 5$。\\n- $t=1$ 时的位置：$s(1) = 1 - 6 + 9 + 5 = 9$。\\n- $t=3$ 时的位置：$s(3) = 3^3 - 6(3^2) + 9(3) + 5 = 27 - 54 + 27 + 5 = 5$。\\n- $t=4$ 时的位置：$s(4) = 4^3 - 6(4^2) + 9(4) + 5 = 64 - 96 + 36 + 5 = 9$。\\n从 $t=0$ 到 $t=1$ 的路程：$|s(1) - s(0)| = |9 - 5| = 4$ 米。\\n从 $t=1$ 到 $t=3$ 的路程：$|s(3) - s(1)| = |5 - 9| = 4$ 米。\\n从 $t=3$ 到 $t=4$ 的路程：$|s(4) - s(3)| = |9 - 5| = 4$ 米。\\n总路程 = $4 + 4 + 4 = 12$ 米。"
+    },
+    {
+      "id": "C_e02_013",
+      "content": "求函数 $y = \\log_x (x^2+1)$ 的导数。",
+      "solution_method": "换底公式与导数运算法则",
+      "detailed_solution": "原函数是以 $x$ 为底的对数，我们不能直接使用基本求导公式。首先需要利用换底公式将其转换为以常数（如 $e$）为底的对数。\\n根据换底公式 $\\log_a b = \\frac{\\ln b}{\\ln a}$，我们有：\\n$$y = \\frac{\\ln(x^2+1)}{\\ln x}$$\\n现在，我们可以使用商的求导法则来求导：$(\\frac{u}{v})' = \\frac{u'v - uv'}{v^2}$。\\n设 $u = \\ln(x^2+1)$，$v = \\ln x$。\\n求 $u'$ 和 $v'$：\\n$u' = (\\ln(x^2+1))' = \\frac{1}{x^2+1} \\cdot (x^2+1)' = \\frac{2x}{x^2+1}$。\\n$v' = (\\ln x)' = \\frac{1}{x}$。\\n将 $u, v, u', v'$ 代入商法则公式：\\n$$y' = \\frac{(\\frac{2x}{x^2+1}) \\cdot \\ln x - \\ln(x^2+1) \\cdot (\\frac{1}{x})}{(\\ln x)^2}$$\\n为了使表达式更整洁，我们可以给分子和分母同时乘以 $x(x^2+1)$：\\n$$y' = \\frac{2x^2 \\ln x - (x^2+1)\\ln(x^2+1)}{x(x^2+1)(\\ln x)^2}$$"
+    },
+    {
+      "id": "C_e02_014",
+      "content": "求函数 $y = \\arctan(\\frac{1+x}{1-x})$ 的导数。",
+      "solution_method": "链式法则与简化",
+      "detailed_solution": "这是一个复合函数，外层函数是 $y=\\arctan u$，内层函数是 $u=\\frac{1+x}{1-x}$。\\n根据链式法则，$y' = \\frac{dy}{du} \\cdot \\frac{du}{dx}$。\\n1. 求 $\\frac{dy}{du}$：\\n$$(\\arctan u)' = \\frac{1}{1+u^2}$$\\n2. 求 $\\frac{du}{dx}$：\\n$$(\\frac{1+x}{1-x})' = \\frac{(1+x)'(1-x) - (1+x)(1-x)'}{(1-x)^2} = \\frac{1(1-x) - (1+x)(-1)}{(1-x)^2} = \\frac{1-x+1+x}{(1-x)^2} = \\frac{2}{(1-x)^2}$$\\n3. 合并并代入 $u$：\\n$$y' = \\frac{1}{1+(\\frac{1+x}{1-x})^2} \\cdot \\frac{2}{(1-x)^2}$$\\n$$= \\frac{1}{\\frac{(1-x)^2 + (1+x)^2}{(1-x)^2}} \\cdot \\frac{2}{(1-x)^2}$$\\n$$= \\frac{(1-x)^2}{(1-2x+x^2) + (1+2x+x^2)} \\cdot \\frac{2}{(1-x)^2}$$\\n$$= \\frac{2}{1-2x+x^2 + 1+2x+x^2} = \\frac{2}{2+2x^2} = \\frac{2}{2(1+x^2)} = \\frac{1}{1+x^2}$$\\n另解：注意到 $\\tan(\\arctan(\\frac{1+x}{1-x})) = \\frac{1+x}{1-x}$。设 $\\alpha = \\arctan x$，则 $x = \\tan \\alpha$。则 $\\frac{1+x}{1-x} = \\frac{1+\\tan\\alpha}{1-\\tan\\alpha} = \\frac{\\tan(\\pi/4)+\\tan\\alpha}{1-\\tan(\\pi/4)\\tan\\alpha} = \\tan(\\frac{\\pi}{4} + \\alpha)$。\\n所以 $y = \\arctan(\\tan(\\frac{\\pi}{4} + \\alpha)) = \\frac{\\pi}{4} + \\alpha = \\frac{\\pi}{4} + \\arctan x$。\\n因此，$y' = (\\frac{\\pi}{4} + \\arctan x)' = 0 + \\frac{1}{1+x^2} = \\frac{1}{1+x^2}$。"
+    },
+    {
+      "id": "C_e02_015",
+      "content": "设函数 $y=f(x) = x^5 + x^3 + 2x - 1$。求其反函数在 $y=3$ 处的导数，即 $(f^{-1})'(3)$。",
+      "solution_method": "反函数求导法则",
+      "detailed_solution": "根据反函数的求导法则，我们有：\\n$$(f^{-1})'(y_0) = \\frac{1}{f'(x_0)}$$\\n其中 $y_0 = f(x_0)$。\\n1. 找出 $y_0$ 对应的 $x_0$：\\n题目要求在 $y=3$ 处的导数，所以 $y_0 = 3$。我们需要找到一个 $x_0$ 使得 $f(x_0) = 3$。\\n$$x_0^5 + x_0^3 + 2x_0 - 1 = 3$$\\n$$x_0^5 + x_0^3 + 2x_0 - 4 = 0$$\\n通过观察，我们可以发现当 $x_0=1$ 时，方程成立：$1^5 + 1^3 + 2(1) - 4 = 1+1+2-4 = 0$。\\n所以 $x_0 = 1$。\\n2. 求原函数在 $x_0$ 处的导数 $f'(x_0)$：\\n首先求 $f(x)$ 的导函数：\\n$$f'(x) = 5x^4 + 3x^2 + 2$$\\n现在计算 $f'(x_0) = f'(1)$：\\n$$f'(1) = 5(1)^4 + 3(1)^2 + 2 = 5 + 3 + 2 = 10$$\\n3. 应用反函数求导公式：\\n$$(f^{-1})'(3) = \\frac{1}{f'(1)} = \\frac{1}{10}$$\\n因此，反函数在 $y=3$ 处的导数为 $\\frac{1}{10}$。"
+    },
+    {
+      "id": "C_e02_016",
+      "content": "设函数 $f(x)$ 可导，且 $F(x) = f(x^2 \\cos x)$，求 $F'(x)$。",
+      "solution_method": "复合函数求导法则（链式法则）",
+      "detailed_solution": "函数 $F(x)$ 是一个复合函数，可以看作 $F(x) = f(u)$，其中内层函数 $u = x^2 \\cos x$。\\n根据链式法则，$F'(x) = f'(u) \\cdot u'(x) = f'(x^2 \\cos x) \\cdot (x^2 \\cos x)'$。\\n我们现在需要计算内层函数 $u(x)$ 的导数 $u'(x)$。这是一个乘积，使用乘积法则：\\n$$u'(x) = (x^2 \\cos x)' = (x^2)' \\cos x + x^2 (\\cos x)'$$\\n$$= 2x \\cos x + x^2 (-\\sin x)$$\\n$$= 2x \\cos x - x^2 \\sin x$$\\n现在将 $u'(x)$ 代回链式法则的表达式中：\\n$$F'(x) = f'(x^2 \\cos x) \\cdot (2x \\cos x - x^2 \\sin x)$$\\n这就是最终结果。"
+    },
+    {
+      "id": "C_e02_017",
+      "content": "已知 $y=f(\\sin^2 x)$ 且 $f(x)$ 可导，求 $\\frac{dy}{dx}$。",
+      "solution_method": "复合函数求导法则（链式法则）",
+      "detailed_solution": "这是一个三层复合函数。我们可以将其分解为：\\n外层函数：$y = f(u)$\\n中间层函数：$u = v^2$\\n内层函数：$v = \\sin x$\\n根据链式法则，导数是各层导数的乘积：\\n$$\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dv} \\cdot \\frac{dv}{dx}$$\\n我们分别计算各部分的导数：\\n1. $\\frac{dy}{du} = f'(u) = f'(\\sin^2 x)$\\n2. $\\frac{du}{dv} = (v^2)' = 2v = 2\\sin x$\\n3. $\\frac{dv}{dx} = (\\sin x)' = \\cos x$\\n现在将它们相乘：\\n$$\\frac{dy}{dx} = f'(\\sin^2 x) \\cdot (2\\sin x) \\cdot (\\cos x)$$\\n利用二倍角公式 $2\\sin x \\cos x = \\sin(2x)$，我们可以简化表达式：\\n$$\\frac{dy}{dx} = f'(\\sin^2 x) \\sin(2x)$$ "
+    },
+    {
+      "id": "C_e02_018",
+      "content": "已知 $y=y(x)$ 是由方程 $x^2 + y^2 = 1$ 所确定的隐函数，求 $\\frac{d^2y}{dx^2}$。",
+      "solution_method": "隐函数高阶求导",
+      "detailed_solution": "1. 求一阶导数 $\\frac{dy}{dx}$：\\n将方程 $x^2 + y^2 = 1$ 两边对 $x$ 求导：\\n$$2x + 2y \\frac{dy}{dx} = 0$$\\n解出 $\\frac{dy}{dx}$：\\n$$\\frac{dy}{dx} = -\\frac{2x}{2y} = -\\frac{x}{y}$$\\n2. 求二阶导数 $\\frac{d^2y}{dx^2}$：\\n将 $\\frac{dy}{dx} = -\\frac{x}{y}$ 两边再次对 $x$ 求导，使用商法则：\\n$$\\frac{d^2y}{dx^2} = - \\frac{(x)'y - x(y)'}{y^2} = - \\frac{1 \\cdot y - x \\cdot \\frac{dy}{dx}}{y^2}$$\\n现在，将我们已经求出的 $\\frac{dy}{dx} = -\\frac{x}{y}$ 代入上式：\\n$$\\frac{d^2y}{dx^2} = - \\frac{y - x(-\\frac{x}{y})}{y^2} = - \\frac{y + \\frac{x^2}{y}}{y^2}$$\\n为了化简，分子分母同乘以 $y$：\\n$$\\frac{d^2y}{dx^2} = - \\frac{y^2 + x^2}{y^3}$$\\n最后，我们利用原方程 $x^2 + y^2 = 1$ 来做最后的简化：\\n$$\\frac{d^2y}{dx^2} = - \\frac{1}{y^3}$$\\n所以，二阶导数为 $-y^{-3}$。"
+    },
+    {
+      "id": "C_e02_019",
+      "content": "求函数 $y = \\ln(\\ln x)$ 的二阶导数。",
+      "solution_method": "链式法则与高阶导数",
+      "detailed_solution": "1. 求一阶导数 $y'$：\\n这是一个复合函数，外层是 $\\ln u$，内层是 $u = \\ln x$。\\n$$y' = \\frac{dy}{dx} = \\frac{1}{\\ln x} \\cdot (\\ln x)' = \\frac{1}{\\ln x} \\cdot \\frac{1}{x} = \\frac{1}{x \\ln x} = (x \\ln x)^{-1}$$\\n2. 求二阶导数 $y''$：\\n对一阶导数 $y' = (x \\ln x)^{-1}$ 再次求导。可以看作是复合函数与乘积法则的结合。\\n$$y'' = \\frac{d}{dx}[(x \\ln x)^{-1}]$$\\n使用链式法则：\\n$$y'' = -1 \\cdot (x \\ln x)^{-2} \\cdot (x \\ln x)'$$\\n现在计算 $(x \\ln x)'$，使用乘积法则：\\n$$(x \\ln x)' = (x)' \\ln x + x (\\ln x)' = 1 \\cdot \\ln x + x \\cdot \\frac{1}{x} = \\ln x + 1$$\\n将此结果代回 $y''$ 的表达式：\\n$$y'' = - \\frac{1}{(x \\ln x)^2} \\cdot (\\ln x + 1)$$\\n整理得：\\n$$y'' = -\\frac{\\ln x + 1}{x^2 (\\ln x)^2}$$"
+    },
+    {
+      "id": "C_e02_020",
+      "content": "设函数 $f(x) = \\begin{cases} x^2, & x \\leq 1 \\\\ ax+b, & x > 1 \\end{cases}$。试确定 $a, b$ 的值，使得 $f(x)$ 在 $x=1$ 处可导。",
+      "solution_method": "利用可导的充要条件（连续且左右导数相等）",
+      "detailed_solution": "一个函数在某点可导的必要条件是它在该点必须连续。因此，我们首先要保证 $f(x)$ 在 $x=1$ 处连续。\\n1. 保证连续性：\\n函数在 $x=1$ 处连续，意味着左极限、右极限和函数值都相等。\\n$$f(1) = 1^2 = 1$$\\n左极限：$$\\lim_{x \\to 1^-} f(x) = \\lim_{x \\to 1^-} x^2 = 1$$\\n右极限：$$\\lim_{x \\to 1^+} f(x) = \\lim_{x \\to 1^+} (ax+b) = a(1)+b = a+b$$\\n为了连续，必须有 $\\lim_{x \\to 1^-} f(x) = \\lim_{x \\to 1^+} f(x) = f(1)$，所以：\\n$$a+b = 1 \\quad (*)$$ \\n2. 保证左右导数相等：\\n函数在 $x=1$ 处可导，意味着其左导数和右导数存在且相等。\\n左导数 $f'_-(1)$：\\n$$f'_-(1) = \\lim_{h \\to 0^-} \\frac{f(1+h) - f(1)}{h} = \\frac{d}{dx}(x^2)|_{x=1} = 2x|_{x=1} = 2$$\\n右导数 $f'_+(1)$：\\n$$f'_+(1) = \\lim_{h \\to 0^+} \\frac{f(1+h) - f(1)}{h} = \\frac{d}{dx}(ax+b)|_{x=1} = a$$\\n为了可导，必须有 $f'_-(1) = f'_+(1)$，所以：\\n$$a=2$$\\n3. 求解 $a, b$：\\n我们将 $a=2$ 代入连续性条件 $(*)$ 中：\\n$$2+b=1$$\\n$$b = 1-2 = -1$$\\n因此，当 $a=2, b=-1$ 时，函数 $f(x)$ 在 $x=1$ 处可导。"
+    },
+    {
+      "id": "C_e02_021",
+      "content": "设函数 $f(x)$ 在 $x=x_0$ 处可导，且 $f'(x_0) = A$，求极限 $\\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0 - 2h)}{h}$。",
+      "solution_method": "导数定义与极限的凑项变形",
+      "detailed_solution": "这是一个利用导数定义求解极限的典型问题。我们不能直接套用导数定义，需要通过添加和减去一个项来构造出导数定义的形式。\\n我们添加并减去 $f(x_0)$：\\n$$\\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0 - 2h)}{h} = \\lim_{h \\to 0} \\frac{[f(x_0 + h) - f(x_0)] - [f(x_0 - 2h) - f(x_0)]}{h}$$\\n将极限拆分为两部分：\\n$$= \\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0)}{h} - \\lim_{h \\to 0} \\frac{f(x_0 - 2h) - f(x_0)}{h}$$\\n第一部分正好是 $f(x)$ 在 $x_0$ 处的导数定义：\\n$$\\lim_{h \\to 0} \\frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0) = A$$\\n第二部分需要进行变量代换以匹配导数定义。令 $k = -2h$。当 $h \\to 0$ 时，$k \\to 0$。\\n$$\\lim_{h \\to 0} \\frac{f(x_0 - 2h) - f(x_0)}{h} = \\lim_{k \\to 0} \\frac{f(x_0 + k) - f(x_0)}{-k/2} = -2 \\lim_{k \\to 0} \\frac{f(x_0 + k) - f(x_0)}{k} = -2 f'(x_0) = -2A$$\\n现在将两部分的结果合并：\\n原极限 $= A - (-2A) = 3A$。"
+    },
+    {
+      "id": "C_e02_022",
+      "content": "求曲线 $y=\\frac{x+1}{x-1}$ 上，其切线平行于直线 $y = -2x+3$ 的点。",
+      "solution_method": "导数的几何意义",
+      "detailed_solution": "切线平行于直线 $y = -2x+3$ 意味着切线的斜率等于该直线的斜率，即 $k_t = -2$。\\n而切线的斜率由函数在该点的导数给出。所以我们需要找到一个点 $x_0$，使得 $y'(x_0) = -2$。\\n1. 求函数的导数 $y'$：\\n使用商的求导法则：\\n$$y' = \\frac{(x+1)'(x-1) - (x+1)(x-1)'}{(x-1)^2} = \\frac{1(x-1) - (x+1)(1)}{(x-1)^2}$$\\n$$= \\frac{x-1-x-1}{(x-1)^2} = \\frac{-2}{(x-1)^2}$$\\n2. 令导数等于 -2：\\n$$\\frac{-2}{(x-1)^2} = -2$$\\n$$(x-1)^2 = 1$$\\n$$x-1 = 1 \\quad \\text{或} \\quad x-1 = -1$$\\n解得 $x=2$ 或 $x=0$。\\n3. 求对应的 $y$ 坐标：\\n当 $x=2$ 时，$y = \\frac{2+1}{2-1} = 3$。\\n当 $x=0$ 时，$y = \\frac{0+1}{0-1} = -1$。\\n因此，所求的点为 $(2, 3)$ 和 $(0, -1)$。"
+    },
+    {
+      "id": "C_e02_023",
+      "content": "求参数方程 $\\begin{cases} x = t^3+3t+1 \\\\ y = t^3-3t+1 \\end{cases}$ 所确定的函数的二阶导数 $\\frac{d^2y}{dx^2}$。",
+      "solution_method": "参数方程高阶求导",
+      "detailed_solution": "1. 求一阶导数 $\\frac{dy}{dx}$：\\n首先计算 $x$ 和 $y$ 对 $t$ 的导数。\\n$$\\frac{dx}{dt} = 3t^2+3 = 3(t^2+1)$$\\n$$\\frac{dy}{dt} = 3t^2-3 = 3(t^2-1)$$\\n根据参数方程求导公式：\\n$$\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} = \\frac{3(t^2-1)}{3(t^2+1)} = \\frac{t^2-1}{t^2+1}$$\\n2. 求二阶导数 $\\frac{d^2y}{dx^2}$：\\n根据公式 $\\frac{d^2y}{dx^2} = \\frac{d(dy/dx)/dt}{dx/dt}$。\\n先计算分子 $\\frac{d}{dt}(\\frac{dy}{dx})$，使用商法则：\\n$$\\frac{d}{dt}\\left(\\frac{t^2-1}{t^2+1}\\right) = \\frac{(2t)(t^2+1) - (t^2-1)(2t)}{(t^2+1)^2} = \\frac{2t^3+2t - 2t^3+2t}{(t^2+1)^2} = \\frac{4t}{(t^2+1)^2}$$\\n现在代入二阶导数公式：\\n$$\\frac{d^2y}{dx^2} = \\frac{4t/(t^2+1)^2}{3(t^2+1)} = \\frac{4t}{3(t^2+1)^3}$$"
+    },
+    {
+      "id": "C_e02_024",
+      "content": "求函数 $y = x^{\\sin x} + (\\sin x)^x$ 的导数。",
+      "solution_method": "对数求导法与导数加法法则",
+      "detailed_solution": "这个函数是两个幂指函数的和，我们不能直接对整个函数取对数。需要将它们分开处理。\\n设 $u = x^{\\sin x}$，$v = (\\sin x)^x$，则 $y = u + v$，$y' = u' + v'$。\\n1. 求 $u' = (x^{\\sin x})'$：\\n使用对数求导法。\\n$$\\ln u = \\sin x \\ln x$$\\n两边求导：\\n$$\\frac{1}{u} u' = (\\cos x) \\ln x + \\sin x (\\frac{1}{x})$$\\n$$u' = u (\\cos x \\ln x + \\frac{\\sin x}{x}) = x^{\\sin x} (\\cos x \\ln x + \\frac{\\sin x}{x})$$\\n2. 求 $v' = ((\\sin x)^x)'$：\\n再次使用对数求导法。\\n$$\\ln v = x \\ln(\\sin x)$$\\n两边求导：\\n$$\\frac{1}{v} v' = 1 \\cdot \\ln(\\sin x) + x \\cdot \\frac{1}{\\sin x} \\cdot \\cos x = \\ln(\\sin x) + x \\cot x$$\\n$$v' = v (\\ln(\\sin x) + x \\cot x) = (\\sin x)^x (\\ln(\\sin x) + x \\cot x)$$\\n3. 合并结果：\\n$$y' = u' + v' = x^{\\sin x} (\\cos x \\ln x + \\frac{\\sin x}{x}) + (\\sin x)^x (\\ln(\\sin x) + x \\cot x)$$"
+    },
+    {
+      "id": "C_e02_025",
+      "content": "已知 $y = f(e^x, g(x))$，其中 $f, g$ 均可微，求 $\\frac{dy}{dx}$。",
+      "solution_method": "多元复合函数求导",
+      "detailed_solution": "这是一个多元复合函数的求导问题。设 $u = e^x$，$v = g(x)$，则 $y=f(u,v)$。\\n根据多元复合函数的链式法则：\\n$$\\frac{dy}{dx} = \\frac{\\partial f}{\\partial u} \\frac{du}{dx} + \\frac{\\partial f}{\\partial v} \\frac{dv}{dx}$$\\n我们用 $f'_1$ 表示 $f$ 对第一个变量的偏导数，用 $f'_2$ 表示 $f$ 对第二个变量的偏导数。\\n分别计算 $\\frac{du}{dx}$ 和 $\\frac{dv}{dx}$：\\n$$\\frac{du}{dx} = (e^x)' = e^x$$\\n$$\\frac{dv}{dx} = g'(x)$$\\n将这些代入链式法则：\\n$$\\frac{dy}{dx} = f'_1(e^x, g(x)) \\cdot e^x + f'_2(e^x, g(x)) \\cdot g'(x)$$ "
+    },
+    {
+      "id": "C_e02_026",
+      "content": "求函数 $y = \\frac{(x-1)^2\\sqrt{x+2}}{(x+1)^3}$ 的导数。",
+      "solution_method": "对数求导法",
+      "detailed_solution": "该函数结构复杂，包含乘、除和乘方，最适合使用对数求导法。\\n1. 两边取自然对数：\\n$$\\ln y = \\ln \\left( \\frac{(x-1)^2\\sqrt{x+2}}{(x+1)^3} \\right)$$\\n利用对数的性质展开：\\n$$\\ln y = \\ln((x-1)^2) + \\ln(\\sqrt{x+2}) - \\ln((x+1)^3)$$\\n$$\\ln y = 2\\ln(x-1) + \\frac{1}{2}\\ln(x+2) - 3\\ln(x+1)$$\\n2. 两边对 $x$ 求导：\\n$$\\frac{1}{y} y' = 2 \\cdot \\frac{1}{x-1} + \\frac{1}{2} \\cdot \\frac{1}{x+2} - 3 \\cdot \\frac{1}{x+1}$$\\n$$y' = y \\left( \\frac{2}{x-1} + \\frac{1}{2(x+2)} - \\frac{3}{x+1} \\right)$$\\n3. 将 $y$ 的表达式代回：\\n$$y' = \\frac{(x-1)^2\\sqrt{x+2}}{(x+1)^3} \\left( \\frac{2}{x-1} + \\frac{1}{2(x+2)} - \\frac{3}{x+1} \\right)$$ "
+    },
+    {
+      "id": "C_e02_027",
+      "content": "求函数 $y = x \\sin x$ 的 $n$ 阶导数 $y^{(n)}$。",
+      "solution_method": "莱布尼茨公式",
+      "detailed_solution": "这是一个乘积函数的高阶导数问题，使用莱布尼茨公式。\\n设 $u = \\sin x$，$v = x$。\\n莱布尼茨公式为：$$(uv)^{(n)} = \\sum_{k=0}^{n} C_n^k u^{(n-k)} v^{(k)}$$\\n计算 $u, v$ 的各阶导数：\\n$u^{(m)} = (\\sin x)^{(m)} = \\sin(x + \\frac{m\\pi}{2})$。\\n$v^{(0)} = x$, $v^{(1)} = 1$, $v^{(k)} = 0$ for $k \\geq 2$。\\n由于 $k \\geq 2$ 时 $v^{(k)}=0$，所以求和中只有 $k=0$ 和 $k=1$ 的项非零。\\n$$y^{(n)} = C_n^0 u^{(n)}v^{(0)} + C_n^1 u^{(n-1)}v^{(1)}$$\\n$$= 1 \\cdot \\sin(x+\\frac{n\\pi}{2}) \\cdot x + n \\cdot \\sin(x+\\frac{(n-1)\\pi}{2}) \\cdot 1$$\\n$$= x \\sin(x + \\frac{n\\pi}{2}) + n \\sin(x + \\frac{n\\pi}{2} - \\frac{\\pi}{2})$$\\n因为 $\\sin(\\theta - \\frac{\\pi}{2}) = -\\cos\\theta$，所以：\\n$$y^{(n)} = x \\sin(x + \\frac{n\\pi}{2}) - n \\cos(x + \\frac{n\\pi}{2})$$ "
+    },
+    {
+      "id": "C_e02_028",
+      "content": "求函数 $y = \\arctan(\\frac{1}{x})$ 的微分 $dy$。",
+      "solution_method": "微分的计算",
+      "detailed_solution": "根据微分的定义，$dy = y' dx$。我们首先需要求出 $y'$。\\n这是一个复合函数，外层是 $u=\\arctan v$，内层是 $v=\\frac{1}{x}$。\\n$$y' = \\frac{1}{1+v^2} \\cdot v' = \\frac{1}{1+(\\frac{1}{x})^2} \\cdot (x^{-1})'$$ \\n$$= \\frac{1}{1+\\frac{1}{x^2}} \\cdot (-1x^{-2}) = \\frac{1}{\\frac{x^2+1}{x^2}} \\cdot (-\\frac{1}{x^2})$$\\n$$= \\frac{x^2}{x^2+1} \\cdot (-\\frac{1}{x^2}) = -\\frac{1}{x^2+1}$$\\n所以，函数的微分为：\\n$$dy = -\\frac{1}{1+x^2} dx$$"
+    },
+    {
+      "id": "C_e02_029",
+      "content": "利用微分近似计算 $\\sqrt[3]{26.98}$。",
+      "solution_method": "微分在近似计算中的应用",
+      "detailed_solution": "使用近似公式 $f(x_0 + \\Delta x) \\approx f(x_0) + f'(x_0)\\Delta x$。\\n1. 确定函数和变量：\\n设 $f(x) = \\sqrt[3]{x} = x^{1/3}$。\\n选择一个离 26.98 很近的、容易开立方的数作为 $x_0$。显然 $x_0 = 27$。\\n增量 $\\Delta x = 26.98 - 27 = -0.02$。\\n2. 计算所需的值：\\n$f(x_0) = f(27) = \\sqrt[3]{27} = 3$。\\n求导数：$f'(x) = \\frac{1}{3}x^{-2/3} = \\frac{1}{3\\sqrt[3]{x^2}}$。\\n计算导数在 $x_0$ 处的值：\\n$$f'(27) = \\frac{1}{3\\sqrt[3]{27^2}} = \\frac{1}{3(\\sqrt[3]{27})^2} = \\frac{1}{3 \\cdot 3^2} = \\frac{1}{27}$$\\n3. 代入近似公式：\\n$$\\sqrt[3]{26.98} \\approx f(27) + f'(27) \\Delta x$$\\n$$\\approx 3 + \\frac{1}{27} \\cdot (-0.02) = 3 - \\frac{0.02}{27}$$\\n$$3 - \\frac{2}{2700} = 3 - \\frac{1}{1350} \\approx 3 - 0.00074 = 2.99926$$\\n因此，$\\sqrt[3]{26.98}$ 的近似值为 $2.99926$。"
+    },
+    {
+      "id": "C_e02_030",
+      "content": "设 $f(x) = x(x-1)(x-2)...(x-n)$，求 $f'(0)$。",
+      "solution_method": "导数定义或乘积法则",
+      "detailed_solution": "方法一：利用导数定义\\n$$f'(0) = \\lim_{x \\to 0} \\frac{f(x) - f(0)}{x - 0}$$\\n首先，$f(0) = 0(0-1)...(0-n) = 0$。\\n$$f'(0) = \\lim_{x \\to 0} \\frac{x(x-1)(x-2)...(x-n)}{x}$$\\n由于 $x \\to 0$ 但 $x \\neq 0$，我们可以约去 $x$：\\n$$f'(0) = \\lim_{x \\to 0} (x-1)(x-2)...(x-n)$$\\n将 $x=0$ 代入：\\n$$f'(0) = (0-1)(0-2)...(0-n) = (-1)(-2)...(-n) = (-1)^n n!$$\\n方法二：利用乘积法则\\n函数 $f(x)$ 是 $n+1$ 个因子的乘积。其导数是每一项的导数乘以其他所有项，然后求和。\\n$$f'(x) = [x' (x-1)...(x-n)] + [x(x-1)'(x-2)...(x-n)] + ... + [x(x-1)...(x-n)']$$\\n$$f'(x) = [(x-1)(x-2)...(x-n)] + [x(x-2)...(x-n)] + ... + [x(x-1)...(x-n+1)]$$\\n将 $x=0$ 代入 $f'(x)$。注意到，从第二项开始，每一项都含有因子 $x$，所以当 $x=0$ 时，这些项都为0。只有第一项不含因子 $x$。\\n因此，\\n$$f'(0) = (0-1)(0-2)...(0-n) + 0 + 0 + ... + 0$$\\n$$= (-1)^n n!$$"
+    },
+    {
+      "id": "C_e02_031",
+      "content": "设函数 $f(x)$ 满足 $f(1+x) = af(x)$，且 $f'(0)=b, f(0)=c \\neq 0$，求 $f'(1)$。",
+      "solution_method": "导数定义与函数方程",
+      "detailed_solution": "我们想求 $f'(1)$，根据定义：\\n$$f'(1) = \\lim_{h \\to 0} \\frac{f(1+h) - f(1)}{h}$$\\n利用题目给出的函数方程 $f(1+x)=af(x)$：\\n$f(1+h) = af(h)$。\\n当 $x=0$ 时，$f(1)=af(0)=ac$。\\n将这些代入导数定义：\\n$$f'(1) = \\lim_{h \\to 0} \\frac{af(h) - ac}{h} = a \\lim_{h \\to 0} \\frac{f(h) - c}{h}$$\\n因为 $c=f(0)$，所以上式变为：\\n$$f'(1) = a \\lim_{h \\to 0} \\frac{f(h) - f(0)}{h}$$\\n这个极限正好是 $f(x)$ 在 $x=0$ 处的导数 $f'(0)$。\\n$$f'(1) = a \\cdot f'(0)$$\\n已知 $f'(0)=b$，所以：\\n$$f'(1) = ab$$"
+    },
+    {
+      "id": "C_e02_032",
+      "content": "求星形线 $x = a\\cos^3 t, y=a\\sin^3 t$ 在 $t=\\frac{\\pi}{4}$ 处的法线方程。",
+      "solution_method": "参数方程求导与法线方程",
+      "detailed_solution": "1. 求切线斜率 $k_t$：\\n先求 $\\frac{dy}{dx}$。\\n$$\\frac{dx}{dt} = a \\cdot 3\\cos^2 t \\cdot (-\\sin t) = -3a\\cos^2 t \\sin t$$\\n$$\\frac{dy}{dt} = a \\cdot 3\\sin^2 t \\cdot (\\cos t) = 3a\\sin^2 t \\cos t$$\\n$$\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} = \\frac{3a\\sin^2 t \\cos t}{-3a\\cos^2 t \\sin t} = -\\frac{\\sin t}{\\cos t} = -\\tan t$$\\n在 $t=\\frac{\\pi}{4}$ 处，切线斜率为 $k_t = -\\tan(\\frac{\\pi}{4}) = -1$。\\n2. 求法线斜率 $k_n$：\\n$$k_n = -\\frac{1}{k_t} = -\\frac{1}{-1} = 1$$\\n3. 求切点坐标 $(x_0, y_0)$：\\n将 $t=\\frac{\\pi}{4}$ 代入原方程。\\n$$x_0 = a\\cos^3(\\frac{\\pi}{4}) = a(\\frac{\\sqrt{2}}{2})^3 = \\frac{2a\\sqrt{2}}{8} = \\frac{a\\sqrt{2}}{4}$$\\n$$y_0 = a\\sin^3(\\frac{\\pi}{4}) = a(\\frac{\\sqrt{2}}{2})^3 = \\frac{a\\sqrt{2}}{4}$$\\n4. 写出法线方程：\\n使用点斜式 $y-y_0 = k_n(x-x_0)$。\\n$$y - \\frac{a\\sqrt{2}}{4} = 1(x - \\frac{a\\sqrt{2}}{4})$$\\n$$y = x$$"
+    },
+    {
+      "id": "C_e02_033",
+      "content": "求函数 $y=\\ln(1+e^x)$ 的导数。",
+      "solution_method": "链式法则",
+      "detailed_solution": "这是一个复合函数。设外层函数为 $y=\\ln u$，内层函数为 $u=1+e^x$。\\n根据链式法则，$y' = \\frac{dy}{du} \\cdot \\frac{du}{dx}$。\\n1. 求 $\\frac{dy}{du}$：\\n$$(\\ln u)' = \\frac{1}{u} = \\frac{1}{1+e^x}$$\\n2. 求 $\\frac{du}{dx}$：\\n$$(1+e^x)' = 0 + e^x = e^x$$\\n3. 合并结果：\\n$$y' = \\frac{1}{1+e^x} \\cdot e^x = \\frac{e^x}{1+e^x}$$"
+    },
+    {
+      "id": "C_e02_034",
+      "content": "求 $y = |x^3|$ 在 $x=0$ 处的导数。",
+      "solution_method": "左右导数定义",
+      "detailed_solution": "函数可以写作 $y = \\begin{cases} x^3, & x \\geq 0 \\\\ -x^3, & x < 0 \\end{cases}$。\\n我们计算在 $x=0$ 处的左右导数。\\n1. 右导数 $f'_+(0)$：\\n$$f'_+(0) = \\lim_{x \\to 0^+} \\frac{f(x)-f(0)}{x-0} = \\lim_{x \\to 0^+} \\frac{x^3 - 0}{x} = \\lim_{x \\to 0^+} x^2 = 0$$\\n2. 左导数 $f'_-(0)$：\\n$$f'_-(0) = \\lim_{x \\to 0^-} \\frac{f(x)-f(0)}{x-0} = \\lim_{x \\to 0^-} \\frac{-x^3 - 0}{x} = \\lim_{x \\to 0^-} -x^2 = 0$$\\n因为左导数和右导数都存在且相等，$f'_+(0) = f'_-(0) = 0$。\\n所以函数 $y=|x^3|$ 在 $x=0$ 处可导，且 $y'(0)=0$。"
+    },
+    {
+      "id": "C_e02_035",
+      "content": "设 $f(x)$ 二阶可导， $y=f(\\frac{1}{x})$，求 $y''$。",
+      "solution_method": "复合函数高阶求导",
+      "detailed_solution": "1. 求一阶导数 $y'$：\\n使用链式法则。\\n$$y' = \\frac{d}{dx}f(\\frac{1}{x}) = f'(\\frac{1}{x}) \\cdot (\\frac{1}{x})' = f'(\\frac{1}{x}) \\cdot (-\\frac{1}{x^2}) = -x^{-2}f'(\\frac{1}{x})$$\\n2. 求二阶导数 $y''$：\\n对 $y'$ 再次求导，使用乘积法则和链式法则。\\n$$y'' = (-x^{-2})' \\cdot f'(\\frac{1}{x}) + (-x^{-2}) \\cdot [f'(\\frac{1}{x})]'$$\\n计算各部分：\\n$(-x^{-2})' = 2x^{-3} = \\frac{2}{x^3}$。\\n$[f'(\\frac{1}{x})]' = f''(\\frac{1}{x}) \\cdot (\\frac{1}{x})' = f''(\\frac{1}{x}) \\cdot (-\\frac{1}{x^2})$。\\n代入 $y''$ 的表达式：\\n$$y'' = \\frac{2}{x^3} f'(\\frac{1}{x}) - \\frac{1}{x^2} \\left[ f''(\\frac{1}{x}) \\cdot (-\\frac{1}{x^2}) \\right]$$\\n$$y'' = \\frac{2}{x^3}f'(\\frac{1}{x}) + \\frac{1}{x^4}f''(\\frac{1}{x})$$"
+    },
+    {
+      "id": "C_e02_036",
+      "content": "设 $f(x)$ 是周期为 $T$ 的可导函数，证明其导函数 $f'(x)$ 也是周期为 $T$ 的函数。",
+      "solution_method": "导数定义与周期性",
+      "detailed_solution": "已知 $f(x)$ 是周期为 $T$ 的函数，所以对任意 $x$ 都有 $f(x+T)=f(x)$。\\n我们要证明 $f'(x)$ 也是周期为 $T$ 的函数，即证明 $f'(x+T) = f'(x)$。\\n根据导数的定义：\\n$$f'(x+T) = \\lim_{h \\to 0} \\frac{f((x+T)+h) - f(x+T)}{h}$$\\n利用 $f(x)$ 的周期性，$f(x+T)=f(x)$，以及 $f((x+h)+T)=f(x+h)$：\\n$$f'(x+T) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}$$\\n这个极限的表达式正是 $f'(x)$ 的定义。\\n所以，$f'(x+T) = f'(x)$。\\n证毕。"
+    },
+    {
+      "id": "C_e02_037",
+      "content": "求函数 $y = \\frac{1+x}{\\sqrt{1-x}}$ 的导数。",
+      "solution_method": "商法则与链式法则",
+      "detailed_solution": "使用商的求导法则 $(\\frac{u}{v})' = \\frac{u'v - uv'}{v^2}$。\\n设 $u=1+x$，$v=\\sqrt{1-x} = (1-x)^{1/2}$。\\n$u' = 1$。\\n$v' = \\frac{1}{2}(1-x)^{-1/2} \\cdot (-1) = -\\frac{1}{2\\sqrt{1-x}}$。\\n代入公式：\\n$$y' = \\frac{1 \\cdot \\sqrt{1-x} - (1+x)(-\\frac{1}{2\\sqrt{1-x}})}{(\\sqrt{1-x})^2}$$\\n$$= \\frac{\\sqrt{1-x} + \\frac{1+x}{2\\sqrt{1-x}}}{1-x}$$\\n分子通分：\\n$$y' = \\frac{\\frac{2(1-x) + (1+x)}{2\\sqrt{1-x}}}{1-x} = \\frac{2-2x+1+x}{2(1-x)\\sqrt{1-x}} = \\frac{3-x}{2(1-x)^{3/2}}$$"
+    },
+    {
+      "id": "C_e02_038",
+      "content": "求函数 $y = \\frac{\\ln x}{x}$ 的二阶导数 $y''$。",
+      "solution_method": "高阶导数计算",
+      "detailed_solution": "1. 求一阶导数 $y'$：\\n使用商法则。\\n$$y' = \\frac{(\\ln x)'x - \\ln x(x)'}{x^2} = \\frac{\\frac{1}{x} \\cdot x - \\ln x \\cdot 1}{x^2} = \\frac{1 - \\ln x}{x^2}$$\\n2. 求二阶导数 $y''$：\\n对 $y'$ 再次使用商法则。\\n$$y'' = \\frac{(1-\\ln x)'x^2 - (1-\\ln x)(x^2)'}{(x^2)^2}$$\\n$$= \\frac{(-\\frac{1}{x})x^2 - (1-\\ln x)(2x)}{x^4} = \\frac{-x - 2x(1-\\ln x)}{x^4}$$\\n$$= \\frac{-x - 2x + 2x\\ln x}{x^4} = \\frac{-3x + 2x\\ln x}{x^4}$$\\n约去一个 $x$：\\n$$y'' = \\frac{2\\ln x - 3}{x^3}$$"
+    },
+    {
+      "id": "C_e02_039",
+      "content": "设 $f(x)=|x(x-1)|$，求 $f'(1)$。",
+      "solution_method": "左右导数定义",
+      "detailed_solution": "函数可以写作 $f(x) = \\begin{cases} x(x-1), & x \\geq 1 \\text{ 或 } x \\leq 0 \\\\ -x(x-1), & 0 < x < 1 \\end{cases}$。\\n我们计算在 $x=1$ 处的左右导数。\\n1. 右导数 $f'_+(1)$：\\n对于 $x>1$，$f(x)=x(x-1)=x^2-x$。\\n$$f'_+(1) = \\frac{d}{dx}(x^2-x)|_{x=1} = (2x-1)|_{x=1} = 2(1)-1 = 1$$\\n2. 左导数 $f'_-(1)$：\\n对于 $0 < x < 1$，$f(x)=-x(x-1)=-x^2+x$。\\n$$f'_-(1) = \\frac{d}{dx}(-x^2+x)|_{x=1} = (-2x+1)|_{x=1} = -2(1)+1 = -1$$\\n因为左导数 (-1) 不等于右导数 (1)，所以函数在 $x=1$ 处不可导，$f'(1)$ 不存在。"
+    },
+    {
+      "id": "C_e02_040",
+      "content": "求由方程 $y = 1+xe^y$ 所确定的隐函数的导数 $\\frac{dy}{dx}$。",
+      "solution_method": "隐函数求导",
+      "detailed_solution": "将方程两边同时对 $x$ 求导，注意 $y$ 是 $x$ 的函数。\\n$$\\frac{d}{dx}(y) = \\frac{d}{dx}(1+xe^y)$$\\n$$y' = 0 + (x'e^y + x(e^y)')$$\\n$$y' = 1 \\cdot e^y + x(e^y \\cdot y')$$\\n$$y' = e^y + x e^y y'$$\\n将含有 $y'$ 的项移到同一边：\\n$$y' - x e^y y' = e^y$$\\n$$y'(1 - xe^y) = e^y$$\\n解出 $y'$：\\n$$y' = \\frac{e^y}{1-xe^y}$$\\n从原方程 $y=1+xe^y$ 可知，$xe^y = y-1$。将其代入分母：\\n$$y' = \\frac{e^y}{1-(y-1)} = \\frac{e^y}{2-y}$$"
+    },
+    {
+      "id": "C_e02_041",
+      "content": "已知函数 $f(x)$ 在 $x=a$ 处可导，求极限 $\\lim_{x \\to a} \\frac{xf(a) - af(x)}{x-a}$。",
+      "solution_method": "导数定义与极限运算",
+      "detailed_solution": "这个极限是 $\\frac{0}{0}$ 型未定式。我们通过添加并减去一项来凑出导数的定义形式。这里可以添加和减去 $af(a)$ 或 $xf(x)$，我们选择 $af(a)$。\\n$$\\lim_{x \\to a} \\frac{xf(a) - af(x)}{x-a} = \\lim_{x \\to a} \\frac{xf(a) - af(a) + af(a) - af(x)}{x-a}$$\\n将极限分成两部分：\\n$$= \\lim_{x \\to a} \\frac{f(a)(x-a)}{x-a} - \\lim_{x \\to a} \\frac{a(f(x)-f(a))}{x-a}$$\\n第一部分，约去 $(x-a)$：\\n$$\\lim_{x \\to a} f(a) = f(a)$$\\n第二部分，根据导数的定义 $\\lim_{x \\to a} \\frac{f(x)-f(a)}{x-a} = f'(a)$：\\n$$\\lim_{x \\to a} a \\frac{f(x)-f(a)}{x-a} = a \\cdot f'(a)$$\\n将两部分结果合并，得到最终答案：\\n$$f(a) - a f'(a)$$"
+    },
+    {
+      "id": "C_e02_042",
+      "content": "讨论函数 $f(x)=|\\sin x|$ 在 $x=k\\pi$ ($k$ 为整数) 处的连续性与可导性。",
+      "solution_method": "连续性定义与左右导数",
+      "detailed_solution": "1. 连续性：\\n函数 $y=\\sin x$ 在 $\\mathbb{R}$上连续，函数 $y=|u|$ 在 $\\mathbb{R}$上连续。根据复合函数的连续性， $f(x)=|\\sin x|$ 在 $\\mathbb{R}$上是连续的。因此，它在 $x=k\\pi$ 处必然连续。\\n\\n2. 可导性：\\n我们用左右导数的定义来判断在 $x=k\\pi$ 处的可导性。\\n右导数：\\n$$f'_+(k\\pi) = \\lim_{h \\to 0^+} \\frac{f(k\\pi+h) - f(k\\pi)}{h} = \\lim_{h \\to 0^+} \\frac{|\\sin(k\\pi+h)| - |\\sin(k\\pi)|}{h}$$\\n利用 $\\sin(k\\pi+h) = (-1)^k \\sin h$ 和 $\\sin(k\\pi)=0$：\\n$$f'_+(k\\pi) = \\lim_{h \\to 0^+} \\frac{|(-1)^k \\sin h|}{h} = \\lim_{h \\to 0^+} \\frac{|\\sin h|}{h}$$\\n因为当 $h \\to 0^+$ 时，$h>0$，所以 $\\sin h > 0$，$|\\sin h|=\\sin h$。\\n$$f'_+(k\\pi) = \\lim_{h \\to 0^+} \\frac{\\sin h}{h} = 1$$\\n左导数：\\n$$f'_-(k\\pi) = \\lim_{h \\to 0^-} \\frac{f(k\\pi+h) - f(k\\pi)}{h} = \\lim_{h \\to 0^-} \\frac{|\\sin(k\\pi+h)|}{h} = \\lim_{h \\to 0^-} \\frac{|\\sin h|}{h}$$\\n因为当 $h \\to 0^-$ 时，$h<0$，所以 $\\sin h < 0$，$|\\sin h|=-\\sin h$。\\n$$f'_-(k\\pi) = \\lim_{h \\to 0^-} \\frac{-\\sin h}{h} = -1 \\cdot \\lim_{h \\to 0^-} \\frac{\\sin h}{h} = -1$$\\n由于左导数 (-1) 不等于右导数 (1)，所以函数 $f(x)=|\\sin x|$ 在 $x=k\\pi$ 处不可导。"
+    },
+    {
+      "id": "C_e02_043",
+      "content": "对函数 $y=x^2$，在 $x=1$ 处，当自变量的增量 $\\Delta x=0.1$ 时，求函数的增量 $\\Delta y$ 和微分 $dy$。",
+      "solution_method": "微分与函数增量的计算与比较",
+      "detailed_solution": "1. 求函数的增量 $\\Delta y$：\\n根据定义，$\\Delta y = f(x_0 + \\Delta x) - f(x_0)$。\\n这里 $f(x)=x^2$，$x_0=1$，$\\Delta x=0.1$。\\n$$x_0 + \\Delta x = 1 + 0.1 = 1.1$$\\n$$f(x_0) = f(1) = 1^2 = 1$$\\n$$f(x_0 + \\Delta x) = f(1.1) = (1.1)^2 = 1.21$$\\n$$\\Delta y = 1.21 - 1 = 0.21$$\\n2. 求微分 $dy$：\\n根据定义，$dy = f'(x_0) dx$。其中 $dx = \\Delta x$。\\n首先求导数：$f'(x) = 2x$。\\n在 $x_0=1$ 处，$f'(1) = 2(1) = 2$。\\n$$dy = f'(1) \\Delta x = 2 \\cdot 0.1 = 0.2$$\\n比较可知，当 $\\Delta x$ 较小时，微分 $dy=0.2$ 是函数增量 $\\Delta y=0.21$ 的一个很好的近似，它们之间相差 $\\Delta y - dy = 0.01$。"
+    },
+    {
+      "id": "C_e02_044",
+      "content": "设函数 $y=f(x)$ 存在反函数 $x=g(y)$，且 $f(x)$ 具有二阶导数，求 $g''(y)$。",
+      "solution_method": "反函数高阶求导",
+      "detailed_solution": "我们知道反函数的一阶导数公式为：\\n$$g'(y) = \\frac{1}{f'(x)}$$\\n为了求二阶导数 $g''(y)$，我们将上式对 $y$ 求导：\\n$$g''(y) = \\frac{d}{dy}\\left( \\frac{1}{f'(x)} \\right)$$\\n注意右边是 $x$ 的函数，而我们是对 $y$ 求导，因此需要使用链式法则，乘以 $\\frac{dx}{dy}$。\\n$$g''(y) = \\frac{d}{dx}\\left( \\frac{1}{f'(x)} \\right) \\cdot \\frac{dx}{dy}$$\\n计算 $\\frac{d}{dx}\\left( \\frac{1}{f'(x)} \\right)$，可以看作是 $([f'(x)]^{-1})'$：\\n$$\\frac{d}{dx}\\left( [f'(x)]^{-1} \\right) = -1 \\cdot [f'(x)]^{-2} \\cdot f''(x) = -\\frac{f''(x)}{[f'(x)]^2}$$\\n而 $\\frac{dx}{dy} = g'(y) = \\frac{1}{f'(x)}$。\\n将这两部分代回 $g''(y)$ 的表达式：\\n$$g''(y) = \\left( -\\frac{f''(x)}{[f'(x)]^2} \\right) \\cdot \\frac{1}{f'(x)}$$\\n$$g''(y) = -\\frac{f''(x)}{[f'(x)]^3}$$"
+    },
+    {
+      "id": "C_e02_045",
+      "content": "求函数 $y=e^x \\cos x$ 的 $n$ 阶导数 $y^{(n)}$。",
+      "solution_method": "莱布尼茨公式与归纳法",
+      "detailed_solution": "方法一：莱布尼茨公式\\n设 $u=e^x, v=\\cos x$。则 $u^{(k)}=e^x$, $v^{(k)}=\\cos(x+\\frac{k\\pi}{2})$。\\n$y^{(n)} = \\sum_{k=0}^{n} C_n^k u^{(n-k)} v^{(k)} = \\sum_{k=0}^{n} C_n^k e^x \\cos(x+\\frac{k\\pi}{2}) = e^x \\sum_{k=0}^{n} C_n^k \\cos(x+\\frac{k\\pi}{2})$。\\n这个形式比较复杂。\\n方法二：寻找规律（复数法或直接求导）\\n直接求前几阶导数：\\n$y' = e^x \\cos x - e^x \\sin x = e^x(\\cos x - \\sin x) = \\sqrt{2} e^x (\\frac{\\sqrt{2}}{2}\\cos x - \\frac{\\sqrt{2}}{2}\\sin x) = \\sqrt{2} e^x \\cos(x+\\frac{\\pi}{4})$。\\n$y'' = \\sqrt{2} [e^x \\cos(x+\\frac{\\pi}{4}) - e^x \\sin(x+\\frac{\\pi}{4})] = (\\sqrt{2})^2 e^x \\cos(x+2\\frac{\\pi}{4})$。\\n$y''' = (\\sqrt{2})^3 e^x \\cos(x+3\\frac{\\pi}{4})$。\\n通过数学归纳法，可以推断出：\\n$$y^{(n)} = (\\sqrt{2})^n e^x \\cos(x+\\frac{n\\pi}{4})$$"
+    },
+    {
+      "id": "C_e02_046",
+      "content": "求摆线 $\\begin{cases} x = a(t - \\sin t) \\\\ y = a(1 - \\cos t) \\end{cases}$ ($a>0$) 在 $t \\in (0, 2\\pi)$ 内的凹凸区间。",
+      "solution_method": "参数方程二阶导数判断凹凸性",
+      "detailed_solution": "函数的凹凸性由二阶导数的符号决定。我们需要求 $\\frac{d^2y}{dx^2}$。\\n1. 求一阶导数 $\\frac{dy}{dx}$：\\n$$\\frac{dx}{dt} = a(1 - \\cos t)$$\\n$$\\frac{dy}{dt} = a\\sin t$$\\n$$\\frac{dy}{dx} = \\frac{a\\sin t}{a(1 - \\cos t)} = \\frac{\\sin t}{1 - \\cos t}$$\\n利用三角半角公式：$\\sin t = 2\\sin(\\frac{t}{2})\\cos(\\frac{t}{2})$，$1-\\cos t = 2\\sin^2(\\frac{t}{2})$。\\n$$\\frac{dy}{dx} = \\frac{2\\sin(\\frac{t}{2})\\cos(\\frac{t}{2})}{2\\sin^2(\\frac{t}{2})} = \\cot(\\frac{t}{2})$$\\n2. 求二阶导数 $\\frac{d^2y}{dx^2}$：\\n$$\\frac{d^2y}{dx^2} = \\frac{d(\\cot(t/2))/dt}{dx/dt} = \\frac{-\\csc^2(t/2) \\cdot (1/2)}{a(1-\\cos t)} = \\frac{-\\frac{1}{2\\sin^2(t/2)}}{a(2\\sin^2(t/2))} = -\\frac{1}{4a\\sin^4(t/2)}$$\\n3. 判断符号：\\n在区间 $t \\in (0, 2\\pi)$ 内，$t/2 \\in (0, \\pi)$，所以 $\\sin(t/2) > 0$。\\n因此，$\\sin^4(t/2) > 0$。又因为 $a>0$，所以分母 $4a\\sin^4(t/2) > 0$。\\n所以，$\\frac{d^2y}{dx^2} = -\\frac{1}{4a\\sin^4(t/2)} < 0$ 对所有 $t \\in (0, 2\\pi)$ 成立。\\n因为二阶导数恒为负，所以曲线在整个 $t \\in (0, 2\\pi)$ 区间内都是上凸的（或称为凹的）。"
+    },
+    {
+      "id": "C_e02_047",
+      "content": "如果可导函数 $f(x)$ 是奇函数，证明其导函数 $f'(x)$ 是偶函数。",
+      "solution_method": "导数定义与函数奇偶性",
+      "detailed_solution": "已知 $f(x)$ 是奇函数，所以 $f(-x) = -f(x)$。\\n我们要证明 $f'(x)$ 是偶函数，即证明 $f'(-x) = f'(x)$。\\n对 $f(-x) = -f(x)$ 两边同时对 $x$ 求导。\\n左边使用链式法则：\\n$$\\frac{d}{dx}f(-x) = f'(-x) \\cdot (-x)' = -f'(-x)$$\\n右边直接求导：\\n$$\\frac{d}{dx}(-f(x)) = -f'(x)$$\\n令两边相等：\\n$$-f'(-x) = -f'(x)$$\\n所以，$f'(-x) = f'(x)$。\\n这证明了如果 $f(x)$ 是可导的奇函数，则其导函数 $f'(x)$ 是偶函数。"
+    },
+    {
+      "id": "C_e02_048",
+      "content": "求由方程 $y = x + \\sin y$ 所确定的隐函数的二阶导数 $\\frac{d^2y}{dx^2}$。",
+      "solution_method": "隐函数高阶求导",
+      "detailed_solution": "1. 求一阶导数 $\\frac{dy}{dx}$：\\n对 $y = x + \\sin y$ 两边对 $x$ 求导。\\n$$\\frac{dy}{dx} = 1 + \\cos y \\cdot \\frac{dy}{dx}$$\\n$$(1 - \\cos y) \\frac{dy}{dx} = 1$$\\n$$\\frac{dy}{dx} = \\frac{1}{1 - \\cos y}$$\\n2. 求二阶导数 $\\frac{d^2y}{dx^2}$：\\n对 $\\frac{dy}{dx} = (1-\\cos y)^{-1}$ 再次求导。\\n$$\\frac{d^2y}{dx^2} = -1(1-\\cos y)^{-2} \\cdot (1-\\cos y)' = -\\frac{1}{(1-\\cos y)^2} \\cdot (0 - (-\\sin y) \\frac{dy}{dx})$$\\n$$= -\\frac{\\sin y}{(1-\\cos y)^2} \\cdot \\frac{dy}{dx}$$\\n将 $\\frac{dy}{dx}=\\frac{1}{1-\\cos y}$ 代入：\\n$$\\frac{d^2y}{dx^2} = -\\frac{\\sin y}{(1-\\cos y)^2} \\cdot \\frac{1}{1-\\cos y} = -\\frac{\\sin y}{(1-\\cos y)^3}$$\\n"
+    },
+    {
+      "id": "C_e02_049",
+      "content": "测量一个正方体的边长为 $x=10$ cm，测量的最大误差为 $0.05$ cm。利用微分来估计计算其体积和表面积时的最大误差。",
+      "solution_method": "微分在误差估计中的应用",
+      "detailed_solution": "1. 体积误差估计：\\n正方体的体积公式为 $V = x^3$。\\n体积的微分 $dV$ 可以用来近似体积的误差 $\\Delta V$。\\n$$dV = V'(x) dx$$\\n$V'(x) = 3x^2$。\\n我们有 $x=10$ cm，$dx = \\Delta x = \\pm 0.05$ cm。\\n$$dV = 3(10)^2 \\cdot (\\pm 0.05) = 300 \\cdot (\\pm 0.05) = \\pm 15$$\\n因此，计算体积时的最大误差大约为 15 cm$^3$。\\n\\n2. 表面积误差估计：\\n正方体的表面积公式为 $A = 6x^2$。\\n表面积的微分 $dA$ 可以用来近似表面积的误差 $\\Delta A$。\\n$$dA = A'(x) dx$$\\n$A'(x) = 12x$。\\n$$dA = 12(10) \\cdot (\\pm 0.05) = 120 \\cdot (\\pm 0.05) = \\pm 6$$\\n因此，计算表面积时的最大误差大约为 6 cm$^2$。"
+    },
+    {
+      "id": "C_e02_050",
+      "content": "计算极限 $\\lim_{x \\to 0} \\frac{\\arctan(x) - \\sin(x)}{x^3}$。",
+      "solution_method": "利用泰勒展开或洛必达法则求极限",
+      "detailed_solution": "这是一个 $\\frac{0}{0}$ 型的极限，因为分子和分母在 $x \\to 0$ 时都趋于0。\\n方法一：洛必达法则\\n由于需要求导三次，过程会比较繁琐。\\n一次求导：$$\\lim_{x \\to 0} \\frac{\\frac{1}{1+x^2} - \\cos x}{3x^2}$$\\n二次求导：$$\\lim_{x \\to 0} \\frac{-\\frac{2x}{(1+x^2)^2} + \\sin x}{6x}$$\\n三次求导：$$\\lim_{x \\to 0} \\frac{-\\frac{2(1+x^2)^2 - 2x \\cdot 2(1+x^2)2x}{(1+x^2)^4} + \\cos x}{6} = \\frac{-2+1}{6} = -\\frac{1}{6}$$ \\n这个计算量很大。\\n\\n方法二：利用麦克劳林（泰勒）展开\\n我们知道当 $x \\to 0$ 时的一些展开式：\\n$$\\arctan x = x - \\frac{x^3}{3} + o(x^3)$$\\n$$\\sin x = x - \\frac{x^3}{3!} + o(x^3) = x - \\frac{x^3}{6} + o(x^3)$$\\n将它们代入极限表达式的分子：\\n$$\\arctan(x) - \\sin(x) = \\left(x - \\frac{x^3}{3}\\right) - \\left(x - \\frac{x^3}{6}\\right) + o(x^3)$$\\n$$= -\\frac{x^3}{3} + \\frac{x^3}{6} + o(x^3) = -\\frac{x^3}{6} + o(x^3)$$\\n现在计算整个极限：\\n$$\\lim_{x \\to 0} \\frac{-\\frac{x^3}{6} + o(x^3)}{x^3} = \\lim_{x \\to 0} \\left(-\\frac{1}{6} + \\frac{o(x^3)}{x^3}\\right) = -\\frac{1}{6}$$\\n使用泰勒展开更为简便。"
+    },
+    {
+      "id": "C_e02_051",
+      "content": "求极限 $\\lim_{x \\to \\pi} \\frac{e^{\\sin x} - 1}{x - \\pi}$。",
+      "solution_method": "将极限转化为导数定义",
+      "detailed_solution": "这个极限的形式 $\\lim_{x \\to x_0} \\frac{g(x)-g(x_0)}{x-x_0}$ 符合导数的定义。\\n我们设函数 $g(x) = e^{\\sin x}$。\\n那么极限所求的就是 $g(x)$ 在 $x=\\pi$ 处的导数 $g'(\\pi)$。\\n首先验证一下，$g(\\pi) = e^{\\sin \\pi} = e^0 = 1$。\\n所以，原极限可以写成：\\n$$\\lim_{x \\to \\pi} \\frac{g(x) - g(\\pi)}{x - \\pi} = g'(\\pi)$$\\n现在我们来求函数 $g(x)$ 的导数 $g'(x)$。\\n使用链式法则：\\n$$g'(x) = \\frac{d}{dx}(e^{\\sin x}) = e^{\\sin x} \\cdot (\\sin x)' = e^{\\sin x} \\cdot \\cos x$$\\n然后，计算在 $x=\\pi$ 处的值：\\n$$g'(\\pi) = e^{\\sin \\pi} \\cdot \\cos \\pi = e^0 \\cdot (-1) = 1 \\cdot (-1) = -1$$\\n因此，原极限的值为 -1。"
+    }
+  ]
+}

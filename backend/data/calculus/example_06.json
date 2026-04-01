@@ -1,0 +1,190 @@
+{
+  "examples": [
+    {
+      "id": "C_e06_001",
+      "content": "求由抛物线 $y=x^2$ 与 $y=2x-x^2$ 所围成的平面图形的面积。",
+      "solution_method": "定积分求平面图形面积（直角坐标）",
+      "detailed_solution": "1. **求交点：** 为了确定积分区间，我们首先联立两个方程求出曲线的交点。\\n   $x^2 = 2x-x^2 \\Rightarrow 2x^2 - 2x = 0 \\Rightarrow 2x(x-1) = 0$\\n   解得 $x=0$ 和 $x=1$。所以积分区间为 $[0, 1]$。\\n2. **判断上下关系：** 在区间 $(0, 1)$ 内，我们取一个测试点，例如 $x=0.5$。\\n   $y_1 = x^2 = (0.5)^2 = 0.25$\\n   $y_2 = 2x-x^2 = 2(0.5) - (0.5)^2 = 1 - 0.25 = 0.75$\\n   因为 $y_2 > y_1$，所以在区间 $[0, 1]$ 上，曲线 $y=2x-x^2$ 在 $y=x^2$ 的上方。\\n3. **建立积分表达式：** 面积 $A = \\int_a^b [f_{上}(x) - f_{下}(x)]dx$。\\n   $$A = \\int_0^1 [(2x-x^2) - x^2]dx = \\int_0^1 (2x - 2x^2)dx$$\\n4. **计算定积分：**\\n   $$A = \\left[ x^2 - \\frac{2}{3}x^3 \\right]_0^1$$\\n   $$= \\left( 1^2 - \\frac{2}{3}(1)^3 \\right) - \\left( 0^2 - \\frac{2}{3}(0)^3 \\right)$$\\n   $$= 1 - \\frac{2}{3} = \\frac{1}{3}$$\\n   所以，所围成的图形面积为 $\\frac{1}{3}$。"
+    },
+    {
+      "id": "C_e06_002",
+      "content": "求摆线 $\\begin{cases} x = a(t - \\sin t) \\\\ y = a(1 - \\cos t) \\end{cases}$ 的一拱（$0 \\leq t \\leq 2\\pi$）与x轴所围成的图形的面积。",
+      "solution_method": "定积分求平面图形面积（参数方程）",
+      "detailed_solution": "1. **确定积分公式和区间：** 对于参数方程，面积公式为 $A = \\int_{\\alpha}^{\\beta} y(t)x'(t)dt$。\\n   题目已经给出参数区间为 $t \\in [0, 2\\pi]$。\\n2. **求导数 $x'(t)$：**\\n   $x'(t) = \\frac{d}{dt}[a(t - \\sin t)] = a(1 - \\cos t)$。\\n3. **建立积分表达式：**\\n   $$A = \\int_0^{2\\pi} a(1 - \\cos t) \\cdot a(1 - \\cos t)dt = a^2 \\int_0^{2\\pi} (1 - \\cos t)^2 dt$$\\n4. **计算定积分：**\\n   展开被积函数：\\n   $$A = a^2 \\int_0^{2\\pi} (1 - 2\\cos t + \\cos^2 t)dt$$\\n   使用降幂公式 $\\cos^2 t = \\frac{1+\\cos(2t)}{2}$：\\n   $$A = a^2 \\int_0^{2\\pi} \\left(1 - 2\\cos t + \\frac{1+\\cos(2t)}{2}\\right)dt = a^2 \\int_0^{2\\pi} \\left(\\frac{3}{2} - 2\\cos t + \\frac{1}{2}\\cos(2t)\\right)dt$$\\n   进行积分：\\n   $$A = a^2 \\left[ \\frac{3}{2}t - 2\\sin t + \\frac{1}{4}\\sin(2t) \\right]_0^{2\\pi}$$\\n   $$= a^2 \\left[ (\\frac{3}{2}(2\\pi) - 2\\sin(2\\pi) + \\frac{1}{4}\\sin(4\\pi)) - (0 - 0 + 0) \\right]$$\\n   $$= a^2 (3\\pi - 0 + 0) = 3\\pi a^2$$\\n   所以，摆线一拱的面积为 $3\\pi a^2$。"
+    },
+    {
+      "id": "C_e06_003",
+      "content": "求心形线 $r = a(1 - \\cos\\theta)$ ($a>0$) 所围成的图形的面积。",
+      "solution_method": "定积分求平面图形面积（极坐标）",
+      "detailed_solution": "1. **确定积分公式和区间：** 极坐标下的面积公式为 $A = \\frac{1}{2} \\int_{\\alpha}^{\\beta} r^2(\\theta)d\\theta$。\\n   心形线 $r = a(1 - \\cos\\theta)$ 的周期是 $2\\pi$，当 $\\theta$ 从 $0$ 变化到 $2\\pi$ 时，正好画出完整的心形线。所以积分区间为 $[0, 2\\pi]$。\\n2. **建立积分表达式：**\\n   $$A = \\frac{1}{2} \\int_0^{2\\pi} [a(1 - \\cos\\theta)]^2 d\\theta = \\frac{a^2}{2} \\int_0^{2\\pi} (1 - \\cos\\theta)^2 d\\theta$$\\n3. **计算定积分：**\\n   展开被积函数：\\n   $$A = \\frac{a^2}{2} \\int_0^{2\\pi} (1 - 2\\cos\\theta + \\cos^2\\theta)d\\theta$$\\n   使用降幂公式 $\\cos^2\\theta = \\frac{1+\\cos(2\\theta)}{2}$：\\n   $$A = \\frac{a^2}{2} \\int_0^{2\\pi} \\left(1 - 2\\cos\\theta + \\frac{1+\\cos(2\\theta)}{2}\\right)d\\theta = \\frac{a^2}{2} \\int_0^{2\\pi} \\left(\\frac{3}{2} - 2\\cos\\theta + \\frac{1}{2}\\cos(2\\theta)\\right)d\\theta$$\\n   进行积分：\\n   $$A = \\frac{a^2}{2} \\left[ \\frac{3}{2}\\theta - 2\\sin\\theta + \\frac{1}{4}\\sin(2\\theta) \\right]_0^{2\\pi}$$\\n   $$= \\frac{a^2}{2} \\left[ (\\frac{3}{2}(2\\pi) - 0 + 0) - (0 - 0 + 0) \\right]$$\\n   $$= \\frac{a^2}{2} (3\\pi) = \\frac{3}{2}\\pi a^2$$\\n   所以，心形线所围成的图形面积为 $\\frac{3}{2}\\pi a^2$。"
+    },
+    {
+      "id": "C_e06_004",
+      "content": "求由曲线 $y=\\sin x$ ($0 \\le x \\le \\pi$)与x轴所围成的图形绕x轴旋转一周所得旋转体的体积。",
+      "solution_method": "旋转体体积（圆盘法）",
+      "detailed_solution": "1. **确定积分公式和区间：** 绕x轴旋转的体积公式为 $V_x = \\pi \\int_a^b y^2 dx$。\\n   积分区间为 $[0, \\pi]$。\\n2. **建立积分表达式：**\\n   $y^2 = (\\sin x)^2 = \\sin^2 x$。\\n   $$V_x = \\pi \\int_0^{\\pi} \\sin^2 x dx$$\\n3. **计算定积分：**\\n   使用降幂公式 $\\sin^2 x = \\frac{1-\\cos(2x)}{2}$。\\n   $$V_x = \\pi \\int_0^{\\pi} \\frac{1-\\cos(2x)}{2} dx = \\frac{\\pi}{2} \\int_0^{\\pi} (1-\\cos(2x))dx$$\\n   进行积分：\\n   $$V_x = \\frac{\\pi}{2} \\left[ x - \\frac{1}{2}\\sin(2x) \\right]_0^{\\pi}$$\\n   $$= \\frac{\\pi}{2} \\left[ (\\pi - \\frac{1}{2}\\sin(2\\pi)) - (0 - \\frac{1}{2}\\sin(0)) \\right]$$\\n   $$= \\frac{\\pi}{2} [(\\pi - 0) - (0 - 0)] = \\frac{\\pi^2}{2}$$\\n   所以，该旋转体的体积为 $\\frac{\\pi^2}{2}$。"
+    },
+    {
+      "id": "C_e06_005",
+      "content": "求由抛物线 $y=x^2$ 和直线 $y=x$ 所围成的图形绕y轴旋转一周所得旋转体的体积。",
+      "solution_method": "旋转体体积（垫圈法）",
+      "detailed_solution": "1. **求交点：** $x^2=x \\Rightarrow x(x-1)=0$，交点为 $(0,0)$ 和 $(1,1)$。在y轴上的积分区间为 $[0,1]$。\\n2. **确定积分公式：** 绕y轴旋转，我们使用垫圈法（Washer Method），公式为 $V_y = \\pi \\int_c^d (R(y)^2 - r(y)^2)dy$。其中 $R(y)$ 是外半径，$r(y)$ 是内半径。\\n   在这个区域内，直线 $x=y$ 在抛物线 $x=\\sqrt{y}$ 的右侧，所以外半径是直线，内半径是抛物线。\\n   $R(y) = y$ (来自 $y=x$)\\n   $r(y) = \\sqrt{y}$ (来自 $y=x^2$)\\n3. **建立积分表达式：**\\n   $$V_y = \\pi \\int_0^1 [y^2 - (\\sqrt{y})^2] dy = \\pi \\int_0^1 (y^2 - y) dy$$\\n4. **计算定积分：**\\n   $$V_y = \\pi \\left[ \\frac{1}{3}y^3 - \\frac{1}{2}y^2 \\right]_0^1$$\\n   $$= \\pi \\left[ (\\frac{1}{3} - \\frac{1}{2}) - (0-0) \\right] = \\pi \\left( -\\frac{1}{6} \\right)$$\\n   体积不能为负，这意味着我们在判断内外半径时搞反了。在 $[0,1]$ 区间内，$x > x^2$，所以 $\\sqrt{y} > y$。因此 $R(y)=\\sqrt{y}$, $r(y)=y$。\\n   重新建立积分：\\n   $$V_y = \\pi \\int_0^1 [(\\sqrt{y})^2 - y^2] dy = \\pi \\int_0^1 (y - y^2) dy$$\\n   $$V_y = \\pi \\left[ \\frac{1}{2}y^2 - \\frac{1}{3}y^3 \\right]_0^1$$\\n   $$= \\pi \\left[ (\\frac{1}{2} - \\frac{1}{3}) - (0) \\right] = \\frac{\\pi}{6}$$\\n   所以，旋转体的体积为 $\\frac{\\pi}{6}$。"
+    },
+    {
+      "id": "C_e06_006",
+      "content": "求由曲线 $y = x^2$ 和 $y = \\sqrt{x}$ 围成的区域绕x轴旋转所得立体的体积。",
+      "solution_method": "旋转体体积（垫圈法）",
+      "detailed_solution": "1. **求交点：** $x^2=\\sqrt{x} \\Rightarrow x^4=x \\Rightarrow x(x^3-1)=0$，交点为 $x=0, x=1$。积分区间为 $[0,1]$。\\n2. **确定积分公式：** 绕x轴旋转，我们使用垫圈法，公式为 $V_x = \\pi \\int_a^b (R(x)^2 - r(x)^2)dx$。\\n   在 $[0,1]$ 区间内，$\\sqrt{x} \\geq x^2$，所以外半径是 $y=\\sqrt{x}$，内半径是 $y=x^2$。\\n   $R(x) = \\sqrt{x}$\\n   $r(x) = x^2$\\n3. **建立积分表达式：**\\n   $$V_x = \\pi \\int_0^1 [(\\sqrt{x})^2 - (x^2)^2] dx = \\pi \\int_0^1 (x - x^4) dx$$\\n4. **计算定积分：**\\n   $$V_x = \\pi \\left[ \\frac{1}{2}x^2 - \\frac{1}{5}x^5 \\right]_0^1$$\\n   $$= \\pi \\left[ (\\frac{1}{2} - \\frac{1}{5}) - (0) \\right] = \\pi \\left( \\frac{5-2}{10} \\right) = \\frac{3\\pi}{10}$$\\n   所以，旋转体的体积为 $\\frac{3\\pi}{10}$。"
+    },
+    {
+      "id": "C_e06_007",
+      "content": "一个立体的底是半径为$R$的圆 $x^2+y^2=R^2$，其垂直于x轴的截面均为等边三角形，求该立体的体积。",
+      "solution_method": "平行截面面积已知的立体体积",
+      "detailed_solution": "1. **确定积分公式和区间：** 体积公式为 $V = \\int_a^b A(x)dx$。\\n   底面是圆，所以x的范围是 $[-R, R]$。\\n2. **求截面面积函数 $A(x)$：**\\n   在任意位置 $x$ 处，截面是一个等边三角形。我们需要求出这个三角形的边长。\\n   从底面圆的方程 $x^2+y^2=R^2$ 可知，$y = \\pm\\sqrt{R^2-x^2}$。\\n   在位置 $x$ 处，底面的宽度是 $2y = 2\\sqrt{R^2-x^2}$。这就是等边三角形的底边长 $s$。\\n   $s = 2\\sqrt{R^2-x^2}$。\\n   等边三角形的面积公式是 $A = \\frac{\\sqrt{3}}{4}s^2$。\\n   $$A(x) = \\frac{\\sqrt{3}}{4} (2\\sqrt{R^2-x^2})^2 = \\frac{\\sqrt{3}}{4} \\cdot 4(R^2-x^2) = \\sqrt{3}(R^2-x^2)$$\\n3. **建立积分表达式：**\\n   $$V = \\int_{-R}^R \\sqrt{3}(R^2-x^2) dx$$\\n4. **计算定积分：**\\n   由于被积函数是偶函数，积分区间对称，我们可以简化计算：\\n   $$V = 2\\sqrt{3} \\int_0^R (R^2-x^2) dx$$\\n   $$= 2\\sqrt{3} \\left[ R^2x - \\frac{1}{3}x^3 \\right]_0^R$$\\n   $$= 2\\sqrt{3} \\left[ (R^3 - \\frac{1}{3}R^3) - (0) \\right] = 2\\sqrt{3} \\cdot \\frac{2}{3}R^3 = \\frac{4\\sqrt{3}}{3}R^3$$\\n   所以，该立体的体积为 $\\frac{4\\sqrt{3}}{3}R^3$。"
+    },
+    {
+      "id": "C_e06_008",
+      "content": "求椭球体 $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} + \\frac{z^2}{c^2} = 1$ 的体积。",
+      "solution_method": "平行截面面积已知的立体体积",
+      "detailed_solution": "1. **确定积分公式和区间：** 我们用平行于 $xOy$ 平面的平面去截该椭球体，截面是椭圆。$z$ 的变化范围是 $[-c, c]$。体积公式为 $V = \\int_{-c}^c A(z)dz$。\\n2. **求截面面积函数 $A(z)$：**\\n   在任意高度 $z$ 处，截面方程为：\\n   $$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1 - \\frac{z^2}{c^2}$$\\n   两边同除以 $(1 - \\frac{z^2}{c^2})$：\\n   $$\\frac{x^2}{a^2(1 - z^2/c^2)} + \\frac{y^2}{b^2(1 - z^2/c^2)} = 1$$\\n   这是一个椭圆，其半轴分别为 $a' = a\\sqrt{1-z^2/c^2}$ 和 $b' = b\\sqrt{1-z^2/c^2}$。\\n   椭圆的面积公式是 $A=\\pi a'b'$。\\n   $$A(z) = \\pi (a\\sqrt{1-z^2/c^2})(b\\sqrt{1-z^2/c^2}) = \\pi ab(1-\\frac{z^2}{c^2})$$\\n3. **建立积分表达式：**\\n   $$V = \\int_{-c}^c \\pi ab(1-\\frac{z^2}{c^2}) dz$$\\n4. **计算定积分：**\\n   由于被积函数是偶函数，积分区间对称：\\n   $$V = 2\\pi ab \\int_0^c (1-\\frac{z^2}{c^2}) dz$$\\n   $$= 2\\pi ab \\left[ z - \\frac{z^3}{3c^2} \\right]_0^c$$\\n   $$= 2\\pi ab \\left[ (c - \\frac{c^3}{3c^2}) - (0) \\right] = 2\\pi ab (c - \\frac{c}{3}) = 2\\pi ab \\cdot \\frac{2c}{3} = \\frac{4}{3}\\pi abc$$\\n   所以，椭球体的体积为 $\\frac{4}{3}\\pi abc$。"
+    },
+    {
+      "id": "C_e06_009",
+      "content": "求由抛物线 $y^2=x$ 与直线 $x=1$ 所围成的图形的面积，以及该图形绕x轴旋转所得旋转体的体积。",
+      "solution_method": "定积分求面积与体积",
+      "detailed_solution": "1. **求面积：**\\n   图形由 $y=\\sqrt{x}$, $y=-\\sqrt{x}$ 和 $x=1$ 围成。利用对称性，我们计算x轴上方的面积再乘以2。\\n   积分区间是 $[0,1]$。\\n   $$A = 2 \\int_0^1 \\sqrt{x} dx = 2 \\int_0^1 x^{1/2} dx$$\\n   $$= 2 \\left[ \\frac{2}{3}x^{3/2} \\right]_0^1 = 2(\\frac{2}{3}) = \\frac{4}{3}$$\\n2. **求体积：**\\n   图形绕x轴旋转，上下两部分形成的体积是相同的。我们计算 $y=\\sqrt{x}$ 在 $[0,1]$ 上绕x轴旋转的体积。\\n   使用圆盘法 $V_x = \\pi \\int_a^b y^2 dx$。\\n   $$V = \\pi \\int_0^1 (\\sqrt{x})^2 dx = \\pi \\int_0^1 x dx$$\\n   $$= \\pi \\left[ \\frac{1}{2}x^2 \\right]_0^1 = \\frac{\\pi}{2}$$\\n   所以，面积为 $\\frac{4}{3}$，体积为 $\\frac{\\pi}{2}$。"
+    },
+    {
+      "id": "C_e06_010",
+      "content": "求悬链线 $y = \\frac{a}{2}(e^{x/a} + e^{-x/a}) = a \\cosh(\\frac{x}{a})$ 从 $x=0$ 到 $x=a$ 的弧长。",
+      "solution_method": "定积分求弧长（直角坐标）",
+      "detailed_solution": "1. **确定积分公式和区间：** 弧长公式 $s = \\int_a^b \\sqrt{1+(y')^2}dx$。\\n   积分区间为 $[0, a]$。\\n2. **求导数 $y'$：**\\n   $$y' = \\frac{a}{2}(e^{x/a} \\cdot \\frac{1}{a} + e^{-x/a} \\cdot (-\\frac{1}{a})) = \\frac{1}{2}(e^{x/a} - e^{-x/a}) = \\sinh(\\frac{x}{a})$$\\n3. **计算 $\\sqrt{1+(y')^2}$：**\\n   $1+(y')^2 = 1 + \\sinh^2(\\frac{x}{a})$。\\n   利用双曲函数恒等式 $\\cosh^2 u - \\sinh^2 u = 1$，我们有 $1+\\sinh^2 u = \\cosh^2 u$。\\n   所以，$1+(y')^2 = \\cosh^2(\\frac{x}{a})$。\\n   $$\\sqrt{1+(y')^2} = \\sqrt{\\cosh^2(\\frac{x}{a})} = |\\cosh(\\frac{x}{a})|$$\\n   因为 $\\cosh u = \\frac{e^u+e^{-u}}{2} > 0$ 恒成立，所以 $\\sqrt{1+(y')^2} = \\cosh(\\frac{x}{a})$。\\n4. **建立并计算积分：**\\n   $$s = \\int_0^a \\cosh(\\frac{x}{a}) dx = \\left[ a \\sinh(\\frac{x}{a}) \\right]_0^a$$\\n   $$= a \\sinh(1) - a \\sinh(0) = a \\sinh(1) - 0 = a\\frac{e^1-e^{-1}}{2} = \\frac{a(e-1/e)}{2}$$\\n   所以，弧长为 $a\\sinh(1)$。"
+    },
+    {
+      "id": "C_e06_011",
+      "content": "求星形线 $x = a\\cos^3 t, y = a\\sin^3 t$ ($a>0$) 的全长。",
+      "solution_method": "定积分求弧长（参数方程）",
+      "detailed_solution": "1. **确定积分公式和区间：** 弧长公式 $s = \\int_{\\alpha}^{\\beta} \\sqrt{(x')^2 + (y')^2}dt$。\\n   星形线具有对称性，我们可以先计算第一象限（$t \\in [0, \\pi/2]$）的弧长，再乘以4。\\n2. **求导数 $x', y'$：**\\n   $x'(t) = a \\cdot 3\\cos^2 t \\cdot (-\\sin t) = -3a\\cos^2 t \\sin t$。\\n   $y'(t) = a \\cdot 3\\sin^2 t \\cdot (\\cos t) = 3a\\sin^2 t \\cos t$。\\n3. **计算 $\\sqrt{(x')^2 + (y')^2}$：**\\n   $(x')^2 + (y')^2 = (-3a\\cos^2 t \\sin t)^2 + (3a\\sin^2 t \\cos t)^2$\\n   $= 9a^2\\cos^4 t \\sin^2 t + 9a^2\\sin^4 t \\cos^2 t$\\n   $= 9a^2\\sin^2 t \\cos^2 t (\\cos^2 t + \\sin^2 t) = 9a^2\\sin^2 t \\cos^2 t$\\n   在 $[0, \\pi/2]$ 区间内，$\\sin t \\ge 0, \\cos t \\ge 0$。\\n   $$\\sqrt{(x')^2 + (y')^2} = \\sqrt{9a^2\\sin^2 t \\cos^2 t} = 3a\\sin t \\cos t = \\frac{3a}{2}\\sin(2t)$$\\n4. **建立并计算积分：**\\n   全长 $s = 4 \\int_0^{\\pi/2} 3a\\sin t \\cos t dt = 12a \\int_0^{\\pi/2} \\sin t \\cos t dt$\\n   $$= 12a \\left[ \\frac{1}{2}\\sin^2 t \\right]_0^{\\pi/2} = 6a (\\sin^2(\\frac{\\pi}{2}) - \\sin^2(0)) = 6a(1-0) = 6a$$\\n   所以，星形线的全长为 $6a$。"
+    },
+    {
+      "id": "C_e06_012",
+      "content": "求对数螺线 $r=e^{\\theta}$ 从 $\\theta=0$ 到 $\\theta=2\\pi$ 的弧长。",
+      "solution_method": "定积分求弧长（极坐标）",
+      "detailed_solution": "1. **确定积分公式和区间：** 弧长公式 $s = \\int_{\\alpha}^{\\beta} \\sqrt{r^2+(r')^2}d\\theta$。\\n   积分区间为 $[0, 2\\pi]$。\\n2. **求导数 $r'$：**\\n   $r = e^{\\theta}$, 所以 $r' = \\frac{dr}{d\\theta} = e^{\\theta}$。\\n3. **计算 $\\sqrt{r^2+(r')^2}$：**\\n   $r^2 + (r')^2 = (e^{\\theta})^2 + (e^{\\theta})^2 = e^{2\\theta} + e^{2\\theta} = 2e^{2\\theta}$。\\n   $$\\sqrt{r^2+(r')^2} = \\sqrt{2e^{2\\theta}} = \\sqrt{2}e^{\\theta}$$\\n4. **建立并计算积分：**\\n   $$s = \\int_0^{2\\pi} \\sqrt{2}e^{\\theta} d\\theta = \\sqrt{2} \\int_0^{2\\pi} e^{\\theta} d\\theta$$\\n   $$= \\sqrt{2} \\left[ e^{\\theta} \\right]_0^{2\\pi} = \\sqrt{2}(e^{2\\pi} - e^0) = \\sqrt{2}(e^{2\\pi} - 1)$$\\n   所以，该段弧长为 $\\sqrt{2}(e^{2\\pi} - 1)$。"
+    },
+    {
+      "id": "C_e06_013",
+      "content": "求抛物线 $y=\\sqrt{x}$ 在 $[0,1]$ 上的弧段绕x轴旋转一周所得旋转曲面的面积。",
+      "solution_method": "旋转曲面面积公式",
+      "detailed_solution": "1. **确定积分公式和区间：** 绕x轴旋转的表面积公式 $S = 2\\pi \\int_a^b y\\sqrt{1+(y')^2}dx$。\\n   积分区间为 $[0,1]$。\\n2. **求导数 $y'$：**\\n   $y=x^{1/2}$，所以 $y'=\\frac{1}{2}x^{-1/2} = \\frac{1}{2\\sqrt{x}}$。\\n3. **计算 $\\sqrt{1+(y')^2}$：**\\n   $1+(y')^2 = 1 + (\\frac{1}{2\\sqrt{x}})^2 = 1 + \\frac{1}{4x} = \\frac{4x+1}{4x}$。\\n   $$\\sqrt{1+(y')^2} = \\sqrt{\\frac{4x+1}{4x}} = \\frac{\\sqrt{4x+1}}{2\\sqrt{x}}$$\\n4. **建立并计算积分：**\\n   $$S = 2\\pi \\int_0^1 \\sqrt{x} \\cdot \\frac{\\sqrt{4x+1}}{2\\sqrt{x}} dx = \\pi \\int_0^1 \\sqrt{4x+1} dx$$\\n   进行换元，令 $u=4x+1$, $du=4dx$, $dx = du/4$。\\n   当 $x=0, u=1$；当 $x=1, u=5$。\\n   $$S = \\pi \\int_1^5 \\sqrt{u} \\frac{du}{4} = \\frac{\\pi}{4} \\left[ \\frac{2}{3}u^{3/2} \\right]_1^5$$\\n   $$= \\frac{\\pi}{6} (5^{3/2} - 1^{3/2}) = \\frac{\\pi}{6}(5\\sqrt{5} - 1)$$\\n   所以，旋转曲面的面积为 $\\frac{\\pi}{6}(5\\sqrt{5} - 1)$。"
+    },
+    {
+      "id": "C_e06_014",
+      "content": "求圆 $(x-R)^2 + y^2 = r^2$ ($R>r>0$) 绕y轴旋转一周所成立体的体积（圆环体）。",
+      "solution_method": "旋转体体积（利用对称性和柱壳法或几何质心定理）",
+      "detailed_solution": "方法一：上下半圆作差\\n圆的方程可解出 $x = R \\pm \\sqrt{r^2-y^2}$。这是一个绕y轴旋转的体积，使用圆盘法（垫圈法）。\\n外半径 $R(y) = R+\\sqrt{r^2-y^2}$，内半径 $r(y) = R-\\sqrt{r^2-y^2}$。积分区间为 $y \\in [-r,r]$。\\n$V = \\pi \\int_{-r}^r (R(y)^2 - r(y)^2)dy = \\pi \\int_{-r}^r [(R+\\sqrt{r^2-y^2})^2 - (R-\\sqrt{r^2-y^2})^2]dy$\\n$V = \\pi \\int_{-r}^r [ (R^2+2R\\sqrt{r^2-y^2}+r^2-y^2) - (R^2-2R\\sqrt{r^2-y^2}+r^2-y^2) ]dy$\\n$V = \\pi \\int_{-r}^r 4R\\sqrt{r^2-y^2} dy = 4\\pi R \\int_{-r}^r \\sqrt{r^2-y^2} dy$\\n积分 $\\int_{-r}^r \\sqrt{r^2-y^2} dy$ 表示半径为r的半圆的面积，即 $\\frac{1}{2}\\pi r^2$。整个积分是圆面积 $\\pi r^2$。\\n$V = 4\\pi R (\\frac{1}{2}\\pi r^2) = 2\\pi^2 R r^2$。\\n\\n方法二：巴普斯-古尔丁定理 (Pappus's second theorem)\\n旋转体的体积等于旋转区域的面积A乘以该区域质心运动的周长。\\n旋转区域是一个半径为r的圆，其面积 $A = \\pi r^2$。\\n圆心（即质心）在 $(R,0)$，绕y轴旋转，其运动轨迹是一个半径为R的圆，周长为 $2\\pi R$。\\n体积 $V = A \\cdot (2\\pi R_{质心}) = (\\pi r^2)(2\\pi R) = 2\\pi^2 R r^2$。\\n此方法更为简洁。"
+    },
+    {
+      "id": "C_e06_015",
+      "content": "求钟形曲线 $y=e^{-x^2}$ 与x轴所围成的无界区域绕y轴旋转所得旋转体的体积。",
+      "solution_method": "旋转体体积（柱壳法）与反常积分",
+      "detailed_solution": "1. **确定积分公式和区间：** 区域在 $x \\in (-\\infty, +\\infty)$。绕y轴旋转，使用柱壳法最方便。公式为 $V_y = 2\\pi \\int_a^b x y dx$。\\n   由于图形关于y轴对称，我们可以计算右半部分绕y轴旋转的体积，积分区间为 $[0, +\\infty)$。\\n   $$V = 2\\pi \\int_0^{+\\infty} x e^{-x^2} dx$$\\n2. **计算反常积分：**\\n   这是一个无穷限反常积分。\\n   $$V = 2\\pi \\lim_{b \\to +\\infty} \\int_0^b x e^{-x^2} dx$$\\n   使用换元法计算积分。令 $u = -x^2$, $du = -2x dx$, $x dx = -du/2$。\\n   当 $x=0, u=0$；当 $x=b, u=-b^2$。\\n   $$\\int_0^b x e^{-x^2} dx = \\int_0^{-b^2} e^u (-\\frac{du}{2}) = -\\frac{1}{2} [e^u]_0^{-b^2} = -\\frac{1}{2}(e^{-b^2} - e^0) = \\frac{1}{2}(1 - e^{-b^2})$$\\n3. **求极限：**\\n   $$V = 2\\pi \\lim_{b \\to +\\infty} \\frac{1}{2}(1 - e^{-b^2}) = \\pi (1 - 0) = \\pi$$\\n   所以，旋转体的体积为 $\\pi$。"
+    },
+    {
+      "id": "C_e06_016",
+      "content": "一个弹簧的自然长度为10cm。将其拉伸到15cm需要10N的力。计算将弹簧从15cm拉伸到20cm所做的功。",
+      "solution_method": "变力做功（胡克定律）",
+      "detailed_solution": "1. **确定力函数 F(x)：** 根据胡克定律，$F(x) = kx$，其中 $x$ 是弹簧相对于其自然长度的伸长量。\\n   当弹簧被拉伸到15cm时，伸长量 $x_1 = 15\\text{cm} - 10\\text{cm} = 5\\text{cm} = 0.05\\text{m}$。\\n   此时的力是 $F(0.05) = 10\\text{N}$。\\n   $10 = k \\cdot 0.05 \\Rightarrow k = \\frac{10}{0.05} = 200 \\text{ N/m}$。\\n   所以，力函数为 $F(x) = 200x$。\\n2. **确定积分区间：** 我们要计算从15cm拉伸到20cm所做的功。这对应于伸长量从 $x_1 = 0.05\\text{m}$ 变化到 $x_2 = 20\\text{cm} - 10\\text{cm} = 10\\text{cm} = 0.1\\text{m}$。\\n   所以积分区间为 $[0.05, 0.1]$。\\n3. **建立并计算积分：** 功的计算公式为 $W = \\int_a^b F(x)dx$。\\n   $$W = \\int_{0.05}^{0.1} 200x dx$$\\n   $$= 200 \\left[ \\frac{1}{2}x^2 \\right]_{0.05}^{0.1} = 100 [x^2]_{0.05}^{0.1}$$\\n   $$= 100 [ (0.1)^2 - (0.05)^2 ] = 100 [0.01 - 0.0025] = 100(0.0075) = 0.75$$\\n   所以，所做的功为 0.75 焦耳（J）。"
+    },
+    {
+      "id": "C_e06_017",
+      "content": "一个底面半径为4m，高为10m的圆锥形蓄水池，充满了水。计算把池中所有的水都抽到池顶所需要做的功。（水的密度 $\\rho = 1000 \\text{kg/m}^3$，重力加速度 $g = 9.8 \\text{m/s}^2$）",
+      "solution_method": "变力做功（抽水问题）",
+      "detailed_solution": "1. **建立坐标系：** 设坐标原点在圆锥的顶点，z轴竖直向上。则圆锥的底面在 $z=10$ 处。\\n2. **确定力和位移：** 在任意高度 $z$ 处，取一个厚度为 $dz$ 的薄层水。这一层水需要被提升的距离是 $(10-z)$。\\n3. **计算薄层水的体积和重量：** 圆锥在高度 $z$ 处的半径 $r(z)$ 可以通过相似三角形得到：$\\frac{r(z)}{z} = \\frac{4}{10} \\Rightarrow r(z) = 0.4z$。\\n   薄层水的体积 $dV = \\pi [r(z)]^2 dz = \\pi (0.4z)^2 dz = 0.16\\pi z^2 dz$。\\n   薄层水的重量（即需要克服的力）$dF = \\rho g dV = 1000 \\cdot 9.8 \\cdot 0.16\\pi z^2 dz = 1568\\pi z^2 dz$。\\n4. **建立功的积分表达式：** 将这一薄层水提升 $(10-z)$ 米所做的功为 $dW = dF \\cdot (10-z) = 1568\\pi z^2 (10-z) dz$。\\n   水的分布范围是从 $z=0$ 到 $z=10$。所以总功为：\\n   $$W = \\int_0^{10} 1568\\pi z^2 (10-z) dz = 1568\\pi \\int_0^{10} (10z^2 - z^3) dz$$\\n5. **计算定积分：**\\n   $$W = 1568\\pi \\left[ \\frac{10}{3}z^3 - \\frac{1}{4}z^4 \\right]_0^{10}$$\\n   $$= 1568\\pi \\left[ (\\frac{10}{3}(1000) - \\frac{1}{4}(10000)) - 0 \\right]$$\\n   $$= 1568\\pi \\left[ \\frac{10000}{3} - 2500 \\right] = 1568\\pi \\left[ \\frac{10000 - 7500}{3} \\right] = 1568\\pi \\frac{2500}{3}$$\\n   $$W \\approx \\frac{3.92 \\times 10^6 \\pi}{3} \\approx 4.1 \\times 10^6 \\text{ J}$$\\n   所以，需要做的功约为 $4.1 \\times 10^6$ 焦耳。"
+    },
+    {
+      "id": "C_e06_018",
+      "content": "假设地球是半径为R的球体，质量为M，一个质量为m的物体从地球表面被移动到距离地心为2R的位置，求万有引力所做的功。",
+      "solution_method": "变力做功（万有引力）",
+      "detailed_solution": "1. **确定力函数 F(r)：** 根据万有引力定律，$F(r) = -\\frac{GMm}{r^2}$，其中 $r$ 是物体到地心的距离。负号表示引力方向与 $r$ 增加的方向相反。\\n2. **确定积分区间：** 物体从地球表面（$r=R$）移动到 $r=2R$ 的位置。\\n3. **建立功的积分表达式：** 功的计算公式为 $W = \\int_a^b F(r)dr$。\\n   $$W = \\int_R^{2R} -\\frac{GMm}{r^2} dr = -GMm \\int_R^{2R} r^{-2} dr$$\\n4. **计算定积分：**\\n   $$W = -GMm \\left[ -r^{-1} \\right]_R^{2R} = GMm \\left[ \\frac{1}{r} \\right]_R^{2R}$$\\n   $$= GMm \\left( \\frac{1}{2R} - \\frac{1}{R} \\right) = GMm \\left( -\\frac{1}{2R} \\right) = -\\frac{GMm}{2R}$$\\n   所做的功是负值，这表示是引力在做功（物体被向外拉，引力做负功）。外界需要做的功是 $\\frac{GMm}{2R}$。"
+    },
+    {
+      "id": "C_e06_019",
+      "content": "一个半圆形的平板，半径为3m，垂直浸入水中，其直径恰好在水面上。计算平板一侧所受的液体静压力。（水的密度 $\\rho g = 9800 \\text{N/m}^3$）",
+      "solution_method": "液体静压力计算",
+      "detailed_solution": "1. **建立坐标系：** 设坐标原点在半圆的圆心，x轴沿水面（即直径），y轴垂直向下。\\n   半圆的方程为 $x^2+y^2=3^2$ ($y \\ge 0$)。\\n2. **确定压力元 dP：** 在深度为 $y$ 的地方，取一个厚度为 $dy$ 的水平窄条。\\n   该窄条的压强为 $p(y) = \\rho g y = 9800y$。\\n   该窄条的面积 $dA$。其宽度 $w(y)$ 是 $2x$。由圆的方程得 $x = \\sqrt{9-y^2}$。所以 $w(y) = 2\\sqrt{9-y^2}$。\\n   $dA = w(y)dy = 2\\sqrt{9-y^2}dy$。\\n   该窄条所受的压力元 $dP = p(y)dA = 9800y \\cdot 2\\sqrt{9-y^2}dy$。\\n3. **建立积分表达式：** 水深范围是从 $y=0$ 到 $y=3$。\\n   $$P = \\int_0^3 19600 y\\sqrt{9-y^2} dy$$\\n4. **计算定积分：**\\n   使用换元法。令 $u=9-y^2$，则 $du = -2ydy \\Rightarrow ydy = -du/2$。\\n   积分限：当 $y=0, u=9$；当 $y=3, u=0$。\\n   $$P = 19600 \\int_9^0 \\sqrt{u} (-\\frac{du}{2}) = -9800 \\int_9^0 u^{1/2} du$$\\n   $$= 9800 \\int_0^9 u^{1/2} du = 9800 \\left[ \\frac{2}{3}u^{3/2} \\right]_0^9$$\\n   $$= 9800 \\cdot \\frac{2}{3} (9^{3/2} - 0) = 9800 \\cdot \\frac{2}{3} \\cdot 27 = 9800 \\cdot 18 = 176400$$\\n   所以，平板一侧所受的压力为 176400 牛顿。"
+    },
+    {
+      "id": "C_e06_020",
+      "content": "一个等腰梯形的水闸，上底宽6m，下底宽4m，高3m，垂直立于水中，上底与水面齐平。求水闸所受的总压力。",
+      "solution_method": "液体静压力计算",
+      "detailed_solution": "1. **建立坐标系：** 设坐标原点在水面中心，y轴垂直向下。\\n2. **确定压力元 dP：** 在深度为 $y$ 处取一厚度为 $dy$ 的水平窄条。\\n   压强 $p(y) = \\rho g y$。\\n   我们需要表示出在深度 $y$ 处的宽度 $w(y)$。这是一个线性关系。\\n   当 $y=0$ (水面), $w=6$。当 $y=3$ (底), $w=4$。\\n   利用两点式：$\\frac{w-6}{y-0} = \\frac{4-6}{3-0} = -\\frac{2}{3}$。\\n   $w(y) = -\\frac{2}{3}y + 6$。\\n   面积元 $dA = w(y)dy = (6 - \\frac{2}{3}y)dy$。\\n   压力元 $dP = p(y)dA = \\rho g y (6 - \\frac{2}{3}y)dy$。\\n3. **建立积分表达式：** 水深范围是 $y \\in [0,3]$。\\n   $$P = \\int_0^3 \\rho g y (6 - \\frac{2}{3}y) dy = \\rho g \\int_0^3 (6y - \\frac{2}{3}y^2) dy$$\\n4. **计算定积分：**\\n   $$P = \\rho g \\left[ 3y^2 - \\frac{2}{9}y^3 \\right]_0^3$$\\n   $$= \\rho g \\left[ (3(3^2) - \\frac{2}{9}(3^3)) - 0 \\right] = \\rho g [27 - 6] = 21\\rho g$$\\n   如果取 $\\rho g = 9800 \\text{N/m}^3$，则 $P = 21 \\times 9800 = 205800$ 牛顿。"
+    },
+    {
+      "id": "C_e06_021",
+      "content": "一个长方体水箱，长5m，宽3m，里面盛水深2m。若将水箱倾斜，使得一端水深为2.5m，另一端水深为1.5m，求此时一侧面上（长为5m，水深变化的侧面）所受的水压力。",
+      "solution_method": "液体静压力计算（倾斜平面）",
+      "detailed_solution": "1. **建立坐标系：** 设坐标原点在水深为1.5m的底角，x轴沿水箱底边（长5m），y轴垂直向上。\\n2. **确定水面线和压力元：** 水面是一条直线。在 $x=0$ 处，$y=1.5$。在 $x=5$ 处，$y=2.5$。\\n   水面线方程为 $\\frac{y-1.5}{x-0} = \\frac{2.5-1.5}{5-0} = \\frac{1}{5}$，即 $y_s(x) = 0.2x + 1.5$。\\n   在位置 $x$ 处，取一个宽度为 $dx$ 的竖直窄条。\\n   该窄条上的水深从 $y=0$ 到 $y=y_s(x)$。\\n   在该窄条上，深度为 $(y_s(x) - y)$ 处的压强为 $\\rho g (y_s(x)-y)$。\\n   该窄条所受的总压力为 $\\int_0^{y_s(x)} \\rho g (y_s(x)-y) dx dy$。\\n   这个二重积分不好算。换个思路。\\n3. **使用元素法（水平条带）：** 取深度为 $h$（从最终水面算起）的水平窄条，其厚度为 $dh$。\\n   水面方程 $y_s(x) = 0.2x + 1.5$。深度 $h(x,y) = y_s(x) - y = 0.2x+1.5-y$。\\n   这个方法很复杂。最简单的方法是利用压力的一个性质：作用于一个平面上的总压力等于该平面形心处的压强乘以该平面的面积。\\n4. **利用形心计算：**\\n   - **确定受压平面面积A：** 受压的侧面是一个梯形。上底（水面线）长度为5m，水深从1.5m到2.5m。面积 $A = \\frac{1.5+2.5}{2} \\times 5 = 10 \\text{m}^2$。\\n   - **确定形心深度 $h_c$：** 该梯形的形心位置比较复杂。我们还是用积分法。\\n5. **重新用积分法（水平窄条）：** \\n   设y轴从水面（倾斜的）垂直向下。$y$表示深度。\\n   在深度 $y$ 处，水面线方程为 $Y = 0.2X + 1.5$。设坐标原点在1.5m水深的顶角，x轴沿长，y轴竖直向下。\\n   水面线 $Y_{surface}=0$。水底线 $Y_{bottom}(X) = 0.2X+1.5$。这也不对。\\n   最简单的方法是：设y轴从水底向上。\\n   水底在 $y=0$。侧面是一个矩形 $x \\in [0,5], y \\in [0,3]$ (假设总高3m)。\\n   水面线方程为 $y_s(x) = 1.5 + 0.2x$。\\n   在位置 $x$ 处，取一个宽度为 $dx$ 的竖直窄条。其面积为 $y_s(x)dx$。\\n   该窄条受到的压力是 $\\int_0^{y_s(x)} \\rho g (y_s(x)-y) dy \\cdot dx = \\rho g [y_s(x)y - \\frac{y^2}{2}]_0^{y_s(x)} dx = \\frac{1}{2}\\rho g [y_s(x)]^2 dx$。\\n   总压力 $P = \\int_0^5 \\frac{1}{2}\\rho g (1.5+0.2x)^2 dx$。\\n   $P = \\frac{\\rho g}{2} \\int_0^5 (2.25 + 0.6x + 0.04x^2)dx$。\\n   $P = \\frac{\\rho g}{2} [2.25x + 0.3x^2 + \\frac{0.04}{3}x^3]_0^5$。\\n   $P = \\frac{\\rho g}{2} [2.25(5) + 0.3(25) + \\frac{0.04}{3}(125)] = \\frac{\\rho g}{2} [11.25 + 7.5 + \\frac{5}{3}] = \\frac{\\rho g}{2}[18.75 + 1.667] \\approx \\frac{\\rho g}{2}(20.417)$。\\n   $P \\approx 10.2085 \\rho g = 10.2085 \\times 9800 \\approx 100043$ 牛顿。"
+    },
+    {
+      "id": "C_e06_022",
+      "content": "求由抛物线 $y=\\sqrt{2x}$ 和直线 $x=2$ 及x轴所围成的均匀薄片的质心。",
+      "solution_method": "质心（形心）坐标公式",
+      "detailed_solution": "由于薄片是均匀的，密度 $\\rho$ 为常数，质心即为形心。\\n1. **计算面积A（即质量M，设密度为1）：**\\n   $$A = M = \\int_0^2 \\sqrt{2x} dx = \\sqrt{2} \\int_0^2 x^{1/2} dx = \\sqrt{2} \\left[ \\frac{2}{3}x^{3/2} \\right]_0^2 = \\frac{2\\sqrt{2}}{3} (2^{3/2}) = \\frac{2\\sqrt{2}}{3} (2\\sqrt{2}) = \\frac{8}{3}$$\\n2. **计算对y轴的静矩 $M_y$：**\\n   $$M_y = \\int_0^2 x y dx = \\int_0^2 x \\sqrt{2x} dx = \\sqrt{2} \\int_0^2 x^{3/2} dx = \\sqrt{2} \\left[ \\frac{2}{5}x^{5/2} \\right]_0^2 = \\frac{2\\sqrt{2}}{5} (2^{5/2}) = \\frac{2\\sqrt{2}}{5}(4\\sqrt{2}) = \\frac{16}{5}$$\\n3. **计算对x轴的静矩 $M_x$：**\\n   $$M_x = \\frac{1}{2} \\int_0^2 y^2 dx = \\frac{1}{2} \\int_0^2 (\\sqrt{2x})^2 dx = \\frac{1}{2} \\int_0^2 2x dx = \\int_0^2 x dx = \\left[ \\frac{1}{2}x^2 \\right]_0^2 = 2$$\\n4. **计算质心坐标 $(\\bar{x}, \\bar{y})$：**\\n   $$\\bar{x} = \\frac{M_y}{M} = \\frac{16/5}{8/3} = \\frac{16}{5} \\cdot \\frac{3}{8} = \\frac{6}{5}$$\\n   $$\\bar{y} = \\frac{M_x}{M} = \\frac{2}{8/3} = 2 \\cdot \\frac{3}{8} = \\frac{3}{4}$$\\n   所以，质心坐标为 $(\\frac{6}{5}, \\frac{3}{4})$。"
+    },
+    {
+      "id": "C_e06_023",
+      "content": "求均匀半圆弧 $y=\\sqrt{R^2-x^2}$ ($y \\ge 0$) 的质心。",
+      "solution_method": "弧长质心坐标公式",
+      "detailed_solution": "1. **利用对称性确定 $\\bar{x}$：**\\n   由于半圆弧关于y轴对称，且密度均匀，所以其质心必在y轴上。因此 $\\bar{x}=0$。\\n2. **计算弧长L：**\\n   半圆弧的弧长为 $L = \\pi R$。\\n3. **计算对x轴的静矩 $M_x$：**\\n   $M_x = \\int_{-R}^R y ds$，其中 $ds$ 是弧长微元。\\n   $ds = \\sqrt{1+(y')^2}dx$。\\n   $y' = \\frac{-2x}{2\\sqrt{R^2-x^2}} = \\frac{-x}{\\sqrt{R^2-x^2}}$。\\n   $1+(y')^2 = 1 + \\frac{x^2}{R^2-x^2} = \\frac{R^2-x^2+x^2}{R^2-x^2} = \\frac{R^2}{R^2-x^2}$。\\n   $ds = \\sqrt{\\frac{R^2}{R^2-x^2}}dx = \\frac{R}{\\sqrt{R^2-x^2}}dx$。\\n   $$M_x = \\int_{-R}^R \\sqrt{R^2-x^2} \\cdot \\frac{R}{\\sqrt{R^2-x^2}}dx = \\int_{-R}^R R dx = R[x]_{-R}^R = R(R-(-R))=2R^2$$\\n4. **计算质心y坐标 $\\bar{y}$：**\\n   $$\\bar{y} = \\frac{M_x}{L} = \\frac{2R^2}{\\pi R} = \\frac{2R}{\\pi}$$\\n   所以，质心坐标为 $(0, \\frac{2R}{\\pi})$。"
+    },
+    {
+      "id": "C_e06_024",
+      "content": "求均匀半圆形薄片 $x^2+y^2 \\le R^2$ ($y \\ge 0$) 的质心。",
+      "solution_method": "质心坐标公式（极坐标或直角坐标）",
+      "detailed_solution": "1. **利用对称性确定 $\\bar{x}$：**\\n   由于半圆形薄片关于y轴对称，且密度均匀，所以其质心必在y轴上。因此 $\\bar{x}=0$。\\n2. **计算面积A：**\\n   半圆面积 $A = \\frac{1}{2}\\pi R^2$。\\n3. **计算对x轴的静矩 $M_x$：**\\n   $$M_x = \\frac{1}{2} \\int_{-R}^R y_{上}^2 - y_{下}^2 dx = \\frac{1}{2} \\int_{-R}^R (\\sqrt{R^2-x^2})^2 - 0^2 dx$$\\n   $$= \\frac{1}{2} \\int_{-R}^R (R^2-x^2) dx$$\\n   这是一个偶函数，积分区间对称：\\n   $$M_x = \\frac{1}{2} \\cdot 2 \\int_0^R (R^2-x^2) dx = \\left[ R^2x - \\frac{1}{3}x^3 \\right]_0^R = R^3 - \\frac{1}{3}R^3 = \\frac{2}{3}R^3$$\\n4. **计算质心y坐标 $\\bar{y}$：**\\n   $$\\bar{y} = \\frac{M_x}{A} = \\frac{\\frac{2}{3}R^3}{\\frac{1}{2}\\pi R^2} = \\frac{4R}{3\\pi}$$\\n   所以，质心坐标为 $(0, \\frac{4R}{3\\pi})$。"
+    },
+    {
+      "id": "C_e06_025",
+      "content": "求函数 $f(x)=\\sin x$ 在 $[0, \\pi]$ 上的平均值。",
+      "solution_method": "函数平均值公式",
+      "detailed_solution": "函数在 $[a,b]$ 上的平均值公式为 $\\bar{f} = \\frac{1}{b-a}\\int_a^b f(x)dx$。\\n1. **建立积分表达式：**\\n   $a=0, b=\\pi, f(x)=\\sin x$。\\n   $$\\bar{f} = \\frac{1}{\\pi-0} \\int_0^{\\pi} \\sin x dx$$\\n2. **计算定积分：**\\n   $$\\bar{f} = \\frac{1}{\\pi} [-\\cos x]_0^{\\pi}$$\\n   $$= \\frac{1}{\\pi} [ -\\cos(\\pi) - (-\\cos(0)) ] = \\frac{1}{\\pi} [ -(-1) - (-1) ] = \\frac{1}{\\pi}(1+1) = \\frac{2}{\\pi}$$\\n   所以，$\\sin x$ 在 $[0, \\pi]$ 上的平均值为 $\\frac{2}{\\pi}$。"
+    },
+    {
+      "id": "C_e06_026",
+      "content": "一辆汽车从静止开始加速，其速度函数为 $v(t) = 3t^2$ m/s。求它在最初5秒内的平均速度。",
+      "solution_method": "函数平均值公式",
+      "detailed_solution": "平均速度是速度函数在时间区间上的平均值。\\n1. **确定函数和区间：**\\n   $f(t) = v(t) = 3t^2$。\\n   时间区间 $[a,b] = [0,5]$。\\n2. **建立积分表达式：**\\n   $$\\bar{v} = \\frac{1}{5-0} \\int_0^5 3t^2 dt = \\frac{1}{5} \\int_0^5 3t^2 dt$$\\n3. **计算定积分：**\\n   $$\\bar{v} = \\frac{3}{5} \\left[ \\frac{1}{3}t^3 \\right]_0^5 = \\frac{1}{5} [t^3]_0^5$$\\n   $$= \\frac{1}{5} (5^3 - 0^3) = \\frac{125}{5} = 25$$\\n   所以，汽车在最初5秒内的平均速度是 25 m/s。\\n   **注：** 这与通过总位移除以总时间得到的结果是一致的。位移 $s = \\int_0^5 3t^2 dt = [t^3]_0^5 = 125$ m。平均速度 = $125/5 = 25$ m/s。"
+    },
+    {
+      "id": "C_e06_027",
+      "content": "求函数 $f(x)=e^x$ 在 $[0, 1]$ 区间内，使得 $f(c)$ 等于其在该区间上平均值的点 $c$。",
+      "solution_method": "定积分中值定理的应用",
+      "detailed_solution": "这个问题实际上是求满足定积分中值定理的点 $c$。\\n1. **计算平均值 $\\bar{f}$：**\\n   $$\\bar{f} = \\frac{1}{1-0} \\int_0^1 e^x dx = [e^x]_0^1 = e^1 - e^0 = e-1$$\\n2. **求解方程 $f(c) = \\bar{f}$：**\\n   我们需要找到一个 $c \\in [0,1]$ 使得 $f(c) = e-1$。\\n   $e^c = e-1$\\n   两边取自然对数：\\n   $c = \\ln(e-1)$\\n3. **验证 $c$ 是否在区间内：**\\n   我们知道 $e \\approx 2.718$，所以 $e-1 \\approx 1.718$。\\n   $e^0 = 1$ 且 $e^1 = e \\approx 2.718$。\\n   因为 $1 < e-1 < e$，所以 $\\ln(1) < \\ln(e-1) < \\ln(e)$，即 $0 < c < 1$。\\n   所以点 $c = \\ln(e-1)$ 在所求的区间内。"
+    },
+    {
+      "id": "C_e06_028",
+      "content": "计算由 $y=x$ 和 $y=x^2$ 所围成的均匀薄片的质心。",
+      "solution_method": "质心（形心）坐标公式",
+      "detailed_solution": "1. **求交点和面积A：**\\n   $x=x^2 \\Rightarrow x(x-1)=0$，交点为 $x=0, x=1$。在 $[0,1]$ 上，$x \\ge x^2$。\\n   $A = \\int_0^1 (x-x^2)dx = [\\frac{x^2}{2}-\\frac{x^3}{3}]_0^1 = \\frac{1}{2}-\\frac{1}{3} = \\frac{1}{6}$。\\n2. **计算对y轴的静矩 $M_y$：**\\n   $M_y = \\int_0^1 x(x-x^2)dx = \\int_0^1 (x^2-x^3)dx = [\\frac{x^3}{3}-\\frac{x^4}{4}]_0^1 = \\frac{1}{3}-\\frac{1}{4}=\\frac{1}{12}$。\\n3. **计算对x轴的静矩 $M_x$：**\\n   $M_x = \\frac{1}{2}\\int_0^1 (x^2-(x^2)^2)dx = \\frac{1}{2}\\int_0^1(x^2-x^4)dx = \\frac{1}{2}[\\frac{x^3}{3}-\\frac{x^5}{5}]_0^1 = \\frac{1}{2}(\\frac{1}{3}-\\frac{1}{5}) = \\frac{1}{2}(\\frac{2}{15})=\\frac{1}{15}$。\\n4. **计算质心坐标 $(\\bar{x}, \\bar{y})$：**\\n   $\\bar{x} = \\frac{M_y}{A} = \\frac{1/12}{1/6} = \\frac{1}{2}$。\\n   $\\bar{y} = \\frac{M_x}{A} = \\frac{1/15}{1/6} = \\frac{6}{15} = \\frac{2}{5}$。\\n   质心坐标为 $(\\frac{1}{2}, \\frac{2}{5})$。"
+    },
+    {
+      "id": "C_e06_029",
+      "content": "求阿基米德螺线 $r=a\\theta$ 的第一周 ($0 \\le \\theta \\le 2\\pi$) 的弧长。",
+      "solution_method": "定积分求弧长（极坐标）",
+      "detailed_solution": "1. **确定积分公式和区间：** $s = \\int_{\\alpha}^{\\beta} \\sqrt{r^2+(r')^2}d\\theta$。区间为 $[0, 2\\pi]$。\\n2. **求导数 $r'$：** $r=a\\theta \\Rightarrow r'=a$。\\n3. **计算 $\\sqrt{r^2+(r')^2}$：**\\n   $\\sqrt{(a\\theta)^2+a^2} = \\sqrt{a^2(\\theta^2+1)} = a\\sqrt{\\theta^2+1}$。\\n4. **建立积分表达式：**\\n   $s = \\int_0^{2\\pi} a\\sqrt{\\theta^2+1}d\\theta = a\\int_0^{2\\pi} \\sqrt{\\theta^2+1}d\\theta$。\\n5. **计算定积分：** 这是一个标准积分形式 $\\int \\sqrt{x^2+a^2}dx$。\\n   $\\{\\int \\sqrt{\\theta^2+1}d\\theta = \\frac{\\theta}{2}\\sqrt{\\theta^2+1} + \\frac{1}{2}\\ln(\\theta+\\sqrt{\\theta^2+1}) + C\\}$。\\n   $$s = a\\left[ \\frac{\\theta}{2}\\sqrt{\\theta^2+1} + \\frac{1}{2}\\ln(\\theta+\\sqrt{\\theta^2+1}) \\right]_0^{2\\pi}$$\\n   $$= a\\left[ (\\frac{2\\pi}{2}\\sqrt{4\\pi^2+1} + \\frac{1}{2}\\ln(2\\pi+\\sqrt{4\\pi^2+1})) - (0 + \\frac{1}{2}\\ln(1)) \\right]$$\\n   $$= a[\\pi\\sqrt{4\\pi^2+1} + \\frac{1}{2}\\ln(2\\pi+\\sqrt{4\\pi^2+1})]$$。"
+    },
+    {
+      "id": "C_e06_030",
+      "content": "利用巴普斯-古尔丁定理，求将一个半径为r的圆沿着一条与其在同一平面内、距离圆心为R（R>r）的直线旋转一周所形成的圆环体的体积。",
+      "solution_method": "巴普斯-古尔丁体积定理",
+      "detailed_solution": "1. **确定旋转区域的面积 A：**\\n   旋转的区域是一个半径为r的圆，其面积 $A = \\pi r^2$。\\n2. **确定形心的位置和旋转轨迹：**\\n   圆的形心就是它的圆心。\\n   形心到旋转轴的距离为 $d=R$。\\n   形心绕轴旋转一周所经过的距离是半径为R的圆的周长，即 $2\\pi R$。\\n3. **应用体积定理：**\\n   根据巴普斯-古尔丁第二定理，$V = A \\cdot (\\text{形心轨迹长度})$。\\n   $$V = (\\pi r^2) \\cdot (2\\pi R) = 2\\pi^2 R r^2$$\\n   这与用传统积分法得到的结果一致，但过程大大简化。"
+    },
+    {
+      "id": "C_e06_031",
+      "content": "利用巴普斯-古尔丁定理，求一个半径为r的圆周，绕一条与其在同一平面内、距离圆心为R（R>r）的直线旋转一周所形成的圆环面的面积。",
+      "solution_method": "巴普斯-古尔丁面积定理",
+      "detailed_solution": "1. **确定旋转曲线的长度 L：**\\n   旋转的曲线是一个半径为r的圆周，其长度 $L = 2\\pi r$。\\n2. **确定形心的位置和旋转轨迹：**\\n   圆周的形心就是它的圆心。\\n   形心到旋转轴的距离为 $d=R$。\\n   形心绕轴旋转一周所经过的距离是半径为R的圆的周长，即 $2\\pi R$。\\n3. **应用面积定理：**\\n   根据巴普斯-古尔 divina第一定理，$S = L \\cdot (\\text{形心轨迹长度})$。\\n   $$S = (2\\pi r) \\cdot (2\\pi R) = 4\\pi^2 R r$$\\n   这就是圆环面的表面积公式。"
+    }
+  ]
+}

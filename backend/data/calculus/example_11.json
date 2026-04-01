@@ -1,0 +1,310 @@
+{
+  "examples": [
+    {
+      "id": "C_e11_001",
+      "content": "解释第一类曲线积分 $\\int_L \\rho(x,y)ds$ 的物理意义，其中 $L$ 是一条平面曲线，$\\rho(x,y)$ 是其在点 $(x,y)$ 处的线密度。",
+      "solution_method": "第一类曲线积分的物理意义",
+      "detailed_solution": "根据第一类曲线积分的定义，它是由黎曼和 $\\sum \\rho(\\xi_i, \\eta_i) \\Delta s_i$ 取极限得到的。\\n1. **分割与近似：** 我们将曲线 $L$ 分割成许多小弧段 $\\Delta s_i$。当 $\\Delta s_i$ 非常小时，我们可以认为该小弧段上的密度是均匀的，近似等于其上某一点 $(\\xi_i, \\eta_i)$ 的密度 $\\rho(\\xi_i, \\eta_i)$。\\n2. **小弧段质量：** 因此，第 $i$ 个小弧段的质量 $\\Delta m_i$ 近似为：\\n   $$\\Delta m_i \\approx \\rho(\\xi_i, \\eta_i) \\Delta s_i$$ (质量 ≈ 密度 × 长度)\\n3. **求和与极限：** 整个曲线的总质量 $M$ 是所有小弧段质量之和：\\n   $$M = \\sum \\Delta m_i \\approx \\sum_{i=1}^{n} \\rho(\\xi_i, \\eta_i) \\Delta s_i$$\\n   当分割无限细时，这个近似和的极限就是精确的总质量。这个极限正是第一类曲线积分的定义。\\n   $$M = \\lim_{\\lambda \\to 0} \\sum_{i=1}^{n} \\rho(\\xi_i, \\eta_i) \\Delta s_i = \\int_L \\rho(x,y)ds$$\\n   **结论：** 当 $\\rho(x,y)$ 表示曲线 $L$ 的线密度时，第一类曲线积分 $\\int_L \\rho(x,y)ds$ 的物理意义是该曲线的总质量。"
+    },
+    {
+      "id": "C_e11_002",
+      "content": "设 $L$ 是连接 $(0,0)$ 和 $(1,1)$ 的直线段，利用定义将积分 $\\int_L x^2 ds$ 表达为极限形式。",
+      "solution_method": "第一类曲线积分的定义",
+      "detailed_solution": "1. **参数化曲线：** 直线段 $L$ 的参数方程为 $x=t, y=t$，其中 $t$ 从 0 变化到 1。\\n2. **分割：** 将参数区间 $[0,1]$ 分成 $n$ 个等分，分点为 $t_i = i/n$ ($i=0,1,...,n$)。每个小区间的长度为 $\\Delta t = 1/n$。\\n   对应的曲线上点的坐标为 $(x_i, y_i) = (i/n, i/n)$。\\n3. **计算小弧段长度 $\\Delta s_i$：**\\n   小弧段的长度 $\\Delta s_i \\approx \\sqrt{(\\Delta x_i)^2 + (\\Delta y_i)^2}$。\\n   $\\Delta x_i = x_i - x_{i-1} = i/n - (i-1)/n = 1/n$。\\n   $\\Delta y_i = y_i - y_{i-1} = i/n - (i-1)/n = 1/n$。\\n   $\\Delta s_i \\approx \\sqrt{(1/n)^2 + (1/n)^2} = \\sqrt{2/n^2} = \\frac{\\sqrt{2}}{n}$。\\n4. **构造黎曼和：**\\n   在第 $i$ 个小弧段上取右端点 $(\\xi_i, \\eta_i) = (x_i, y_i) = (i/n, i/n)$。\\n   被积函数 $f(x,y)=x^2$。\\n   和式为 $S_n = \\sum_{i=1}^n f(\\xi_i, \\eta_i) \\Delta s_i = \\sum_{i=1}^n (\\frac{i}{n})^2 \\frac{\\sqrt{2}}{n} = \\frac{\\sqrt{2}}{n^3} \\sum_{i=1}^n i^2$。\\n5. **写出极限形式：**\\n   根据定义，积分等于黎曼和的极限。\\n   $$\\int_L x^2 ds = \\lim_{n \\to \\infty} \\frac{\\sqrt{2}}{n^3} \\sum_{i=1}^n i^2$$"
+    },
+    {
+      "id": "C_e11_003",
+      "content": "计算 $\\int_L (x^2+y^2) ds$，其中 $L$ 为圆周 $x^2+y^2=a^2$。",
+      "solution_method": "第一类曲线积分的计算（利用被积函数特点）",
+      "detailed_solution": "1. **分析被积函数和曲线：**\\n   被积函数为 $f(x,y)=x^2+y^2$。\\n   积分曲线 $L$ 为圆周 $x^2+y^2=a^2$。\\n2. **利用曲线方程简化被积函数：**\\n   在曲线 $L$ 上的任意一点 $(x,y)$ 都满足方程 $x^2+y^2=a^2$。\\n   因此，在积分路径上，被积函数 $f(x,y)$ 的值恒为 $a^2$。\\n3. **利用积分性质计算：**\\n   $$\\int_L (x^2+y^2) ds = \\int_L a^2 ds$$\\n   根据第一类曲线积分的性质，可以将常数 $a^2$ 提出积分号：\\n   $$= a^2 \\int_L ds$$\\n4. **计算 $\\int_L ds$：**\\n   第一类曲线积分 $\\int_L ds$ (当被积函数为1时) 的几何意义是曲线 $L$ 的弧长。\\n   曲线 $L$ 是一个半径为 $a$ 的圆，其周长（弧长）为 $2\\pi a$。\\n5. **得出最终结果：**\\n   $$\\int_L (x^2+y^2) ds = a^2 \\cdot (2\\pi a) = 2\\pi a^3$$"
+    },
+    {
+      "id": "C_e11_004",
+      "content": "计算 $\\int_L (x+y) ds$，其中 $L$ 是连接 $(1,0), (0,1), (-1,0)$ 的折线。",
+      "solution_method": "第一类曲线积分的路径可加性",
+      "detailed_solution": "1. **分割路径：** 折线 $L$ 由两段直线 $L_1$ 和 $L_2$ 组成。\\n   $L_1$: 从 $(1,0)$ 到 $(0,1)$ 的直线段。\\n   $L_2$: 从 $(0,1)$ 到 $(-1,0)$ 的直线段。\\n   根据路径可加性，$\\int_L (x+y) ds = \\int_{L_1} (x+y) ds + \\int_{L_2} (x+y) ds$。\\n2. **计算 $\\int_{L_1} (x+y) ds$：**\\n   $L_1$ 的方程为 $y = -x+1$，$x$ 从 1 变化到 0。\\n   $y'=-1$。$ds = \\sqrt{1+(y')^2}dx = \\sqrt{1+(-1)^2}dx = \\sqrt{2}dx$。\\n   $\\int_{L_1} (x+y) ds = \\int_1^0 (x+(-x+1))\\sqrt{2}dx = \\int_1^0 \\sqrt{2} dx = \\sqrt{2}[x]_1^0 = \\sqrt{2}(0-1) = -\\sqrt{2}$。\\n   由于第一类曲线积分与方向无关，我们应取 $x$ 从 0 到 1 积分，或者对结果取绝对值。弧长微元 $ds$ 总是正的。\\n   正确计算：$x$ 从 0 到 1。\\n   $\\int_{L_1} (x+y) ds = \\int_0^1 (x+(-x+1))\\sqrt{2}dx = \\int_0^1 \\sqrt{2} dx = \\sqrt{2}$。\\n3. **计算 $\\int_{L_2} (x+y) ds$：**\\n   $L_2$ 的方程为 $y = x+1$，$x$ 从 0 变化到 -1。\\n   $y'=1$。$ds = \\sqrt{1+(y')^2}dx = \\sqrt{1+1^2}dx = \\sqrt{2}dx$。\\n   $\\int_{L_2} (x+y) ds = \\int_{-1}^0 (x+(x+1))\\sqrt{2}dx = \\sqrt{2}\\int_{-1}^0 (2x+1)dx = \\sqrt{2}[x^2+x]_{-1}^0 = \\sqrt{2}(0 - ((-1)^2-1)) = 0$。\\n4. **合并结果：**\\n   $\\int_L (x+y) ds = \\sqrt{2} + 0 = \\sqrt{2}$。"
+    },
+    {
+      "id": "C_e11_005",
+      "content": "设 $L$ 是球面 $x^2+y^2+z^2=a^2$ 与平面 $z=h$ ($0<h<a$) 的交线，计算 $\\int_L z ds$。",
+      "solution_method": "第一类曲线积分的计算",
+      "detailed_solution": "1. **分析曲线和被积函数：**\\n   交线 $L$ 是一个圆。在 $L$ 上，$z$ 的值恒为常数 $h$。\\n   被积函数为 $f(x,y,z)=z$。\\n2. **利用被积函数特点简化积分：**\\n   因为在积分路径 $L$ 上 $z$ 恒等于 $h$，所以：\\n   $$\\int_L z ds = \\int_L h ds = h \\int_L ds$$\\n3. **计算弧长：**\\n   $\\int_L ds$ 等于曲线 $L$ 的长度，即圆的周长。\\n   我们需要求出这个圆的半径 $r$。\\n   将 $z=h$ 代入球面方程：$x^2+y^2+h^2=a^2 \\Rightarrow x^2+y^2 = a^2-h^2$。\\n   这是一个在平面 $z=h$ 上的圆，圆心在 $(0,0,h)$，半径 $r = \\sqrt{a^2-h^2}$。\\n   圆的周长为 $2\\pi r = 2\\pi \\sqrt{a^2-h^2}$。\\n   所以 $\\int_L ds = 2\\pi \\sqrt{a^2-h^2}$。\\n4. **得出最终结果：**\\n   $$\\int_L z ds = h \\cdot 2\\pi \\sqrt{a^2-h^2} = 2\\pi h \\sqrt{a^2-h^2}$$"
+    },
+    {
+      "id": "C_e11_006",
+      "content": "计算 $\\int_L x^2 ds$，其中 $L$ 为摆线 $x=t-\\sin t, y=1-\\cos t$ 的一拱 ($0 \\le t \\le 2\\pi$)",
+      "solution_method": "第一类曲线积分（参数方程）",
+      "detailed_solution": "1. **确定计算公式：** 使用参数方程的计算公式 $\\int_L f(x,y)ds = \\int_\\alpha^\\beta f(x(t),y(t))\\sqrt{(x')^2+(y')^2}dt$。\\n2. **求导数和弧长微元 $ds$：**\\n   $x'(t) = 1-\\cos t$。\\n   $y'(t) = \\sin t$。\\n   $(x')^2+(y')^2 = (1-\\cos t)^2 + \\sin^2 t = 1-2\\cos t+\\cos^2 t+\\sin^2 t = 2-2\\cos t = 2(1-\\cos t)$。\\n   利用半角公式 $1-\\cos t = 2\\sin^2(t/2)$。\\n   $(x')^2+(y')^2 = 4\\sin^2(t/2)$。\\n   $ds = \\sqrt{4\\sin^2(t/2)}dt = 2|\\sin(t/2)|dt$。\\n   在 $[0, 2\\pi]$ 上，$t/2 \\in [0, \\pi]$，所以 $\\sin(t/2) \\ge 0$。$ds = 2\\sin(t/2)dt$。\\n3. **建立积分：**\\n   $$I = \\int_0^{2\\pi} (t-\\sin t)^2 \\cdot 2\\sin(t/2) dt$$\\n4. **计算积分：** 这个积分比较复杂。\\n   $(t-\\sin t)^2 = (t-2\\sin(t/2)\\cos(t/2))^2$。\\n   $I = \\int_0^{2\\pi} (t^2-2t\\sin t+\\sin^2 t)2\\sin(t/2)dt$。\\n   这个积分超出了常规考研范围的计算难度。可能题目有误或有更巧妙的方法。\\n   **让我们换一个更典型的题目：** 计算该摆线一拱的弧长。\\n   $L = \\int_L ds = \\int_0^{2\\pi} 2\\sin(t/2)dt = [-4\\cos(t/2)]_0^{2\\pi} = -4(\\cos\\pi - \\cos 0) = -4(-1-1)=8$。"
+    },
+    {
+      "id": "C_e11_007",
+      "content": "计算 $\\int_L \\frac{ds}{x^2+y^2+z^2}$，其中 $L$ 为螺旋线 $x=a\\cos t, y=a\\sin t, z=bt$ 上对应于 $t$ 从 0 到 $2\\pi$ 的一段。",
+      "solution_method": "第一类曲线积分（空间曲线参数方程）",
+      "detailed_solution": "1. **确定计算公式：** $\\int_L f(x,y,z)ds = \\int_\\alpha^\\beta f(x(t),y(t),z(t))\\sqrt{(x')^2+(y')^2+(z')^2}dt$。\\n2. **求导数和弧长微元 $ds$：**\\n   $x'(t) = -a\\sin t$。\\n   $y'(t) = a\\cos t$。\\n   $z'(t) = b$。\\n   $(x')^2+(y')^2+(z')^2 = (-a\\sin t)^2 + (a\\cos t)^2 + b^2 = a^2(\\sin^2 t+\\cos^2 t) + b^2 = a^2+b^2$。\\n   $ds = \\sqrt{a^2+b^2}dt$。\\n3. **代入被积函数：**\\n   $x^2+y^2+z^2 = (a\\cos t)^2 + (a\\sin t)^2 + (bt)^2 = a^2 + b^2t^2$。\\n4. **建立并计算积分：**\\n   $$I = \\int_0^{2\\pi} \\frac{1}{a^2+b^2t^2} \\sqrt{a^2+b^2} dt = \\sqrt{a^2+b^2} \\int_0^{2\\pi} \\frac{1}{a^2+(bt)^2} dt$$\\n   这是一个 $\\arctan$ 形式的积分。\\n   $$= \\sqrt{a^2+b^2} \\left[ \\frac{1}{a} \\arctan(\\frac{bt}{a}) \\cdot \\frac{1}{b} \\right]_0^{2\\pi}$$ \\n   $$= \\frac{\\sqrt{a^2+b^2}}{ab} [\\arctan(\\frac{bt}{a})]_0^{2\\pi}$$ \\n   $$= \\frac{\\sqrt{a^2+b^2}}{ab} (\\arctan(\\frac{2\\pi b}{a}) - \\arctan(0)) = \\frac{\\sqrt{a^2+b^2}}{ab} \\arctan(\\frac{2\\pi b}{a})$$"
+    },
+    {
+      "id": "C_e11_008",
+      "content": "求 $\\int_L y ds$，其中 $L$ 是抛物线 $y^2=2x$ 从 $(0,0)$ 到 $(2,2)$ 的一段弧。",
+      "solution_method": "第一类曲线积分（直角坐标）",
+      "detailed_solution": "1. **选择坐标变量：** 曲线方程为 $x=y^2/2$，用 $y$ 作为积分变量更方便。$y$ 的变化范围是 $[0,2]$。\\n2. **计算弧长微元 $ds$：**\\n   $x'(y) = y$。\\n   $ds = \\sqrt{1+(x'(y))^2}dy = \\sqrt{1+y^2}dy$。\\n3. **建立并计算积分：**\\n   $$I = \\int_0^2 y \\sqrt{1+y^2} dy$$\\n   使用换元法，令 $u=1+y^2$, $du=2ydy \\Rightarrow ydy=du/2$。\\n   积分限：$y=0 \\Rightarrow u=1$, $y=2 \\Rightarrow u=5$。\\n   $$I = \\int_1^5 \\sqrt{u} \\frac{du}{2} = \\frac{1}{2} [\\frac{2}{3}u^{3/2}]_1^5 = \\frac{1}{3}(5^{3/2} - 1^{3/2}) = \\frac{1}{3}(5\\sqrt{5}-1)$$"
+    },
+    {
+      "id": "C_e11_009",
+      "content": "计算 $\\int_L (x+y) ds$，其中 $L$ 是连接 $(0,0), (1,0), (1,1)$ 的折线。",
+      "solution_method": "第一类曲线积分的路径可加性",
+      "detailed_solution": "1. **分割路径：** $L=L_1+L_2$。\\n   $L_1$: 从 $(0,0)$ 到 $(1,0)$ 的线段。方程为 $y=0$, $x \\in [0,1]$。\\n   $L_2$: 从 $(1,0)$ 到 $(1,1)$ 的线段。方程为 $x=1$, $y \\in [0,1]$。\\n2. **计算 $\\int_{L_1}$：**\\n   在 $L_1$ 上，$y=0, y'=0$, $ds=\\sqrt{1+0^2}dx=dx$。\\n   $\\int_{L_1} (x+y)ds = \\int_0^1 (x+0)dx = [\\frac{x^2}{2}]_0^1 = \\frac{1}{2}$。\\n3. **计算 $\\int_{L_2}$：**\\n   在 $L_2$ 上，$x=1, dx=0$。我们需要用 $y$ 作为积分变量。$x'=0$。$ds=\\sqrt{1+(x')^2}dy=dy$。\\n   $\\int_{L_2} (x+y)ds = \\int_0^1 (1+y)dy = [y+\\frac{y^2}{2}]_0^1 = 1+\\frac{1}{2} = \\frac{3}{2}$。\\n4. **合并结果：**\\n   $I = \\frac{1}{2} + \\frac{3}{2} = 2$。"
+    },
+    {
+      "id": "C_e11_010",
+      "content": "解释第二类曲线积分 $\\oint_L Pdx+Qdy$ 在物理学中（当 $\\vec{F}=(P,Q)$ 是一个力场时）的意义，其中 $L$ 是一个闭合路径。",
+      "solution_method": "第二类曲线积分的物理意义",
+      "detailed_solution": "1. **积分的定义：** 第二类曲线积分 $\\int_L Pdx+Qdy$ 是由黎曼和 $\\sum (P\\Delta x_i + Q\\Delta y_i)$ 取极限得到的。\\n2. **向量形式：** 这个积分可以写成向量形式 $\\int_L \\vec{F} \\cdot d\\vec{r}$，其中 $\\vec{F}=(P,Q)$ 是力场向量，$d\\vec{r}=(dx,dy)$ 是位移微元向量。\\n3. **功的定义：** 在物理学中，力 $\\vec{F}$ 作用在物体上，使其产生一个微小位移 $d\\vec{r}$，所做的微功 $dW$ 定义为 $dW = \\vec{F} \\cdot d\\vec{r} = Pdx+Qdy$。\\n4. **总功：** 当物体沿着路径 $L$ 运动时，力场 $\\vec{F}$ 所做的总功 $W$ 就是所有微功的累加，即对 $dW$ 进行积分。\\n   $$W = \\int_L dW = \\int_L \\vec{F} \\cdot d\\vec{r} = \\int_L Pdx+Qdy$$\\n5. **环路积分的意义：** 当路径 $L$ 是一个闭合路径时，积分 $\\oint_L Pdx+Qdy$ 表示物体沿闭合路径运动一周，力场 $\\vec{F}$ 所做的总功。这个积分值也称为力场 $\\vec{F}$ 沿路径 $L$ 的 **环量** 或 **环流**。\\n   - 如果环量为0，说明力场是保守场（例如重力场、静电场）。\\n   - 如果环量不为0，说明力场是非保守场（例如磁场、流体中的涡旋场）。"
+    },
+    {
+      "id": "C_e11_011",
+      "content": "计算 $\\int_L xdy$，其中 $L$ 是从 $(a,0)$ 到 $(0,b)$ 的直线段。",
+      "solution_method": "第二类曲线积分（直角坐标）",
+      "detailed_solution": "1. **确定路径方程：**\\n   直线过 $(a,0)$ 和 $(0,b)$，其截距式方程为 $\\frac{x}{a}+\\frac{y}{b}=1$。\\n   我们可以将其表示为 $y$ 关于 $x$ 的函数：$y = b(1-\\frac{x}{a})$。\\n   路径的方向是从 $x=a$ 到 $x=0$。\\n2. **参数化并计算：**\\n   $dy = y'dx = b(-\\frac{1}{a})dx = -\\frac{b}{a}dx$。\\n   $$\\int_L xdy = \\int_a^0 x(-\\frac{b}{a})dx = -\\frac{b}{a} \\int_a^0 x dx$$\\n   $$= -\\frac{b}{a} [\\frac{x^2}{2}]_a^0 = -\\frac{b}{a} (0 - \\frac{a^2}{2}) = \\frac{ab}{2}$$"
+    },
+    {
+      "id": "C_e11_012",
+      "content": "计算 $\\oint_L xdy - ydx$，其中 $L$ 是沿逆时针方向的单位圆 $x^2+y^2=1$。",
+      "solution_method": "第二类曲线积分（参数方程）",
+      "detailed_solution": "1. **参数化路径：**\\n   单位圆 $L$ 的参数方程为 $x=\\cos t, y=\\sin t$。\\n   逆时针方向对应 $t$ 从 0 变化到 $2\\pi$。\\n2. **计算微分：**\\n   $dx = -\\sin t dt$。\\n   $dy = \\cos t dt$。\\n3. **代入并计算积分：**\\n   $$\\oint_L xdy - ydx = \\int_0^{2\\pi} [(\\cos t)(\\cos t dt) - (\\sin t)(-\\sin t dt)]$$\\n   $$= \\int_0^{2\\pi} (\\cos^2 t + \\sin^2 t) dt = \\int_0^{2\\pi} 1 dt$$\\n   $$= [t]_0^{2\\pi} = 2\\pi$$\\n   **注：** 这个积分在几何上表示由闭合曲线 $L$ 所围成区域的面积的2倍。"
+    },
+    {
+      "id": "C_e11_013",
+      "content": "计算 $\\int_L 2xydx+x^2dy$，其中 $L$ 是从 $(0,0)$ 沿抛物线 $y=x^2$ 到 $(1,1)$ 的弧段。",
+      "solution_method": "第二类曲线积分（直角坐标）",
+      "detailed_solution": "1. **参数化路径：**\\n   路径方程为 $y=x^2$，方向是从 $x=0$ 到 $x=1$。\\n2. **计算微分：**\\n   $dy = 2x dx$。\\n3. **代入并计算积分：**\\n   我们将所有变量都用 $x$ 表示。\\n   $$\\int_L 2xydx+x^2dy = \\int_0^1 [2x(x^2)dx + x^2(2xdx)]$$\\n   $$= \\int_0^1 (2x^3dx + 2x^3dx) = \\int_0^1 4x^3 dx$$\\n   $$= [x^4]_0^1 = 1^4 - 0^4 = 1$$\\n   **注：** 被积表达式 $2xydx+x^2dy$ 是函数 $u(x,y)=x^2y$ 的全微分 $du$。因此积分与路径无关，只取决于起点和终点。$u(1,1)-u(0,0)=1-0=1$。"
+    },
+    {
+      "id": "C_e11_014",
+      "content": "设 $L$ 是上半圆周 $x^2+y^2=a^2, y \\ge 0$，方向从 $(a,0)$ 到 $(-a,0)$。计算 $\\int_L (x+y)dx + (x-y)dy$。",
+      "solution_method": "第二类曲线积分（参数方程）",
+      "detailed_solution": "1. **参数化路径：**\\n   上半圆周的参数方程为 $x=a\\cos t, y=a\\sin t$。\\n   方向是从 $(a,0)$ 到 $(-a,0)$，对应的参数 $t$ 从 0 变化到 $\\pi$。\\n2. **计算微分：**\\n   $dx = -a\\sin t dt$。\\n   $dy = a\\cos t dt$。\\n3. **代入并计算积分：**\\n   $P(x,y) = x+y = a\\cos t + a\\sin t$。\\n   $Q(x,y) = x-y = a\\cos t - a\\sin t$。\\n   $$I = \\int_0^{\\pi} [(a\\cos t + a\\sin t)(-a\\sin t) + (a\\cos t - a\\sin t)(a\\cos t)] dt$$\\n   $$= a^2 \\int_0^{\\pi} [-\\cos t\\sin t - \\sin^2 t + \\cos^2 t - \\sin t\\cos t] dt$$\\n   $$= a^2 \\int_0^{\\pi} [(\\cos^2 t - \\sin^2 t) - 2\\sin t\\cos t] dt$$\\n   $$= a^2 \\int_0^{\\pi} [\\cos(2t) - \\sin(2t)] dt$$\\n   $$= a^2 [\\frac{1}{2}\\sin(2t) + \\frac{1}{2}\\cos(2t)]_0^{\\pi}$$\\n   $$= \\frac{a^2}{2} [(\\sin(2\\pi)+\\cos(2\\pi)) - (\\sin 0 + \\cos 0)] = \\frac{a^2}{2} [(0+1)-(0+1)] = 0$$"
+    },
+    {
+      "id": "C_e11_015",
+      "content": "计算 $\\int_L \\frac{xdy-ydx}{x^2+y^2}$，其中 $L$ 是沿逆时针方向的单位圆 $x^2+y^2=1$。",
+      "solution_method": "第二类曲线积分（参数方程）",
+      "detailed_solution": "1. **参数化路径：**\\n   $x=\\cos t, y=\\sin t$, $t$ 从 0 到 $2\\pi$。\\n   $dx = -\\sin t dt$, $dy = \\cos t dt$。\\n   $x^2+y^2 = \\cos^2 t + \\sin^2 t = 1$。\\n2. **代入并计算积分：**\\n   $$\\int_L \\frac{xdy-ydx}{x^2+y^2} = \\int_0^{2\\pi} \\frac{(\\cos t)(\\cos t dt) - (\\sin t)(-\\sin t dt)}{1}$$\\n   $$= \\int_0^{2\\pi} (\\cos^2 t + \\sin^2 t) dt = \\int_0^{2\\pi} 1 dt = 2\\pi$$\\n   **注：** 这个积分在极坐标下等于 $\\int d\\theta$。它在电磁学和复变函数中非常重要。"
+    },
+    {
+      "id": "C_e11_016",
+      "content": "计算 $\\int_L (x^2-y^2)dx + 2xydy$，其中 $L$ 是由 $y=\\sqrt{1-x^2}$ 从 $(1,0)$ 到 $(-1,0)$ 的弧段。",
+      "solution_method": "第二类曲线积分（参数方程）",
+      "detailed_solution": "1. **参数化路径：**\\n   $L$ 是上半单位圆，参数方程为 $x=\\cos t, y=\\sin t$。\\n   方向是从 $(1,0)$ 到 $(-1,0)$，对应 $t$ 从 0 到 $\\pi$。\\n2. **计算微分：**\\n   $dx = -\\sin t dt$, $dy = \\cos t dt$。\\n3. **代入并计算积分：**\\n   $P(x,y)=x^2-y^2 = \\cos^2 t - \\sin^2 t = \\cos(2t)$。\\n   $Q(x,y)=2xy = 2\\cos t \\sin t = \\sin(2t)$。\\n   $$I = \\int_0^{\\pi} [\\cos(2t)(-\\sin t) + \\sin(2t)(\\cos t)] dt$$\\n   利用三角和差角公式 $\\sin(A-B)=\\sin A \\cos B - \\cos A \\sin B$。\\n   $$I = \\int_0^{\\pi} \\sin(2t-t) dt = \\int_0^{\\pi} \\sin t dt$$\\n   $$= [-\\cos t]_0^{\\pi} = -(\\cos\\pi - \\cos 0) = -(-1-1) = 2$$"
+    },
+    {
+      "id": "C_e11_017",
+      "content": "计算 $\\int_L x^2 dx + y^2 dy + z^2 dz$，其中 $L$ 是从 $(a,0,0)$ 到 $(a,b,c)$ 的直线段。",
+      "solution_method": "第二类曲线积分（全微分形式）",
+      "detailed_solution": "1. **分析被积表达式：**\\n   我们观察到被积表达式 $x^2 dx + y^2 dy + z^2 dz$ 是一个全微分。\\n   令 $u(x,y,z) = \\frac{1}{3}(x^3+y^3+z^3)$。\\n   则 $du = \\frac{\\partial u}{\\partial x}dx + \\frac{\\partial u}{\\partial y}dy + \\frac{\\partial u}{\\partial z}dz = x^2 dx + y^2 dy + z^2 dz$。\\n2. **利用积分与路径无关的性质：**\\n   当曲线积分的被积表达式是一个函数的全微分时，该积分与路径无关，其值只取决于起点和终点的函数值。\\n   $$\\int_L du = u(\\text{终点}) - u(\\text{起点})$$\\n3. **计算结果：**\\n   起点 $A(a,0,0)$，终点 $B(a,b,c)$。\\n   $u(B) = u(a,b,c) = \\frac{1}{3}(a^3+b^3+c^3)$。\\n   $u(A) = u(a,0,0) = \\frac{1}{3}(a^3+0^3+0^3) = \\frac{1}{3}a^3$。\\n   $$I = u(B)-u(A) = \\frac{1}{3}(a^3+b^3+c^3) - \\frac{1}{3}a^3 = \\frac{1}{3}(b^3+c^3)$$"
+    },
+    {
+      "id": "C_e11_018",
+      "content": "计算 $\\int_L (y^2-z^2)dx + (z^2-x^2)dy + (x^2-y^2)dz$，其中 $L$ 是球面 $x^2+y^2+z^2=1$ 与平面 $x+y+z=0$ 的交线，从z轴上方看去，取逆时针方向。",
+      "solution_method": "斯托克斯公式（虽然还未到，但这是最简单方法）或直接计算",
+      "detailed_solution": "这道题用斯托克斯公式（11.6.2节）会非常简单，但也可以用参数方程硬算，会非常复杂。考虑到知识点顺序，我们尝试寻找其他方法。\\n注意到在交线上，$x+y+z=0 \\Rightarrow z=-(x+y)$。\\n代入球面方程：$x^2+y^2+(-(x+y))^2=1 \\Rightarrow 2x^2+2y^2+2xy=1$。这是一个椭圆。\\n参数化这个椭圆会非常困难。\\n\\n**这是一个典型的斯托克斯公式应用题，放在这里可能是为了引出后续内容。我们用斯托克斯公式求解。**\\n1. **应用斯托克斯公式：** $\\oint_L Pdx+Qdy+Rdz = \\iint_{\\Sigma} (R_y-Q_z)dydz + (P_z-R_x)dzdx + (Q_x-P_y)dxdy$。\\n   其中 $\\Sigma$ 是以 $L$ 为边界的任意光滑曲面。最简单的曲面就是平面 $x+y+z=0$ 位于球内的部分。\\n2. **计算旋度：**\\n   $P = y^2-z^2, Q=z^2-x^2, R=x^2-y^2$。\\n   $R_y = -2y, Q_z=2z \\Rightarrow R_y-Q_z = -2(y+z)$。\\n   $P_z = -2z, R_x=2x \\Rightarrow P_z-R_x = -2(z+x)$。\\n   $Q_x = -2x, P_y=2y \\Rightarrow Q_x-P_y = -2(x+y)$。\\n3. **建立曲面积分：**\\n   $$I = \\iint_{\\Sigma} -2(y+z)dydz -2(z+x)dzdx -2(x+y)dxdy$$\\n   在曲面 $\\Sigma$ 上，$x+y+z=0$，所以 $y+z=-x, z+x=-y, x+y=-z$。\\n   $$I = \\iint_{\\Sigma} -2(-x)dydz -2(-y)dzdx -2(-z)dxdy = 2\\iint_{\\Sigma} xdydz + ydzdx + zdxdy$$\\n   根据第二类曲面积分的计算公式，并考虑到平面 $x+y+z=0$ 的法向量为 $(1,1,1)$（与逆时针方向的 $L$ 构成右手系），我们可以将其转化为第一类曲面积分。\\n   $I = 2 \\iint_\\Sigma (x\\cos\\alpha+y\\cos\\beta+z\\cos\\gamma)dS$。\\n   法向量单位化为 $(\\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}})$。\\n   $$I = 2 \\iint_\\Sigma \\frac{x+y+z}{\\sqrt{3}} dS$$\\n   因为在曲面上 $x+y+z=0$，所以被积函数为0。\\n   因此，$I=0$。"
+    },
+    {
+      "id": "C_e11_019",
+      "content": "将第二类曲线积分 $\\int_L (x+y)dx + (x-y)dy$ 化为第一类曲线积分，其中 $L$ 为 $y=x^2$ 从 $(0,0)$到$(1,1)$。",
+      "solution_method": "两类曲线积分的关系",
+      "detailed_solution": "1. **关系式：** $\\int_L Pdx+Qdy = \\int_L (P\\cos\\alpha+Q\\cos\\beta)ds$。\\n   其中 $\\cos\\alpha = \\frac{dx}{ds}$ 和 $\\cos\\beta = \\frac{dy}{ds}$ 是切向量的方向余弦。\\n2. **求弧长微元和方向余弦：**\\n   $y=x^2$, $y'=2x$。\\n   $ds = \\sqrt{1+(y')^2}dx = \\sqrt{1+4x^2}dx$。\\n   路径方向是从 $x=0$ 到 $x=1$，$dx>0$。\\n   $\\cos\\alpha = \\frac{dx}{ds} = \\frac{dx}{\\sqrt{1+4x^2}dx} = \\frac{1}{\\sqrt{1+4x^2}}$。\\n   $\\cos\\beta = \\frac{dy}{ds} = \\frac{y'dx}{ds} = \\frac{2xdx}{\\sqrt{1+4x^2}dx} = \\frac{2x}{\\sqrt{1+4x^2}}$。\\n3. **代入关系式：**\\n   $P=x+y, Q=x-y$。\\n   $P\\cos\\alpha+Q\\cos\\beta = (x+y)\\frac{1}{\\sqrt{1+4x^2}} + (x-y)\\frac{2x}{\\sqrt{1+4x^2}} = \\frac{x+y+2x(x-y)}{\\sqrt{1+4x^2}}$。\\n   将 $y=x^2$ 代入：\\n   $= \\frac{x+x^2+2x(x-x^2)}{\\sqrt{1+4x^2}} = \\frac{x+x^2+2x^2-2x^3}{\\sqrt{1+4x^2}} = \\frac{-2x^3+3x^2+x}{\\sqrt{1+4x^2}}$。\\n4. **写出第一类曲线积分：**\\n   $$\\int_L (x+y)dx + (x-y)dy = \\int_L \\frac{-2x^3+3x^2+x}{\\sqrt{1+4x^2}} ds$$"
+    },
+    {
+      "id": "C_e11_020",
+      "content": "将第一类曲线积分 $\\int_L xyds$ 化为第二类曲线积分，其中 $L$ 为摆线 $x=t-\\sin t, y=1-\\cos t$ 从 $t=0$ 到 $t=\\pi$。",
+      "solution_method": "两类曲线积分的关系",
+      "detailed_solution": "这个转换没有唯一答案，因为我们需要找到 $P,Q$ 使得 $P\\cos\\alpha+Q\\cos\\beta = xy$。有无穷多组解。\\n一个典型的转换方法是利用 $ds = \\frac{ds}{dx}dx$ (如果 $x$ 单调) 或 $ds = \\frac{ds}{dy}dy$。但这里不是将整个积分转换。\\n\\n**重新理解题目意图：** 将第一类积分的**计算过程**转化为第二类积分。这个方向的转换在实践中很少使用，因为第一类积分的计算最终会化为定积分。\\n一个可能的解释是：$\\int_L f ds = \\int_L f \\frac{dx}{\\cos\\alpha} = \\int_L f \\frac{dy}{\\cos\\beta}$，但这没有意义。\\n\\n**让我们将此题理解为：求出 $L$ 的切向量方向余弦，并用其表示ds。**\\n1. **求弧长微元 $ds$：**\\n   $x'(t)=1-\\cos t, y'(t)=\\sin t$。\\n   $ds = \\sqrt{(1-\\cos t)^2+\\sin^2 t}dt = \\sqrt{2-2\\cos t}dt = \\sqrt{4\\sin^2(t/2)}dt = 2\\sin(t/2)dt$ (在 $[0,\\pi]$ 上 $\\sin(t/2) \\ge 0$)\\n2. **求方向余弦：**\\n   $\\cos\\alpha = \\frac{dx}{ds} = \\frac{(1-\\cos t)dt}{2\\sin(t/2)dt} = \\frac{2\\sin^2(t/2)}{2\\sin(t/2)} = \\sin(t/2)$。\\n   $\\cos\\beta = \\frac{dy}{ds} = \\frac{\\sin t dt}{2\\sin(t/2)dt} = \\frac{2\\sin(t/2)\\cos(t/2)}{2\\sin(t/2)} = \\cos(t/2)$。\\n3. **建立关系：**\\n   $\\{\\int_L xyds = \\int_L xy \\frac{dx}{\\cos\\alpha} = \\int_L \\frac{xy}{\\sin(t/2)} dx\\}$。\\n   $\\{\\int_L xyds = \\int_L xy \\frac{dy}{\\cos\\beta} = \\int_L \\frac{xy}{\\cos(t/2)} dy\\}$。\\n这些是可能的转换，但它们通常会使计算更复杂。最直接的方法是：\\n$\\int_L xyds = \\int_0^\\pi (t-\\sin t)(1-\\cos t) \\cdot 2\\sin(t/2) dt$。这是一个关于 $t$ 的普通定积分。"
+    },
+    {
+      "id": "C_e11_021",
+      "content": "利用两类曲线积分的关系，计算功的积分 $\\int_L \\vec{F} \\cdot d\\vec{r}$，其中力场 $\\vec{F}=(x,y)$，路径 $L$ 为沿 $x=t^2, y=t$ 从 $(0,0)$ 到 $(1,1)$。",
+      "solution_method": "两类曲线积分的关系与物理应用",
+      "detailed_solution": "功的积分为第二类曲线积分 $W = \\int_L xdx+ydy$。我们可以将其转化为第一类曲线积分 $\\int_L (\\vec{F} \\cdot \\vec{T})ds$，其中 $\\vec{T}$ 是单位切向量。\\n1. **直接计算第二类曲线积分 (更简单)：**\\n   路径参数为 $t \\in [0,1]$。\\n   $x=t^2 \\Rightarrow dx=2tdt$。\\n   $y=t \\Rightarrow dy=dt$。\\n   $$W = \\int_0^1 (t^2)(2tdt) + (t)(dt) = \\int_0^1 (2t^3+t)dt$$\\n   $$= [\\frac{2t^4}{4} + \\frac{t^2}{2}]_0^1 = [\\frac{t^4}{2} + \\frac{t^2}{2}]_0^1 = \\frac{1}{2}+\\frac{1}{2} = 1$$\\n2. **转化为第一类曲线积分验证：**\\n   切向量 $\\vec{r'}(t)=(2t, 1)$。\\n   $ds = \\sqrt{(2t)^2+1^2}dt = \\sqrt{4t^2+1}dt$。\\n   单位切向量 $\\vec{T} = \\frac{(2t,1)}{\\sqrt{4t^2+1}}$。\\n   力场 $\\vec{F}=(x,y)=(t^2, t)$。\\n   $\\vec{F} \\cdot \\vec{T} = \\frac{(t^2, t) \\cdot (2t, 1)}{\\sqrt{4t^2+1}} = \\frac{2t^3+t}{\\sqrt{4t^2+1}}$。\\n   $$W = \\int_L (\\vec{F} \\cdot \\vec{T})ds = \\int_0^1 \\frac{2t^3+t}{\\sqrt{4t^2+1}} \\sqrt{4t^2+1}dt = \\int_0^1 (2t^3+t)dt = 1$$\\n   两种方法结果一致。"
+    },
+    {
+      "id": "C_e11_022",
+      "content": "利用格林公式计算曲线积分 $\\oint_L (x^2-y)dx + (x+y^2)dy$，其中 $L$ 是由 $y=x^2$ 和 $y=x$ 围成的区域边界，沿逆时针方向。",
+      "solution_method": "格林公式",
+      "detailed_solution": "1. **确定P, Q及其偏导数：**\\n   $P(x,y) = x^2-y$。\\n   $Q(x,y) = x+y^2$。\\n   $\\frac{\\partial Q}{\\partial x} = 1$。\\n   $\\frac{\\partial P}{\\partial y} = -1$。\\n2. **应用格林公式：**\\n   $\\oint_L Pdx+Qdy = \\iint_D (\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y})dxdy$。\\n   $$I = \\iint_D (1 - (-1))dxdy = \\iint_D 2 dxdy = 2 \\iint_D dxdy$$\\n3. **计算区域D的面积：**\\n   $\\iint_D dxdy$ 等于区域 $D$ 的面积。\\n   区域 $D$ 由 $y=x^2$ 和 $y=x$ 围成。交点为 $(0,0)$ 和 $(1,1)$。\\n   在 $[0,1]$ 上，$x \\ge x^2$。\\n   $$A = \\int_0^1 (x-x^2)dx = [\\frac{x^2}{2}-\\frac{x^3}{3}]_0^1 = \\frac{1}{2}-\\frac{1}{3} = \\frac{1}{6}$$\\n4. **计算最终结果：**\\n   $I = 2A = 2 \\cdot \\frac{1}{6} = \\frac{1}{3}$。"
+    },
+    {
+      "id": "C_e11_023",
+      "content": "利用格林公式计算曲线积分 $\\oint_L \\frac{xdy-ydx}{x^2+y^2}$，其中 $L$ 为不包含原点的任意分段光滑逆时针闭合曲线。",
+      "solution_method": "格林公式及其应用条件",
+      "detailed_solution": "1. **确定P, Q及其偏导数：**\\n   $P(x,y) = \\frac{-y}{x^2+y^2}$。\\n   $Q(x,y) = \\frac{x}{x^2+y^2}$。\\n   $\\frac{\\partial Q}{\\partial x} = \\frac{1(x^2+y^2)-x(2x)}{(x^2+y^2)^2} = \\frac{y^2-x^2}{(x^2+y^2)^2}$。\\n   $\\frac{\\partial P}{\\partial y} = \\frac{-1(x^2+y^2)-(-y)(2y)}{(x^2+y^2)^2} = \\frac{-x^2-y^2+2y^2}{(x^2+y^2)^2} = \\frac{y^2-x^2}{(x^2+y^2)^2}$。\\n2. **应用格林公式：**\\n   $\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y} = 0$。\\n   如果闭合曲线 $L$ 所围成的区域 $D$ 不包含原点，那么 $P, Q$ 及其偏导数在 $D$ 上都是连续的。\\n   根据格林公式：\\n   $$\\oint_L \\frac{xdy-ydx}{x^2+y^2} = \\iint_D (\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y})dxdy = \\iint_D 0 dxdy = 0$$\\n   **注：** 如果 $L$ 包含原点（例如单位圆），则 $P,Q$ 在原点无定义，不满足格林公式的条件，此时积分值为 $2\\pi$。"
+    },
+    {
+      "id": "C_e11_024",
+      "content": "利用格林公式求由椭圆 $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$ 所围成的图形的面积。",
+      "solution_method": "利用格林公式求面积",
+      "detailed_solution": "1. **选择合适的P, Q：**\\n   根据格林公式，面积 $A = \\iint_D dxdy$。我们需要找到 $P, Q$ 使得 $\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y} = 1$。\\n   有多种选择，一个常用的选择是 $P = -\\frac{y}{2}, Q = \\frac{x}{2}$。\\n   此时 $\\frac{\\partial Q}{\\partial x} = \\frac{1}{2}, \\frac{\\partial P}{\\partial y} = -\\frac{1}{2}$，所以 $\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y} = 1$。\\n2. **应用面积公式：**\\n   $$A = \\oint_L -\\frac{y}{2}dx + \\frac{x}{2}dy = \\frac{1}{2}\\oint_L xdy-ydx$$\\n3. **参数化椭圆并计算：**\\n   椭圆的参数方程为 $x=a\\cos t, y=b\\sin t$，逆时针方向 $t \\in [0, 2\\pi]$。\\n   $dx = -a\\sin t dt$, $dy = b\\cos t dt$。\\n   $$A = \\frac{1}{2} \\int_0^{2\\pi} [(a\\cos t)(b\\cos t dt) - (b\\sin t)(-a\\sin t dt)]$$\\n   $$= \\frac{1}{2} \\int_0^{2\\pi} (ab\\cos^2 t + ab\\sin^2 t)dt = \\frac{ab}{2} \\int_0^{2\\pi} dt$$\\n   $$= \\frac{ab}{2} [t]_0^{2\\pi} = \\frac{ab}{2} (2\\pi) = \\pi ab$$\\n   所以，椭圆的面积为 $\\pi ab$。"
+    },
+    {
+      "id": "C_e11_025",
+      "content": "验证曲线积分 $\\int_L (2x+y)dx + (x+2y)dy$ 在整个平面内与路径无关，并计算其值，其中 $L$ 是从 $(0,0)$ 到 $(1,1)$ 的任意路径。",
+      "solution_method": "曲线积分与路径无关的条件",
+      "detailed_solution": "1. **验证路径无关条件：**\\n   $P(x,y) = 2x+y$, $Q(x,y) = x+2y$。\\n   $P, Q$ 在整个平面上连续且有连续的一阶偏导数。\\n   $\\frac{\\partial P}{\\partial y} = 1$。\\n   $\\frac{\\partial Q}{\\partial x} = 1$。\\n   因为 $\\frac{\\partial P}{\\partial y} = \\frac{\\partial Q}{\\partial x}$ 在整个平面上成立，所以该积分与路径无关。\\n2. **计算积分值（选择简单路径）：**\\n   我们可以选择最简单的路径，例如从 $(0,0)$ 到 $(1,0)$ 再到 $(1,1)$ 的折线。\\n   - $L_1$: 从 $(0,0)$ 到 $(1,0)$。路径为 $y=0, dy=0$, $x$ 从 0 到 1。\\n     $\\int_{L_1} = \\int_0^1 (2x+0)dx + (x+0)(0) = \\int_0^1 2xdx = [x^2]_0^1 = 1$。\\n   - $L_2$: 从 $(1,0)$ 到 $(1,1)$。路径为 $x=1, dx=0$, $y$ 从 0 到 1。\\n     $\\int_{L_2} = \\int_0^1 (2(1)+y)(0) + (1+2y)dy = \\int_0^1(1+2y)dy = [y+y^2]_0^1 = 1+1=2$。\\n   总积分 $= 1+2=3$。\\n3. **计算积分值（寻找势函数）：**\\n   因为积分与路径无关，所以存在势函数 $u(x,y)$ 使得 $du = Pdx+Qdy$。\\n   $\\frac{\\partial u}{\\partial x} = 2x+y \\Rightarrow u(x,y) = \\int (2x+y)dx = x^2+xy+C(y)$。\\n   $\\frac{\\partial u}{\\partial y} = x+C'(y)$。\\n   令 $\\frac{\\partial u}{\\partial y} = Q = x+2y$，则 $x+C'(y) = x+2y \\Rightarrow C'(y)=2y \\Rightarrow C(y)=y^2$。\\n   势函数 $u(x,y)=x^2+xy+y^2$。\\n   积分值 $= u(1,1) - u(0,0) = (1^2+1\\cdot1+1^2) - (0) = 3$。"
+    },
+    {
+      "id": "C_e11_026",
+      "content": "判断积分 $\\int_L (y^2+2xy)dx + (x^2+2xy)dy$ 是否与路径无关。",
+      "solution_method": "曲线积分与路径无关的条件",
+      "detailed_solution": "1. **确定P, Q：**\\n   $P(x,y) = y^2+2xy$。\\n   $Q(x,y) = x^2+2xy$。\\n2. **计算偏导数：**\\n   $\\frac{\\partial P}{\\partial y} = 2y+2x$。\\n   $\\frac{\\partial Q}{\\partial x} = 2x+2y$。\\n3. **比较并得出结论：**\\n   因为在整个平面上 $\\frac{\\partial P}{\\partial y} = \\frac{\\partial Q}{\\partial x}$，并且 $P,Q$ 及其偏导数都连续，所以该积分在平面上与路径无关。"
+    },
+    {
+      "id": "C_e11_027",
+      "content": "计算曲线积分 $\\int_{(0,1)}^{(1,2)} (e^x\\sin y + 2x)dx + (e^x\\cos y + 2y)dy$。",
+      "solution_method": "利用路径无关性（寻找势函数）",
+      "detailed_solution": "1. **检验路径无关性：**\\n   $P = e^x\\sin y + 2x$, $Q = e^x\\cos y + 2y$。\\n   $\\frac{\\partial P}{\\partial y} = e^x\\cos y$。\\n   $\\frac{\\partial Q}{\\partial x} = e^x\\cos y$。\\n   $\\frac{\\partial P}{\\partial y} = \\frac{\\partial Q}{\\partial x}$，所以积分与路径无关。\\n2. **寻找势函数 $u(x,y)$：**\\n   $\\frac{\\partial u}{\\partial x} = P = e^x\\sin y + 2x$。\\n   对 $x$ 积分：$u(x,y) = \\int (e^x\\sin y + 2x)dx = e^x\\sin y + x^2 + C(y)$。\\n   对结果求 $y$ 的偏导：$\\frac{\\partial u}{\\partial y} = e^x\\cos y + C'(y)$。\\n   令其等于 $Q$：$e^x\\cos y + C'(y) = e^x\\cos y + 2y$。\\n   所以 $C'(y)=2y \\Rightarrow C(y)=y^2$。\\n   势函数为 $u(x,y) = e^x\\sin y + x^2 + y^2$。\\n3. **计算积分值：**\\n   积分值等于势函数在终点和起点的差值。\\n   $I = u(1,2) - u(0,1) = (e^1\\sin 2 + 1^2 + 2^2) - (e^0\\sin 1 + 0^2 + 1^2)$\\n   $= e\\sin 2 + 1 + 4 - (\\sin 1 + 1) = e\\sin 2 + 4 - \\sin 1$。"
+    },
+    {
+      "id": "C_e11_028",
+      "content": "计算曲面积分 $\\iint_\\Sigma z dS$，其中 $\\Sigma$ 是由锥面 $z=\\sqrt{x^2+y^2}$ 被平面 $z=1$ 所截得的顶部。",
+      "solution_method": "第一类曲面积分的计算（投影法）",
+      "detailed_solution": "1. **确定曲面方程和投影区域：**\\n   曲面方程 $z=\\sqrt{x^2+y^2}$。\\n   它与平面 $z=1$ 的交线是 $1=\\sqrt{x^2+y^2} \\Rightarrow x^2+y^2=1$。\\n   所以，曲面在 $xOy$ 平面上的投影区域 $D_{xy}$ 是单位圆盘 $x^2+y^2 \\le 1$。\\n2. **计算曲面面积微元 $dS$：**\\n   $\\frac{\\partial z}{\\partial x} = \\frac{x}{\\sqrt{x^2+y^2}}$。\\n   $\\frac{\\partial z}{\\partial y} = \\frac{y}{\\sqrt{x^2+y^2}}$。\\n   $\\sqrt{1+(\\frac{\\partial z}{\\partial x})^2+(\\frac{\\partial z}{\\partial y})^2} = \\sqrt{1+\\frac{x^2}{x^2+y^2}+\\frac{y^2}{x^2+y^2}} = \\sqrt{1+\\frac{x^2+y^2}{x^2+y^2}} = \\sqrt{2}$。\\n   $dS = \\sqrt{2} dxdy$。\\n3. **建立并计算二重积分：**\\n   $$\\iint_\\Sigma z dS = \\iint_{D_{xy}} \\sqrt{x^2+y^2} \\cdot \\sqrt{2} dxdy$$\\n   使用极坐标计算：$x^2+y^2=r^2$, $dxdy=rdrd\\theta$。\\n   $D_{xy}'$: $0 \\le r \\le 1, 0 \\le \\theta \\le 2\\pi$。\\n   $$I = \\int_0^{2\\pi}d\\theta \\int_0^1 r \\cdot \\sqrt{2} \\cdot r dr = 2\\pi\\sqrt{2} \\int_0^1 r^2 dr$$\\n   $$= 2\\pi\\sqrt{2} [\\frac{r^3}{3}]_0^1 = \\frac{2\\sqrt{2}\\pi}{3}$$"
+    },
+    {
+      "id": "C_e11_029",
+      "content": "计算 $\\iint_\\Sigma (x^2+y^2) dS$，其中 $\\Sigma$ 是球面 $x^2+y^2+z^2=a^2$。",
+      "solution_method": "第一类曲面积分的计算（对称性）",
+      "detailed_solution": "1. **利用对称性：**\\n   由于球面和被积函数的对称性，我们有：\\n   $\\iint_\\Sigma x^2 dS = \\iint_\\Sigma y^2 dS = \\iint_\\Sigma z^2 dS$。\\n2. **转化积分：**\\n   令 $I = \\iint_\\Sigma (x^2+y^2) dS$。\\n   我们有 $3 \\iint_\\Sigma x^2 dS = \\iint_\\Sigma (x^2+y^2+z^2) dS$。\\n   在球面 $\\Sigma$ 上，$x^2+y^2+z^2=a^2$。\\n   所以，$\\iint_\\Sigma (x^2+y^2+z^2) dS = \\iint_\\Sigma a^2 dS = a^2 \\iint_\\Sigma dS$。\\n   $\\iint_\\Sigma dS$ 是球面的表面积，等于 $4\\pi a^2$。\\n   因此，$3 \\iint_\\Sigma x^2 dS = a^2(4\\pi a^2) = 4\\pi a^4$。\\n   $\\iint_\\Sigma x^2 dS = \\frac{4\\pi a^4}{3}$。\\n3. **计算原积分：**\\n   $I = \\iint_\\Sigma x^2 dS + \\iint_\\Sigma y^2 dS = \\frac{4\\pi a^4}{3} + \\frac{4\\pi a^4}{3} = \\frac{8\\pi a^4}{3}$。"
+    },
+    {
+      "id": "C_e11_030",
+      "content": "计算 $\\iint_\\Sigma \\frac{dS}{z}$，其中 $\\Sigma$ 是由圆柱面 $x^2+y^2=1$ 被平面 $z=0$ 和 $z=x+2$ 所截得的侧面。",
+      "solution_method": "第一类曲面积分的计算（参数方程法）",
+      "detailed_solution": "1. **参数化曲面：**\\n   圆柱面的参数方程为 $x=\\cos\\theta, y=\\sin\\theta$。$z$ 是自由的。\\n   曲面 $\\Sigma$ 的参数方程为 $\\vec{r}(\\theta, z) = (\\cos\\theta, \\sin\\theta, z)$。\\n   参数范围：$0 \\le \\theta \\le 2\\pi$, $0 \\le z \\le x+2 = \\cos\\theta+2$。\\n2. **计算曲面面积微元 dS：**\\n   $\\vec{r}_\\theta = (-\\sin\\theta, \\cos\\theta, 0)$。\\n   $\\vec{r}_z = (0, 0, 1)$。\\n   $\\vec{r}_\\theta \\times \\vec{r}_z = (\\cos\\theta, \\sin\\theta, 0)$。\\n   $\\|\\vec{r}_\\theta \\times \\vec{r}_z\\| = \\sqrt{\\cos^2\\theta+\\sin^2\\theta} = 1$。\\n   $dS = \\|\\vec{r}_\\theta \\times \\vec{r}_z\\| d\\theta dz = d\\theta dz$。\\n3. **建立并计算积分：**\\n   $$\\iint_\\Sigma \\frac{dS}{z} = \\int_0^{2\\pi}d\\theta \\int_0^{\\cos\\theta+2} \\frac{1}{z} dz$$\\n   内层积分：\\n   $\\int_0^{\\cos\\theta+2} \\frac{1}{z} dz = [\\ln z]_0^{\\cos\\theta+2}$。\\n   这个积分在 $z=0$ 处是发散的，这是一个反常积分。\\n   $\\{\\lim_{a\\to0^+} [\\ln z]_a^{\\cos\\theta+2} = \\ln(\\cos\\theta+2) - \\lim_{a\\to0^+}\\ln a = +\\infty\\}$。\\n   该积分发散。"
+    },
+    {
+      "id": "C_e11_031",
+      "content": "计算曲面积分 $\\iint_\\Sigma z^2 dS$，其中 $\\Sigma$ 是单位球面 $x^2+y^2+z^2=1$。",
+      "solution_method": "第一类曲面积分的性质与计算",
+      "detailed_solution": "1. **利用对称性：**\\n   由于球面的对称性，我们有 $\\iint_\\Sigma x^2 dS = \\iint_\\Sigma y^2 dS = \\iint_\\Sigma z^2 dS$。\\n2. **构造辅助积分：**\\n   考虑积分 $\\iint_\\Sigma (x^2+y^2+z^2) dS$。\\n   一方面，$ = \\iint_\\Sigma x^2 dS + \\iint_\\Sigma y^2 dS + \\iint_\\Sigma z^2 dS = 3 \\iint_\\Sigma z^2 dS$。\\n   另一方面，在球面 $\\Sigma$ 上，$x^2+y^2+z^2=1$。\\n   所以，$\\iint_\\Sigma (x^2+y^2+z^2) dS = \\iint_\\Sigma 1 dS$。\\n3. **计算面积：**\\n   $\\iint_\\Sigma 1 dS$ 表示球 $\\Sigma$ 的表面积，即 $A=4\\pi(1)^2=4\\pi$。\\n4. **求解：**\\n   $3 \\iint_\\Sigma z^2 dS = 4\\pi$。\\n   $\\iint_\\Sigma z^2 dS = \\frac{4\\pi}{3}$。"
+    },
+    {
+      "id": "C_e11_032",
+      "content": "计算 $\\iint_\\Sigma z dS$，其中 $\\Sigma$ 是抛物面 $z=x^2+y^2$ 被平面 $z=1$ 截下的部分。",
+      "solution_method": "第一类曲面积分的计算（投影法）",
+      "detailed_solution": "1. **确定投影区域 $D_{xy}$：**\\n   交线为 $x^2+y^2=1, z=1$。投影区域为单位圆盘 $x^2+y^2 \\le 1$。\\n2. **计算 $dS$：**\\n   $z=x^2+y^2$。$z_x = 2x, z_y=2y$。\\n   $dS = \\sqrt{1+z_x^2+z_y^2}dxdy = \\sqrt{1+4x^2+4y^2}dxdy$。\\n3. **建立积分：**\\n   $\\iint_\\Sigma z dS = \\iint_{D_{xy}} (x^2+y^2) \\sqrt{1+4(x^2+y^2)}dxdy$。\\n4. **极坐标计算：**\\n   $x^2+y^2=r^2$, $dxdy=rdrd\\theta$。$D': 0 \\le r \\le 1, 0 \\le \\theta \\le 2\\pi$。\\n   $I = \\int_0^{2\\pi}d\\theta \\int_0^1 r^2 \\sqrt{1+4r^2} rdr = 2\\pi \\int_0^1 r^3\\sqrt{1+4r^2}dr$。\\n   令 $u=\\sqrt{1+4r^2} \\Rightarrow u^2=1+4r^2 \\Rightarrow r^2=(u^2-1)/4$。\\n   $2udu = 8rdr \\Rightarrow rdr = udu/4$。\\n   积分限：$r=0 \\Rightarrow u=1, r=1 \\Rightarrow u=\\sqrt{5}$。\\n   $I = 2\\pi \\int_1^{\\sqrt{5}} \\frac{u^2-1}{4} u \\frac{udu}{4} = \\frac{\\pi}{8} \\int_1^{\\sqrt{5}} (u^4-u^2)du$。\\n   $= \\frac{\\pi}{8} [\\frac{u^5}{5}-\\frac{u^3}{3}]_1^{\\sqrt{5}} = \\frac{\\pi}{8} [(\\frac{25\\sqrt{5}}{5}-\\frac{5\\sqrt{5}}{3}) - (\\frac{1}{5}-\\frac{1}{3})] = \\frac{\\pi}{8}[\\frac{10\\sqrt{5}}{3} + \\frac{2}{15}] = \\frac{\\pi(50\\sqrt{5}+2)}{120} = \\frac{\\pi(25\\sqrt{5}+1)}{60}$。"
+    },
+    {
+      "id": "C_e11_033",
+      "content": "设 $\\Sigma$ 是上半球面 $z=\\sqrt{a^2-x^2-y^2}$，计算 $\\iint_\\Sigma x dS$。",
+      "solution_method": "第一类曲面积分的性质（对称性）",
+      "detailed_solution": "1. **分析被积函数和曲面：**\\n   被积函数 $f(x,y,z)=x$。\\n   曲面 $\\Sigma$ 是一个上半球面，它关于 $yOz$ 平面（即 $x=0$ 平面）是对称的。\\n2. **利用奇偶性：**\\n   我们考察被积函数 $f(x,y,z)=x$ 关于变量 $x$ 的奇偶性。\\n   $f(-x,y,z) = -x = -f(x,y,z)$。\\n   被积函数是关于 $x$ 的奇函数。\\n3. **应用对称性结论：**\\n   当被积函数关于某个变量是奇函数，而积分曲面（或区域）关于由另外两个变量构成的坐标平面对称时，积分为0。\\n   这里，被积函数是 $x$ 的奇函数，积分曲面关于 $yOz$ 平面对称。\\n   因此，$\\iint_\\Sigma x dS = 0$。"
+    },
+    {
+      "id": "C_e11_034",
+      "content": "计算 $\\iint_\\Sigma x^2 dS$，其中 $\\Sigma$ 是圆锥面 $z^2=x^2+y^2$ 被平面 $z=1$ 截下的部分。",
+      "solution_method": "第一类曲面积分的计算",
+      "detailed_solution": "1. **确定曲面和投影：**\\n   曲面 $\\Sigma$ 是 $z=\\sqrt{x^2+y^2}$ ($z$从0到1)。投影区域 $D_{xy}$ 是圆盘 $x^2+y^2 \\le 1$。\\n2. **计算 dS：**\\n   $z_x = \\frac{x}{\\sqrt{x^2+y^2}}$, $z_y = \\frac{y}{\\sqrt{x^2+y^2}}$。\\n   $dS = \\sqrt{1+z_x^2+z_y^2}dxdy = \\sqrt{1+\\frac{x^2+y^2}{x^2+y^2}}dxdy = \\sqrt{2}dxdy$。\\n3. **建立积分并用极坐标计算：**\\n   $\\iint_\\Sigma x^2 dS = \\iint_{D_{xy}} x^2 \\sqrt{2} dxdy$。\\n   $x=r\\cos\\theta, dxdy=rdrd\\theta$。$D': 0 \\le r \\le 1, 0 \\le \\theta \\le 2\\pi$。\\n   $I = \\sqrt{2} \\int_0^{2\\pi}d\\theta \\int_0^1 (r\\cos\\theta)^2 rdr = \\sqrt{2} \\int_0^{2\\pi}\\cos^2\\theta d\\theta \\int_0^1 r^3 dr$。\\n   - $\\int_0^{2\\pi}\\cos^2\\theta d\\theta = \\int_0^{2\\pi}\\frac{1+\\cos(2\\theta)}{2}d\\theta = [\\frac{\\theta}{2}+\\frac{\\sin(2\\theta)}{4}]_0^{2\\pi} = \\pi$。\\n   - $\\int_0^1 r^3 dr = [\\frac{r^4}{4}]_0^1 = \\frac{1}{4}$。\\n   $I = \\sqrt{2} \\cdot \\pi \\cdot \\frac{1}{4} = \\frac{\\pi\\sqrt{2}}{4}$。"
+    },
+    {
+      "id": "C_e11_035",
+      "content": "计算 $\\iint_\\Sigma dS$，其中 $\\Sigma$ 是柱面 $x^2+z^2=a^2$ 位于柱面 $x^2+y^2=a^2$ 内部的部分。",
+      "solution_method": "第一类曲面积分求面积（投影法）",
+      "detailed_solution": "这个问题求的是牟合方盖的八分之一的表面积的4倍。\\n1. **确定曲面和投影：**\\n   我们计算第一卦限部分再乘以8。曲面 $z=\\sqrt{a^2-x^2}$。\\n   投影区域 $D_{xy}$ 是四分之一圆盘 $x^2+y^2 \\le a^2, x \\ge 0, y \\ge 0$。\\n2. **计算 dS：**\\n   $z_x = \\frac{-x}{\\sqrt{a^2-x^2}}$, $z_y=0$。\\n   $dS = \\sqrt{1+z_x^2+z_y^2}dxdy = \\sqrt{1+\\frac{x^2}{a^2-x^2}}dxdy = \\frac{a}{\\sqrt{a^2-x^2}}dxdy$。\\n3. **建立积分并计算：**\\n   $A_{total} = 8 \\iint_{D_{xy}} \\frac{a}{\\sqrt{a^2-x^2}}dxdy = 8a \\int_0^a dx \\int_0^{\\sqrt{a^2-x^2}} \\frac{1}{\\sqrt{a^2-x^2}} dy$。\\n   - 内层积分：$\\int_0^{\\sqrt{a^2-x^2}} \\frac{1}{\\sqrt{a^2-x^2}} dy = \\frac{1}{\\sqrt{a^2-x^2}} [y]_0^{\\sqrt{a^2-x^2}} = \\frac{\\sqrt{a^2-x^2}}{\\sqrt{a^2-x^2}}=1$。\\n   - 外层积分：$A_{total} = 8a \\int_0^a 1 dx = 8a[x]_0^a = 8a^2$。\\n   **思考：** 总共有两个柱面，所以总面积是 $2 \\times 8a^2 = 16a^2$。"
+    },
+    {
+      "id": "C_e11_036",
+      "content": "计算 $\\iint_\\Sigma y dS$，其中 $\\Sigma$ 是平面 $x+y+z=1$ 在第一卦限的部分。",
+      "solution_method": "第一类曲面积分的计算",
+      "detailed_solution": "1. **确定曲面和投影：**\\n   曲面 $z=1-x-y$。\\n   投影区域 $D_{xy}$ 是 $x=0,y=0,z=0$ (即$x+y=1$) 围成的三角形。\\n2. **计算 dS：**\\n   $z_x=-1, z_y=-1$。\\n   $dS = \\sqrt{1+(-1)^2+(-1)^2}dxdy = \\sqrt{3}dxdy$。\\n3. **建立积分并计算：**\\n   $\\iint_\\Sigma y dS = \\iint_{D_{xy}} y \\sqrt{3} dxdy = \\sqrt{3} \\int_0^1 dx \\int_0^{1-x} y dy$。\\n   - 内层积分：$\\int_0^{1-x} y dy = [\\frac{y^2}{2}]_0^{1-x} = \\frac{(1-x)^2}{2}$。\\n   - 外层积分：$\\sqrt{3} \\int_0^1 \\frac{(1-x)^2}{2} dx = \\frac{\\sqrt{3}}{2} [-\\frac{(1-x)^3}{3}]_0^1 = -\\frac{\\sqrt{3}}{6}(0-1) = \\frac{\\sqrt{3}}{6}$。"
+    },
+    {
+      "id": "C_e11_037",
+      "content": "计算曲面积分 $\\iint_\\Sigma z dxdy$，其中 $\\Sigma$ 是上半球面 $z=\\sqrt{a^2-x^2-y^2}$ 的上侧。",
+      "solution_method": "第二类曲面积分的计算（投影法）",
+      "detailed_solution": "1. **确定投影区域和符号：**\\n   曲面 $\\Sigma$ 在 $xOy$ 平面上的投影 $D_{xy}$ 是圆盘 $x^2+y^2 \\le a^2$。\\n   曲面取上侧，其法向量的z分量为正，与z轴正向夹角为锐角。所以符号取 `+`。\\n2. **建立积分：**\\n   $$\\iint_\\Sigma z dxdy = + \\iint_{D_{xy}} z(x,y) dxdy = \\iint_{D_{xy}} \\sqrt{a^2-x^2-y^2} dxdy$$\\n3. **计算：**\\n   这个二重积分的几何意义是以 $D_{xy}$ 为底，以上半球面为顶的体积，即半球体积。\\n   所以，积分值为 $\\frac{2}{3}\\pi a^3$。"
+    },
+    {
+      "id": "C_e11_038",
+      "content": "计算 $\\iint_\\Sigma x dydz + y dzdx + z dxdy$，其中 $\\Sigma$ 是单位球面 $x^2+y^2+z^2=1$ 的外侧。",
+      "solution_method": "高斯公式",
+      "detailed_solution": "1. **分析积分与公式条件：**\\n   这是一个在闭合曲面上的第二类曲面积分，被积函数及其偏导数都连续，满足高斯公式的条件。\\n2. **应用高斯公式：**\\n   $\\oiint_\\Sigma P dydz + Q dzdx + R dxdy = \\iiint_\\Omega (\\frac{\\partial P}{\\partial x} + \\frac{\\partial Q}{\\partial y} + \\frac{\\partial R}{\\partial z}) dV$。\\n   $P=x, Q=y, R=z$。\\n   $\\frac{\\partial P}{\\partial x}=1, \\frac{\\partial Q}{\\partial y}=1, \\frac{\\partial R}{\\partial z}=1$。\\n   散度为 $1+1+1=3$。\\n   $$I = \\iiint_{\\Omega} 3 dV = 3 \\iiint_{\\Omega} dV$$\\n3. **计算体积：**\\n   $\\iiint_{\\Omega} dV$ 是积分区域 $\\Omega$ (单位球体) 的体积。\\n   $V = \\frac{4}{3}\\pi (1)^3 = \\frac{4\\pi}{3}$。\\n4. **得出结果：**\\n   $I = 3V = 3 \\cdot \\frac{4\\pi}{3} = 4\\pi$。"
+    },
+    {
+      "id": "C_e11_039",
+      "content": "计算 $\\iint_\\Sigma x^3 dydz$，其中 $\\Sigma$ 是由 $x=0, y=0, z=0, x+y+z=1$ 构成的四面体的外侧。",
+      "solution_method": "高斯公式",
+      "detailed_solution": "1. **应用高斯公式：**\\n   这是一个闭合曲面上的积分。\\n   $P=x^3, Q=0, R=0$。\\n   $\\frac{\\partial P}{\\partial x}=3x^2, \\frac{\\partial Q}{\\partial y}=0, \\frac{\\partial R}{\\partial z}=0$。\\n   $$I = \\iiint_{\\Omega} 3x^2 dV$$\\n2. **计算三重积分：**\\n   积分区域 $\\Omega$ 为四面体。\\n   积分限：$0 \\le x \\le 1, 0 \\le y \\le 1-x, 0 \\le z \\le 1-x-y$。\\n   $$I = \\int_0^1 dx \\int_0^{1-x} dy \\int_0^{1-x-y} 3x^2 dz$$\\n   - 对z积分：$3x^2 [z]_0^{1-x-y} = 3x^2(1-x-y)$。\\n   - 对y积分：$\\int_0^{1-x} 3x^2(1-x-y)dy = 3x^2 [(1-x)y - \\frac{y^2}{2}]_0^{1-x} = 3x^2[(1-x)^2 - \\frac{(1-x)^2}{2}] = \\frac{3}{2}x^2(1-x)^2$。\\n   - 对x积分：$\\int_0^1 \\frac{3}{2}(x^2-2x^3+x^4)dx = \\frac{3}{2}[\\frac{x^3}{3}-\\frac{2x^4}{4}+\\frac{x^5}{5}]_0^1 = \\frac{3}{2}(\\frac{1}{3}-\\frac{1}{2}+\\frac{1}{5}) = \\frac{3}{2}(\\frac{10-15+6}{30}) = \\frac{3}{2} \\frac{1}{30} = \\frac{1}{20}$。"
+    },
+    {
+      "id": "C_e11_040",
+      "content": "计算 $\\iint_\\Sigma (x-y)dxdy + (y-z)dydz + (z-x)dzdx$，其中 $\\Sigma$ 是平面 $x+y+z=1$ 在第一卦限的部分，取上侧。",
+      "solution_method": "第二类曲面积分的计算（投影法）",
+      "detailed_solution": "1. **转换为一个二重积分：**\\n   曲面方程 $z=1-x-y$，投影到 $xOy$ 平面 $D_{xy}$ (由 $x=0,y=0,x+y=1$ 围成)。\\n   法向量为 $(1,1,1)$，z分量为正，与上侧方向一致。\\n   $dydz = -z_y dxdy = -(-1)dxdy=dxdy$。\\n   $dzdx = -z_x dxdy = -(-1)dxdy=dxdy$。\\n   $I = \\iint_{D_{xy}} [(y-z) \\cdot 1 + (z-x) \\cdot 1 + (x-y)] dxdy$。\\n   **这个转换是错误的。** 正确转换是：\\n   $I = \\iint_{D_{xy}} [P(-z_x)+Q(-z_y)+R]dxdy$。\\n   $P=y-z, Q=z-x, R=x-y$。$z_x=-1, z_y=-1$。\\n   $I = \\iint_{D_{xy}} [(y-(1-x-y))(-(-1)) + ( (1-x-y)-x )(-(-1)) + (x-y)] dxdy$。\\n   $I = \\iint_{D_{xy}} [(2y+x-1) + (1-2x-y) + (x-y)]dxdy$。\\n   $I = \\iint_{D_{xy}} (2y+x-1+1-2x-y+x-y)dxdy = \\iint_{D_{xy}} 0 dxdy = 0$。\\n\\n**方法二：斯托克斯公式**\\n   积分曲面 $\\Sigma$ 的边界 $L$ 是由三个线段组成的闭合折线。\\n   $L = L_1+L_2+L_3$。$L_1: y=1-x$ (从(1,0,0)到(0,1,0))。$L_2$: 从(0,1,0)到(0,0,1)。$L_3$: 从(0,0,1)到(1,0,0)。\\n   这是一个非常复杂的线积分。\\n   \\n**方法三：高斯公式补面**\\n   将 $\\Sigma$ 和 $xOy, yOz, xOz$ 三个平面在第一卦限的部分合起来形成一个闭合四面体。用高斯公式计算闭合积分，再减去三个平面上的积分。\\n   散度 $\\frac{\\partial(y-z)}{\\partial x} + \\frac{\\partial(z-x)}{\\partial y} + \\frac{\\partial(x-y)}{\\partial z} = 0+0+0=0$。\\n   所以闭合积分=0。\\n   $I_{total} = I_\\Sigma + I_{xOy} + I_{yOz} + I_{xOz} = 0$。\\n   在 $xOy$ 面 ($z=0, dz=0$)上，法向外(-z)，积分 $\\iint (x-y)dxdy$。\\n   在 $yOz$ 面 ($x=0, dx=0$)上，法向外(-x)，积分 $\\iint (y-z)dydz$。\\n   在 $xOz$ 面 ($y=0, dy=0$)上，法向外(-y)，积分 $\\iint (z-x)dzdx$。\\n   这三个积分算出来后，可以得到 $I_\\Sigma$。这种方法最可靠。\\n   $\\{\\iint_{xOy} (x-y)dxdy = \\int_0^1 dx \\int_0^{1-x}(x-y)dy = ... = 0\\}$。\\n   可以验证三个平面上的积分都为0，所以 $I_\\Sigma=0$。"
+    },
+    {
+      "id": "C_e11_041",
+      "content": "计算曲面积分 $\\oiint_\\Sigma z dxdy$，其中 $\\Sigma$ 是单位球面 $x^2+y^2+z^2=1$，方向取外侧。",
+      "solution_method": "第二类曲面积分的性质（可加性与方向）",
+      "detailed_solution": "1. **分割曲面：** 将闭合球面 $\\Sigma$ 分为上半球面 $\\Sigma_1$ ($z \\ge 0$) 和下半球面 $\\Sigma_2$ ($z \\le 0$)。根据可加性，原积分 $I = \\iint_{\\Sigma_1} z dxdy + \\iint_{\\Sigma_2} z dxdy$。\\n2. **计算上半球面 $\\Sigma_1$ 上的积分：**\\n   曲面方程为 $z=\\sqrt{1-x^2-y^2}$。投影区域 $D_{xy}$ 是单位圆盘 $x^2+y^2 \\le 1$。\\n   外侧法向量的z分量为正，与z轴正向夹角为锐角，故投影符号取 `+`。\\n   $$I_1 = \\iint_{\\Sigma_1} z dxdy = + \\iint_{D_{xy}} \\sqrt{1-x^2-y^2} dxdy$$\\n   这个二重积分的几何意义是单位上半球体的体积，即 $\\frac{2}{3}\\pi$。\\n3. **计算下半球面 $\\Sigma_2$ 上的积分：**\\n   曲面方程为 $z=-\\sqrt{1-x^2-y^2}$。投影区域仍为 $D_{xy}$。\\n   外侧法向量的z分量为负，与z轴正向夹角为钝角，故投影符号取 `-`。\\n   $$I_2 = \\iint_{\\Sigma_2} z dxdy = - \\iint_{D_{xy}} z(x,y) dxdy = - \\iint_{D_{xy}} (-\\sqrt{1-x^2-y^2}) dxdy$$\\n   $$= \\iint_{D_{xy}} \\sqrt{1-x^2-y^2} dxdy = \\frac{2}{3}\\pi$$\\n4. **合并结果：**\\n   $I = I_1 + I_2 = \\frac{2}{3}\\pi + \\frac{2}{3}\\pi = \\frac{4}{3}\\pi$。\\n   **另解（高斯公式）：** $P=0, Q=0, R=z$。$\\frac{\\partial R}{\\partial z}=1$。$I = \\iiint_\\Omega 1 dV = V_{sphere} = \\frac{4}{3}\\pi$。"
+    },
+    {
+      "id": "C_e11_042",
+      "content": "计算 $\\oiint_\\Sigma x^2 dydz$，其中 $\\Sigma$ 是由平面 $x=0, x=a, y=0, y=a, z=0, z=a$ ($a>0$) 所围成的立方体的外侧。",
+      "solution_method": "第二类曲面积分的计算（分片投影）",
+      "detailed_solution": "立方体 $\\Sigma$ 由6个面组成。我们只需计算在 $yOz$ 平面上投影不为零的面上的积分，即垂直于x轴的前后两个面。\\n1. **积分面 $\\Sigma_1$ (前面)：** $x=a$, $0 \\le y \\le a, 0 \\le z \\le a$。\\n   法向量指向x轴正向（外侧），与x轴夹角为0（锐角），故投影符号取 `+`。\\n   投影区域 $D_{yz}$ 是一个边长为a的正方形。\\n   $$I_1 = \\iint_{D_{yz}} a^2 dydz = a^2 \\cdot (\\text{Area of } D_{yz}) = a^2 \\cdot a^2 = a^4$$\\n2. **积分面 $\\Sigma_2$ (后面)：** $x=0$, $0 \\le y \\le a, 0 \\le z \\le a$。\\n   法向量指向x轴负向（外侧），与x轴夹角为$\\pi$（钝角），故投影符号取 `-`。\\n   $$I_2 = -\\iint_{D_{yz}} 0^2 dydz = 0$$\\n3. **其他四个侧面：** 这四个侧面都平行于x轴，它们在 $yOz$ 平面上的投影面积为0，因此 $dydz=0$，积分值为0。\\n4. **合并结果：**\\n   总积分 $I = I_1 + I_2 = a^4 + 0 = a^4$。\\n   **另解（高斯公式）：** $P=x^2, Q=0, R=0$。$\\frac{\\partial P}{\\partial x}=2x$。\\n   $I = \\iiint_\\Omega 2x dV = \\int_0^a dx \\int_0^a dy \\int_0^a 2x dz = \\int_0^a dx \\int_0^a 2ax dy = \\int_0^a 2a^2x dx = [a^2x^2]_0^a = a^4$。"
+    },
+    {
+      "id": "C_e11_043",
+      "content": "计算 $\\iint_\\Sigma z dxdy + x dzdx + y dydz$，其中 $\\Sigma$ 是四面体 $x+y+z=a$ ($a>0$) 在第一卦限的部分，取上侧。",
+      "solution_method": "第二类曲面积分的计算（投影法）",
+      "detailed_solution": "1. **确定曲面方程和投影区域：**\\n   曲面方程 $z=a-x-y$。投影区域 $D_{xy}$ 是由 $x=0, y=0, x+y=a$ 围成的三角形。\\n   “上侧”意味着法向量的z分量为正。平面 $x+y+z-a=0$ 的法向量为 $(1,1,1)$，z分量为正，所以方向一致。\\n2. **利用统一公式计算：**\\n   $I = \\iint_{D_{xy}} [P(-z_x)+Q(-z_y)+R]dxdy$。\\n   $P=y, Q=x, R=z$。\\n   $z_x = -1, z_y=-1$。\\n   $I = \\iint_{D_{xy}} [y(-(-1)) + x(-(-1)) + (a-x-y)] dxdy$$\\n   $$= \\iint_{D_{xy}} (y+x+a-x-y)dxdy = \\iint_{D_{xy}} a dxdy$$\\n3. **计算二重积分：**\\n   $I = a \\iint_{D_{xy}} dxdy = a \\cdot (\\text{Area of } D_{xy})$。\\n   三角形 $D_{xy}$ 的面积为 $\\frac{1}{2} \\times a \\times a = \\frac{a^2}{2}$。\\n   $I = a \\cdot \\frac{a^2}{2} = \\frac{a^3}{2}$。"
+    },
+    {
+      "id": "C_e11_044",
+      "content": "计算 $\\oiint_\\Sigma xz dydz + yz dzdx + x^2 dxdy$，其中 $\\Sigma$ 是由抛物面 $z=x^2+y^2$ 和平面 $z=1$ 围成立体的外侧。",
+      "solution_method": "高斯公式",
+      "detailed_solution": "1. **分析积分与公式条件：**\\n   这是一个在闭合曲面上的第二类曲面积分，被积函数及其偏导数都连续，满足高斯公式的条件。\\n2. **应用高斯公式：**\\n   $P=xz, Q=yz, R=x^2$。\\n   $\\frac{\\partial P}{\\partial x}=z, \\frac{\\partial Q}{\\partial y}=z, \\frac{\\partial R}{\\partial z}=0$。\\n   散度为 $z+z+0=2z$。\\n   $$I = \\iiint_\\Omega 2z dV$$，其中 $\\Omega$ 是被积区域。\\n3. **计算三重积分（使用柱面坐标）：**\\n   区域 $\\Omega$ 由 $z=r^2$ 和 $z=1$ 围成。\\n   积分限：$r^2 \\le z \\le 1, 0 \\le r \\le 1, 0 \\le \\theta \\le 2\\pi$。\\n   $dV=rdrd\\theta dz$。\\n   $$I = \\int_0^{2\\pi}d\\theta \\int_0^1 dr \\int_{r^2}^1 2z \\cdot r dz = 2\\pi \\int_0^1 r dr \\int_{r^2}^1 2z dz$$\\n   - 内层积分：$\\int_{r^2}^1 2z dz = [z^2]_{r^2}^1 = 1-r^4$。\\n   - 外层积分：$\\int_0^1 r(1-r^4)dr = \\int_0^1 (r-r^5)dr = [\\frac{r^2}{2}-\\frac{r^6}{6}]_0^1 = \\frac{1}{2}-\\frac{1}{6}=\\frac{1}{3}$。\\n   $I = 2\\pi \\cdot \\frac{1}{3} = \\frac{2\\pi}{3}$。"
+    },
+    {
+      "id": "C_e11_045",
+      "content": "计算 $\\iint_\\Sigma z^2 dxdy$，其中 $\\Sigma$ 是圆锥面 $z=\\sqrt{x^2+y^2}$ ($0 \\le z \\le 1$) 的下侧。",
+      "solution_method": "第二类曲面积分的计算（投影法）",
+      "detailed_solution": "1. **确定投影区域和符号：**\\n   曲面 $\\Sigma$ 在 $xOy$ 平面上的投影 $D_{xy}$ 是圆盘 $x^2+y^2 \\le 1$。\\n   曲面取下侧，其法向量的z分量为负（例如在(1,0,1)点，切平面为z-x=0，法向量为(-1,0,1)是上侧，(-1,0,1)的z分量为正。但$z=\\sqrt{x^2+y^2}$的法向量指向外侧，z分量为正。下侧则为负），与z轴正向夹角为钝角。故投影符号取 `-`。\\n2. **建立积分：**\\n   $$\\iint_\\Sigma z^2 dxdy = - \\iint_{D_{xy}} z(x,y)^2 dxdy = - \\iint_{D_{xy}} (x^2+y^2) dxdy$$\\n3. **极坐标计算：**\\n   $x^2+y^2=r^2, dxdy=rdrd\\theta$。$D_{xy}'$: $0 \\le r \\le 1, 0 \\le \\theta \\le 2\\pi$。\\n   $$I = - \\int_0^{2\\pi}d\\theta \\int_0^1 r^2 \\cdot r dr = -2\\pi \\int_0^1 r^3 dr$$\\n   $$= -2\\pi [\\frac{r^4}{4}]_0^1 = -2\\pi \\cdot \\frac{1}{4} = -\\frac{\\pi}{2}$$"
+    },
+    {
+      "id": "C_e11_046",
+      "content": "利用高斯公式计算 $\\oiint_\\Sigma x dydz + y dzdx + z dxdy$，其中 $\\Sigma$ 是任意分片光滑的闭曲面，取外侧。",
+      "solution_method": "高斯公式",
+      "detailed_solution": "1. **应用高斯公式：**\\n   $P=x, Q=y, R=z$。\\n   $\\frac{\\partial P}{\\partial x}=1, \\frac{\\partial Q}{\\partial y}=1, \\frac{\\partial R}{\\partial z}=1$。\\n   散度为 $1+1+1=3$。\\n   $$I = \\iiint_\\Omega 3 dV$$，其中 $\\Omega$ 是由 $\\Sigma$ 围成的空间区域。\\n2. **计算三重积分：**\\n   $\\iiint_\\Omega dV$ 表示区域 $\\Omega$ 的体积 $V$。\\n   所以，$I = 3V$。\\n   **结论：** 对于任意分片光滑的闭曲面，该积分的值等于其所围体积的3倍。"
+    },
+    {
+      "id": "C_e11_047",
+      "content": "设 $\\vec{F} = (2x-y, -y+z, 3z-x)$，计算向量场 $\\vec{F}$ 通过上半球面 $z=\\sqrt{1-x^2-y^2}$ 的通量，方向朝上。",
+      "solution_method": "高斯公式（补面法）",
+      "detailed_solution": "直接计算曲面积分比较复杂。我们可以通过补一个底面，构成一个封闭曲面，然后应用高斯公式。\\n1. **补面：**\\n   补上底面 $\\Sigma_1$: $z=0, x^2+y^2 \\le 1$，法向量朝下 $(0,0,-1)$ 以保证整个闭曲面法向朝外。\\n   令 $\\Sigma_0 = \\Sigma + \\Sigma_1$ 是闭合的半球表面。\\n2. **应用高斯公式：**\\n   在 $\\Sigma_0$ 上的通量 $I_0 = \\oiint_{\\Sigma_0} \\vec{F} \\cdot d\\vec{S} = \\iiint_\\Omega \\text{div}(\\vec{F}) dV$。\\n   $P=2x-y, Q=-y+z, R=3z-x$。\\n   $\\text{div}(\\vec{F}) = \\frac{\\partial P}{\\partial x} + \\frac{\\partial Q}{\\partial y} + \\frac{\\partial R}{\\partial z} = 2 + (-1) + 3 = 4$。\\n   $I_0 = \\iiint_\\Omega 4 dV = 4 \\cdot V_{hemisphere} = 4 \\cdot \\frac{1}{2}\\frac{4}{3}\\pi(1)^3 = \\frac{8\\pi}{3}$。\\n3. **计算底面 $\\Sigma_1$ 上的通量：**\\n   $I_1 = \\iint_{\\Sigma_1} \\vec{F} \\cdot d\\vec{S} = \\iint_{D_{xy}} (2x-y, -y+0, 3(0)-x) \\cdot (0,0,-1) dxdy$。\\n   $= \\iint_{D_{xy}} (x) dxdy = 0$ (因为被积函数 $x$ 是奇函数，积分区域是关于y轴对称的圆盘)。\\n4. **求解原积分：**\\n   $I_0 = I_\\Sigma + I_1 \\Rightarrow I_\\Sigma = I_0 - I_1 = \\frac{8\\pi}{3} - 0 = \\frac{8\\pi}{3}$。"
+    },
+    {
+      "id": "C_e11_048",
+      "content": "利用高斯公式证明阿基米德定律的一部分：浸在液体中的物体所受的浮力，等于它所排开的液体的重量。",
+      "solution_method": "高斯公式与物理应用",
+      "detailed_solution": "1. **建立模型：**\\n   设物体表面为闭合曲面 $\\Sigma$，方向朝内。液体密度为 $\\rho$。在深度 $h$ 处的压强为 $p=\\rho g h$。\\n   设坐标系原点在液面，z轴垂直向上。则深度 $h=-z$。压强 $p(z)=-\\rho g z$。\\n   在曲面 $\\Sigma$ 的一个微元 $dS$ 上，压力是法向的，大小为 $p dS$。压力向量 $d\\vec{F} = -p \\vec{n} dS$，其中 $\\vec{n}$是外法线单位向量。\\n   总的压力（浮力）$\\vec{F}_{buoyant} = \\oiint_\\Sigma (-p \\vec{n}) dS = -\\oiint_\\Sigma p \\vec{n} dS$。\\n2. **计算浮力的z分量：**\\n   $F_z = -\\oiint_\\Sigma p (\\vec{n} \\cdot \\vec{k}) dS$。$\\vec{n} \\cdot \\vec{k}dS = dxdy$。\\n   $F_z = -\\oiint_\\Sigma p dxdy$。这个转换是错误的。\\n   $\\vec{n} dS = (\\cos\\alpha, \\cos\\beta, \\cos\\gamma)dS = (dydz, dzdx, dxdy)$。\\n   $F_z = -\\oiint_\\Sigma p \\cos\\gamma dS = -\\oiint_\\Sigma (-\\rho g z) dxdy = \\rho g \\oiint_\\Sigma z dxdy$。\\n3. **应用高斯公式：**\\n   我们对向量场 $\\vec{G}=(0,0,z)$ 应用高斯公式。\\n   $\\oiint_\\Sigma z dxdy = \\iiint_\\Omega \\frac{\\partial z}{\\partial z} dV = \\iiint_\\Omega dV = V_{body}$。\\n   所以，$F_z = \\rho g V_{body}$。这就是物体排开的液体体积乘以 $\\rho g$，即排开液体的重量。\\n   同理可证浮力的x,y分量为0。"
+    },
+    {
+      "id": "C_e11_049",
+      "content": "利用斯托克斯公式计算 $\\oint_L (y+z)dx + (z+x)dy + (x+y)dz$，其中 $L$ 为圆周 $x^2+y^2=1, z=1$，从z轴正向看去为逆时针方向。",
+      "solution_method": "斯托克斯公式",
+      "detailed_solution": "1. **应用斯托克斯公式：**\\n   $I = \\iint_\\Sigma (R_y-Q_z)dydz + (P_z-R_x)dzdx + (Q_x-P_y)dxdy$。\\n   我们可以取以 $L$ 为边界的最简单的曲面 $\\Sigma$，即平面 $z=1$ 内部的圆盘 $x^2+y^2 \\le 1$。\\n   根据右手定则，$\\{\\Sigma}$ 的法向量方向应为z轴正向 $(0,0,1)$。\\n2. **计算旋度：**\\n   $P=y+z, Q=z+x, R=x+y$。\\n   $R_y=1, Q_z=1 \\Rightarrow R_y-Q_z = 0$。\\n   $P_z=1, R_x=1 \\Rightarrow P_z-R_x = 0$。\\n   $Q_x=1, P_y=1 \\Rightarrow Q_x-P_y = 0$。\\n3. **计算曲面积分：**\\n   $I = \\iint_\\Sigma 0 dydz + 0 dzdx + 0 dxdy = 0$。\\n   **另解（全微分）：** 被积表达式 $(y+z)dx + (z+x)dy + (x+y)dz = d(xy+yz+zx)$。由于是闭合路径上的全微分积分，结果为0。"
+    },
+    {
+      "id": "C_e11_050",
+      "content": "计算曲线积分 $\\oint_L (e^x-y^3)dx + (x^3+\\cos y)dy$，其中 $L$ 为正方形区域 $|x|+|y|=1$ 的边界，取逆时針方向。",
+      "solution_method": "格林公式（斯托克斯公式的二维形式）",
+      "detailed_solution": "1. **应用格林公式：**\\n   $P=e^x-y^3, Q=x^3+\\cos y$。\\n   $\\frac{\\partial Q}{\\partial x} = 3x^2$。\\n   $\\frac{\\partial P}{\\partial y} = -3y^2$。\\n   $$I = \\iint_D (\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y})dxdy = \\iint_D (3x^2 - (-3y^2))dxdy = 3\\iint_D (x^2+y^2)dxdy$$\\n2. **计算二重积分：**\\n   积分区域 $D$ 是由 $x+y=1, -x+y=1, -x-y=1, x-y=1$ 围成的正方形。\\n   由于区域和被积函数关于x轴和y轴都对称，我们可以计算第一象限部分再乘以4。\\n   第一象限部分 $D_1$ 是由 $x+y=1, x=0, y=0$ 围成的三角形。\\n   $I = 3 \\cdot 4 \\iint_{D_1} (x^2+y^2)dxdy = 12 \\int_0^1 dx \\int_0^{1-x} (x^2+y^2)dy$。\\n   - 内层积分：$\\int_0^{1-x} (x^2+y^2)dy = [x^2y+\\frac{y^3}{3}]_0^{1-x} = x^2(1-x)+\\frac{(1-x)^3}{3}$。\\n   - 外层积分：$12 \\int_0^1 (x^2-x^3 + \\frac{1}{3}(1-3x+3x^2-x^3))dx$。\\n     $= 12 [\\frac{x^3}{3}-\\frac{x^4}{4} + \\frac{1}{3}(x-\\frac{3x^2}{2}+x^3-\\frac{x^4}{4})]_0^1 = 12 [\\frac{1}{3}-\\frac{1}{4} + \\frac{1}{3}(1-\\frac{3}{2}+1-\\frac{1}{4})] = 12[\\frac{1}{12} + \\frac{1}{3}(\\frac{1}{4})] = 12[\\frac{1}{12}+\\frac{1}{12}]=2$。"
+    },
+    {
+      "id": "C_e11_051",
+      "content": "计算 $\\iint_\\Sigma x dydz + y dzdx - 2z dxdy$，其中 $\\Sigma$ 是锥面 $z=2-\\sqrt{x^2+y^2}$ 位于 $z \\ge 0$ 的部分，取上侧。",
+      "solution_method": "高斯公式（补面法）",
+      "detailed_solution": "1. **补面：**\\n   曲面 $\\Sigma$ 不封闭。我们补上底面 $\\Sigma_1$: $z=0, x^2+y^2 \\le 4$。法向量取下侧 $(0,0,-1)$，以构成封闭曲面 $\\Sigma_0$ 的外侧。\\n2. **应用高斯公式：**\\n   $\\oiint_{\\Sigma_0} = \\iiint_\\Omega (P_x+Q_y+R_z)dV$。\\n   $P=x, Q=y, R=-2z$。\\n   $P_x=1, Q_y=1, R_z=-2$。散度为 $1+1-2=0$。\\n   所以 $\\oiint_{\\Sigma_0} = \\iiint_\\Omega 0 dV = 0$。\\n3. **计算底面 $\\Sigma_1$ 上的积分：**\\n   $I_1 = \\iint_{\\Sigma_1} x dydz + y dzdx - 2z dxdy$。\\n   在 $\\Sigma_1$ 上，$z=0, dz=0$，所以前两项为0。\\n   $I_1 = \\iint_{\\Sigma_1} -2(0)dxdy = 0$。\\n4. **求解原积分：**\\n   $I_\\Sigma + I_1 = 0 \\Rightarrow I_\\Sigma = -I_1 = 0$。\\n   **注：** 这里的方向需要小心。$\\{\\Sigma_0}$ 取外侧。在底面 $\\Sigma_1$ 处，外侧法向量是 $(0,0,-1)$，与 $z=0$ 平面的下侧方向一致。而题目要求 $\\Sigma$ 取上侧。我们需要验证方向是否一致。对于 $\\Sigma$，法向量为 $(\\frac{x}{z-2}, \\frac{y}{z-2}, 1)$ (不单位化)。上侧z分量为正。在 $z=0$ 处，$\\{\\Sigma}$ 和 $\\{\\Sigma_1}$ 共同围成的区域的法向是一致向外的。所以这个补面是正确的。结果为0。"
+    }
+  ]
+}

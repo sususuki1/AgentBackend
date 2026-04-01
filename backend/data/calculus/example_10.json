@@ -1,0 +1,256 @@
+{
+  "examples": [
+    {
+      "id": "C_e10_001",
+      "content": "利用二重积分的定义，计算 $\\iint_D c d\\sigma$，其中 $D = \\{(x,y) | a \\le x \\le b, c \\le y \\le d\\}$ 是一个矩形区域。",
+      "solution_method": "二重积分定义法",
+      "detailed_solution": "1. **区域分割与求和：** 将矩形区域 $D$ 分割成 $n$ 个小矩形区域 $\\Delta \\sigma_i$，其面积为 $\\Delta A_i$。在每个小区域上任取一点 $(\\xi_i, \\eta_i)$，构造黎曼和：\\n   $$S_n = \\sum_{i=1}^{n} f(\\xi_i, \\eta_i) \\Delta A_i$$\\n   由于被积函数 $f(x,y)=c$ 是一个常数，所以 $f(\\xi_i, \\eta_i) = c$。\\n   $$S_n = \\sum_{i=1}^{n} c \\Delta A_i = c \\sum_{i=1}^{n} \\Delta A_i$$\\n2. **求极限：** 所有小区域面积之和等于总区域的面积 $A$。\\n   $A = (b-a)(d-c)$。\\n   所以，$S_n = cA = c(b-a)(d-c)$。\\n   这个和式的值是一个与分割方式无关的常数。因此，当所有小区域直径趋于0时，其极限就是它本身。\\n   $$\\iint_D c d\\sigma = \\lim_{\\lambda \\to 0} S_n = c(b-a)(d-c)$$"
+    },
+    {
+      "id": "C_e10_002",
+      "content": "将极限 $\\lim_{n \\to \\infty} \\sum_{i=1}^{n} \\sum_{j=1}^{n} \\frac{1}{n^2} \\sin(\\frac{i+j}{n})$ 转化为二重积分。",
+      "solution_method": "黎曼和转化为二重积分",
+      "detailed_solution": "1. **识别积分区域和面积微元：**\\n   和式是关于 $i$ 和 $j$ 的双重求和，其中 $i,j$ 都从 1 到 $n$。这表明积分区域是一个正方形。\\n   因子 $\\frac{1}{n^2}$ 可以写成 $\\frac{1}{n} \\cdot \\frac{1}{n}$，这对应于将一个单位正方形在x和y方向上各分成n等份，得到的小正方形面积微元 $dxdy$ 或 $d\\sigma$。\\n   所以，积分区域是 $D = \\{(x,y) | 0 \\le x \\le 1, 0 \\le y \\le 1\\}$。\\n2. **识别被积函数：**\\n   令 $x_i = \\frac{i}{n}$，$y_j = \\frac{j}{n}$。则和式中的项为 $\\sin(x_i+y_j)$。\\n   所以被积函数为 $f(x,y) = \\sin(x+y)$。\\n3. **写出二重积分：**\\n   极限可以表示为在单位正方形区域 $D$ 上的二重积分：\\n   $$\\iint_D \\sin(x+y) d\\sigma = \\int_0^1 \\int_0^1 \\sin(x+y) dxdy$$"
+    },
+    {
+      "id": "C_e10_003",
+      "content": "估算二重积分 $\\iint_D (x+2y) dA$ 的值，其中 $D$ 是由点 $(0,0), (2,0), (2,1), (0,1)$ 构成的矩形，将区域分成四个相等的小矩形，并取每个小矩形的中心点作为计算点。",
+      "solution_method": "利用黎曼和近似计算二重积分",
+      "detailed_solution": "1. **分割区域：** 矩形区域 $D=[0,2] \\times [0,1]$ 被分成四个相等的小矩形。\\n   分割线为 $x=1$ 和 $y=0.5$。\\n   四个小矩形为：\\n   $D_1 = [0,1] \\times [0, 0.5]$\\n   $D_2 = [1,2] \\times [0, 0.5]$\\n   $D_3 = [0,1] \\times [0.5, 1]$\\n   $D_4 = [1,2] \\times [0.5, 1]$\\n   每个小矩形的面积 $\\Delta A_i = 1 \\times 0.5 = 0.5$。\\n2. **选取中心点并计算函数值：**\\n   $D_1$ 的中心点 $(\\xi_1, \\eta_1) = (0.5, 0.25)$。$f(0.5, 0.25) = 0.5 + 2(0.25) = 1$。\\n   $D_2$ 的中心点 $(\\xi_2, \\eta_2) = (1.5, 0.25)$。$f(1.5, 0.25) = 1.5 + 2(0.25) = 2$。\\n   $D_3$ 的中心点 $(\\xi_3, \\eta_3) = (0.5, 0.75)$。$f(0.5, 0.75) = 0.5 + 2(0.75) = 2$。\\n   $D_4$ 的中心点 $(\\xi_4, \\eta_4) = (1.5, 0.75)$。$f(1.5, 0.75) = 1.5 + 2(0.75) = 3$。\\n3. **计算黎曼和：**\\n   $\\iint_D (x+2y) dA \\approx \\sum_{i=1}^{4} f(\\xi_i, \\eta_i) \\Delta A_i$\\n   $= (1 + 2 + 2 + 3) \\times 0.5 = 8 \\times 0.5 = 4$。\\n   所以，积分的近似值为4。 (精确值为 $\\int_0^2\\int_0^1 (x+2y)dydx = \\int_0^2 [xy+y^2]_0^1 dx = \\int_0^2 (x+1)dx = [x^2/2+x]_0^2 = 2+2=4$)"
+    },
+    {
+      "id": "C_e10_004",
+      "content": "利用二重积分的几何意义计算 $\\iint_D \\sqrt{R^2-x^2-y^2} d\\sigma$，其中 $D$ 是圆域 $x^2+y^2 \\le R^2$。",
+      "solution_method": "二重积分的几何意义",
+      "detailed_solution": "1. **识别曲面：** 被积函数为 $z = f(x,y) = \\sqrt{R^2-x^2-y^2}$。\\n   两边平方得 $z^2 = R^2-x^2-y^2$，即 $x^2+y^2+z^2=R^2$。\\n   由于 $z \\ge 0$，所以该曲面是以原点为球心、半径为R的上半球面。\\n2. **识别积分区域：** 积分区域 $D$ 是 $xOy$ 平面上以原点为中心、半径为R的圆盘。\\n3. **确定几何体：**\\n   根据二重积分的几何意义，该积分值等于以区域 $D$ 为底，曲面 $z=\\sqrt{R^2-x^2-y^2}$ 为顶的曲顶柱体的体积。\\n   这个几何体正是一个半径为R的半球体。\\n4. **计算体积：**\\n   球体的体积公式为 $V_{sphere} = \\frac{4}{3}\\pi R^3$。\\n   半球体的体积为 $V_{hemisphere} = \\frac{1}{2}V_{sphere} = \\frac{2}{3}\\pi R^3$。\\n   所以，$\\iint_D \\sqrt{R^2-x^2-y^2} d\\sigma = \\frac{2}{3}\\pi R^3$。"
+    },
+    {
+      "id": "C_e10_005",
+      "content": "利用二重积分的几何意义计算 $\\iint_D (2-x-y) d\\sigma$，其中 $D=\\{(x,y) | 0 \\le x \\le 1, 0 \\le y \\le 1\\}$。",
+      "solution_method": "二重积分的几何意义",
+      "detailed_solution": "1. **识别曲面和区域：** 曲面为平面 $z=2-x-y$，区域 $D$ 为 $xOy$ 平面上的单位正方形。\\n   在区域 $D$ 上，$x \\ge 0, y \\ge 0$，所以 $z=2-x-y$ 的最大值为 $z(0,0)=2$，最小值为 $z(1,1)=0$。因此 $z \\ge 0$。\\n2. **确定几何体：** 该积分表示以单位正方形 $D$ 为底，以平面 $z=2-x-y$ 为顶的曲顶柱体（实际上是平顶柱体）的体积。\\n   这个几何体是一个棱柱体，其底面是单位正方形，四个顶点的z坐标分别为：\\n   $z(0,0)=2$\\n   $z(1,0)=1$\\n   $z(0,1)=1$\\n   $z(1,1)=0$\\n   这个棱柱体可以看作是一个底为 $D$、高为1的长方体，上面再加一个四棱锥（已被切掉）。\\n3. **计算体积：** 我们可以将这个立体看作是一个大的四棱锥被截去三个小的四棱锥。这个方法比较复杂。\\n   最简单的方法是直接计算积分：\\n   $$\\int_0^1 \\int_0^1 (2-x-y) dy dx = \\int_0^1 [2y-xy-\\frac{y^2}{2}]_0^1 dx$$ \\n   $$= \\int_0^1 (2-x-\\frac{1}{2}) dx = \\int_0^1 (\\frac{3}{2}-x) dx$$ \\n   $$= [\\frac{3}{2}x - \\frac{x^2}{2}]_0^1 = \\frac{3}{2}-\\frac{1}{2} = 1$$\\n   所以，该几何体的体积为1。"
+    },
+    {
+      "id": "C_e10_006",
+      "content": "求 $\\iint_D 1 d\\sigma$ 的值，其中 $D$ 是由 $y=x^2$ 和 $y=x$ 所围成的区域。",
+      "solution_method": "二重积分的几何意义",
+      "detailed_solution": "根据二重积分的几何意义，当被积函数 $f(x,y)=1$ 时，二重积分 $\\iint_D 1 d\\sigma$ 在数值上等于积分区域 $D$ 的面积。\\n1. **求交点：** $x^2=x \\Rightarrow x(x-1)=0$，交点为 $x=0, x=1$。\\n2. **确定上下界：** 在 $[0,1]$ 区间内，$y=x$ 在 $y=x^2$ 上方。\\n3. **计算面积：**\\n   $$A = \\int_0^1 (x - x^2) dx$$\\n   $$= \\left[ \\frac{1}{2}x^2 - \\frac{1}{3}x^3 \\right]_0^1$$\\n   $$= (\\frac{1}{2} - \\frac{1}{3}) - 0 = \\frac{1}{6}$$\\n   所以，$\\iint_D 1 d\\sigma = \\frac{1}{6}$。"
+    },
+    {
+      "id": "C_e10_007",
+      "content": "计算二重积分 $\\iint_D (x^3 + y \\sin x + 2) d\\sigma$，其中 $D$ 是圆域 $x^2+y^2 \\le 4$。",
+      "solution_method": "二重积分的性质（对称性）",
+      "detailed_solution": "1. **利用线性性质拆分积分：**\\n   $$I = \\iint_D x^3 d\\sigma + \\iint_D y \\sin x d\\sigma + \\iint_D 2 d\\sigma$$\\n2. **利用对称性分析：**\\n   积分区域 $D$ 是一个关于原点、x轴、y轴都对称的圆域。\\n   - 对于 $\\iint_D x^3 d\\sigma$：被积函数 $f(x,y)=x^3$ 关于 $y$ 轴是奇函数，即 $f(-x,y)=-f(x,y)$。由于积分区域关于 $y$ 轴对称，所以该积分为0。\\n   - 对于 $\\iint_D y \\sin x d\\sigma$：被积函数 $g(x,y)=y \\sin x$ 关于 $x$ 轴是奇函数，即 $g(x,-y)=-g(x,y)$。由于积分区域关于 $x$ 轴对称，所以该积分为0。\\n3. **计算剩余的积分：**\\n   $$\\iint_D 2 d\\sigma = 2 \\iint_D 1 d\\sigma$$\\n   $\\iint_D 1 d\\sigma$ 表示区域 $D$ 的面积。区域 $D$ 是半径为2的圆，其面积 $A = \\pi (2^2) = 4\\pi$。\\n   所以，$\\iint_D 2 d\\sigma = 2 \\times 4\\pi = 8\\pi$。\\n4. **合并结果：**\\n   $I = 0 + 0 + 8\\pi = 8\\pi$。"
+    },
+    {
+      "id": "C_e10_008",
+      "content": "不计算积分，比较 $I_1 = \\iint_D (x+y)^2 d\\sigma$ 与 $I_2 = \\iint_D (x^2+y^2) d\\sigma$ 的大小，其中 $D=\\{(x,y)|0 \\le x \\le 1, 0 \\le y \\le 1\\}$。",
+      "solution_method": "二重积分的比较性质",
+      "detailed_solution": "1. **比较被积函数：**\\n   我们需要在区域 $D$ 上比较 $f_1(x,y)=(x+y)^2$ 和 $f_2(x,y)=x^2+y^2$ 的大小。\\n   $(x+y)^2 = x^2+2xy+y^2$。\\n   $(x+y)^2 - (x^2+y^2) = 2xy$。\\n2. **分析差值的符号：**\\n   在积分区域 $D=\\{(x,y)|0 \\le x \\le 1, 0 \\le y \\le 1\\}$ 内，我们有 $x \\ge 0$ 和 $y \\ge 0$。\\n   因此，$2xy \\ge 0$。\\n   这意味着在区域 $D$ 上，$(x+y)^2 \\ge x^2+y^2$ 恒成立。\\n3. **应用比较性质：**\\n   根据二重积分的比较性质，若在 $D$ 上 $f_1(x,y) \\ge f_2(x,y)$，则 $\\iint_D f_1(x,y)d\\sigma \\ge \\iint_D f_2(x,y)d\\sigma$。\\n   因此，$I_1 \\ge I_2$。"
+    },
+    {
+      "id": "C_e10_009",
+      "content": "设 $D$ 是由 $y=x, y=0, x=1$ 围成的三角形区域，估算积分 $I = \\iint_D \\frac{1}{10+\\sin(x+y)} d\\sigma$ 的范围。",
+      "solution_method": "二重积分的估值定理",
+      "detailed_solution": "1. **求被积函数的最值：**\\n   令 $f(x,y) = \\frac{1}{10+\\sin(x+y)}$。\\n   我们知道 $-1 \\le \\sin(x+y) \\le 1$。\\n   所以，$10-1 \\le 10+\\sin(x+y) \\le 10+1$，即 $9 \\le 10+\\sin(x+y) \\le 11$。\\n   取倒数，不等号方向改变：\\n   $\\frac{1}{11} \\le \\frac{1}{10+\\sin(x+y)} \\le \\frac{1}{9}$。\\n   所以，函数 $f(x,y)$ 在整个平面上的最小值 $m=\\frac{1}{11}$，最大值 $M=\\frac{1}{9}$。\\n2. **求积分区域的面积A：**\\n   区域 $D$ 是一个直角三角形，其顶点为 $(0,0), (1,0), (1,1)$。\\n   面积 $A = \\frac{1}{2} \\times \\text{底} \\times \\text{高} = \\frac{1}{2} \\times 1 \\times 1 = \\frac{1}{2}$。\\n3. **应用估值定理：**\\n   根据估值定理 $mA \\le I \\le MA$：\\n   $$\\frac{1}{11} \\cdot \\frac{1}{2} \\le I \\le \\frac{1}{9} \\cdot \\frac{1}{2}$$\\n   $$\\frac{1}{22} \\le I \\le \\frac{1}{18}$$\\n   所以，该积分的值在 $\\frac{1}{22}$ 和 $\\frac{1}{18}$ 之间。"
+    },
+    {
+      "id": "C_e10_010",
+      "content": "求函数 $f(x,y) = x+y+1$ 在圆域 $D: x^2+y^2 \\le 1$ 上的平均值。",
+      "solution_method": "二重积分中值定理的应用（求平均值）",
+      "detailed_solution": "1. **确定平均值公式：**\\n   函数在区域 $D$ 上的平均值为 $\\bar{f} = \\frac{1}{A} \\iint_D f(x,y) d\\sigma$，其中 $A$ 是区域 $D$ 的面积。\\n2. **计算区域面积A：**\\n   区域 $D$ 是半径为1的圆，所以面积 $A = \\pi (1^2) = \\pi$。\\n3. **计算二重积分：**\\n   $\\iint_D (x+y+1) d\\sigma = \\iint_D x d\\sigma + \\iint_D y d\\sigma + \\iint_D 1 d\\sigma$。\\n   - $\\iint_D x d\\sigma = 0$ (因为被积函数 $x$ 是奇函数关于y轴，区域D关于y轴对称)。\\n   - $\\iint_D y d\\sigma = 0$ (因为被积函数 $y$ 是奇函数关于x轴，区域D关于x轴对称)。\\n   - $\\iint_D 1 d\\sigma = A = \\pi$。\\n   所以，$\\iint_D (x+y+1) d\\sigma = \\pi$。\\n4. **计算平均值：**\\n   $$\\bar{f} = \\frac{1}{\\pi} \\cdot \\pi = 1$$\\n   所以，函数在该圆域上的平均值为1。"
+    },
+    {
+      "id": "C_e10_011",
+      "content": "设 $f(x,y)$ 在 $D: x^2+y^2 \\le 1$ 上连续，且 $f(0,0)=1$。求极限 $\\lim_{R \\to 0^+} \\frac{1}{\\pi R^2} \\iint_{D_R} f(x,y)d\\sigma$，其中 $D_R$ 是 $x^2+y^2 \\le R^2$。",
+      "solution_method": "二重积分中值定理",
+      "detailed_solution": "1. **分析表达式：**\\n   表达式 $\\frac{1}{\\pi R^2} \\iint_{D_R} f(x,y)d\\sigma$ 正是函数 $f(x,y)$ 在圆域 $D_R$ 上的平均值，因为 $D_R$ 的面积是 $\\pi R^2$。\\n2. **应用中值定理：**\\n   根据二重积分中值定理，在区域 $D_R$ 内必定存在一点 $(\\xi_R, \\eta_R)$，使得：\\n   $$\\iint_{D_R} f(x,y)d\\sigma = f(\\xi_R, \\eta_R) \\cdot (\\text{Area of } D_R) = f(\\xi_R, \\eta_R) \\cdot \\pi R^2$$\\n   所以，\\n   $$\\frac{1}{\\pi R^2} \\iint_{D_R} f(x,y)d\\sigma = f(\\xi_R, \\eta_R)$$\\n3. **求极限：**\\n   原极限变为 $\\lim_{R \\to 0^+} f(\\xi_R, \\eta_R)$。\\n   由于点 $(\\xi_R, \\eta_R)$ 在圆域 $D_R$ 内，即 $\\xi_R^2+\\eta_R^2 \\le R^2$。\\n   当 $R \\to 0^+$ 时，$\\sqrt{\\xi_R^2+\\eta_R^2} \\le R \\to 0$，这意味着点 $(\\xi_R, \\eta_R) \\to (0,0)$。\\n   因为函数 $f(x,y)$ 在 $D$ 上连续，所以它在 $(0,0)$ 点也连续。\\n   因此，$\\lim_{R \\to 0^+} f(\\xi_R, \\eta_R) = f(0,0)$。\\n   题目已知 $f(0,0)=1$。\\n   所以，原极限的值为 1。"
+    },
+    {
+      "id": "C_e10_012",
+      "content": "证明：若 $f(x,y)$ 在有界闭区域 $D$ 上连续且 $f(x,y)>0$，则 $\\iint_D f(x,y)d\\sigma > 0$。",
+      "solution_method": "二重积分中值定理与连续函数性质",
+      "detailed_solution": "1. **利用连续函数在闭区域上的性质：**\\n   因为函数 $f(x,y)$ 在有界闭区域 $D$ 上连续，且恒大于0，所以它在 $D$ 上必有最小值 $m$。\\n   由于 $f(x,y)>0$ 对所有 $(x,y) \\in D$ 成立，所以这个最小值 $m$ 也必定大于0，即 $m>0$。\\n2. **应用二重积分中值定理：**\\n   根据二重积分中值定理，存在一点 $(\\xi, \\eta) \\in D$，使得：\\n   $$\\iint_D f(x,y)d\\sigma = f(\\xi, \\eta) \\cdot A$$\\n   其中 $A$ 是区域 $D$ 的面积。\\n3. **分析结果的符号：**\\n   - $f(\\xi, \\eta)$ 是函数在 $D$ 内某一点的值。因为 $f(x,y)$ 在 $D$ 上的最小值为 $m>0$，所以 $f(\\xi, \\eta) \\ge m > 0$。\\n   - 区域 $D$ 的面积 $A$ 显然大于0 (除非 $D$ 是一个点或一条线，这种退化情况通常不考虑)。\\n   - 因此，它们的乘积 $f(\\xi, \\eta) \\cdot A$ 必然大于0。\\n   所以，$\\iint_D f(x,y)d\\sigma > 0$。证明完毕。"
+    },
+    {
+      "id": "C_e10_013",
+      "content": "计算二重积分 $\\iint_D (x^2+y)d\\sigma$，其中 $D$ 是由 $y=x^2$ 和 $y^2=x$ 所围成的区域。",
+      "solution_method": "直角坐标系下二重积分的计算",
+      "detailed_solution": "1. **画出积分区域并求交点：**\\n   $y=x^2$ (开口向上的抛物线)，$x=y^2$ (开口向右的抛物线)。\\n   联立方程组：将 $y=x^2$ 代入 $x=y^2$ 得 $x=(x^2)^2 \\Rightarrow x^4-x=0 \\Rightarrow x(x^3-1)=0$。\\n   解得 $x=0, x=1$。交点为 $(0,0)$ 和 $(1,1)$。\\n2. **确定积分次序和积分限：**\\n   在区域 $D$ 内，对于 $x \\in [0,1]$，有 $x^2 \\le \\sqrt{x}$。\\n   我们将 $D$ 看作X型区域：\\n   $D = \\{(x,y) | 0 \\le x \\le 1, x^2 \\le y \\le \\sqrt{x}\\}$。\\n3. **建立累次积分：**\\n   $$\\iint_D (x^2+y)d\\sigma = \\int_0^1 dx \\int_{x^2}^{\\sqrt{x}} (x^2+y)dy$$\\n4. **计算积分：**\\n   先对 $y$ 积分：\\n   $$\\int_{x^2}^{\\sqrt{x}} (x^2+y)dy = \\left[ x^2y + \\frac{1}{2}y^2 \\right]_{x^2}^{\\sqrt{x}}$$\\n   $$= (x^2\\sqrt{x} + \\frac{1}{2}(\\sqrt{x})^2) - (x^2(x^2) + \\frac{1}{2}(x^2)^2) = x^{5/2} + \\frac{1}{2}x - x^4 - \\frac{1}{2}x^4 = x^{5/2} + \\frac{1}{2}x - \\frac{3}{2}x^4$$\\n   再对 $x$ 积分：\\n   $$\\int_0^1 (x^{5/2} + \\frac{1}{2}x - \\frac{3}{2}x^4) dx = \\left[ \\frac{2}{7}x^{7/2} + \\frac{1}{4}x^2 - \\frac{3}{10}x^5 \\right]_0^1$$\\n   $$= (\\frac{2}{7} + \\frac{1}{4} - \\frac{3}{10}) - 0 = \\frac{40+35-42}{140} = \\frac{33}{140}$$\\n   所以，积分值为 $\\frac{33}{140}$。"
+    },
+    {
+      "id": "C_e10_014",
+      "content": "交换累次积分的积分次序：$\\int_0^1 dx \\int_{x^2}^x f(x,y)dy$。",
+      "solution_method": "交换二重积分的积分次序",
+      "detailed_solution": "1. **根据积分限画出积分区域D：**\\n   外层积分限是 $0 \\le x \\le 1$。\\n   内层积分限是 $x^2 \\le y \\le x$。\\n   区域 $D$ 是由直线 $y=x$ (上界) 和抛物线 $y=x^2$ (下界) 在 $x \\in [0,1]$ 之间围成的区域。\\n2. **重新描述区域（看作Y型区域）：**\\n   为了交换积分次序，我们需要先对 $x$ 积分，再对 $y$ 积分。\\n   首先确定 $y$ 的范围。从图中可以看出，$y$ 的变化范围是 $[0,1]$。\\n   然后，对于固定的 $y$，确定 $x$ 的范围。区域的左边界是直线 $x=y$，右边界是抛物线 $x=\\sqrt{y}$。\\n   所以，区域可以描述为 $D = \\{(x,y) | 0 \\le y \\le 1, y \\le x \\le \\sqrt{y}\\}$。\\n3. **写出新的累次积分：**\\n   $$\\int_0^1 dy \\int_y^{\\sqrt{y}} f(x,y)dx$$"
+    },
+    {
+      "id": "C_e10_015",
+      "content": "计算二重积分 $\\int_0^2 dx \\int_{x/2}^1 e^{y^2} dy$。",
+      "solution_method": "通过交换积分次序计算二重积分",
+      "detailed_solution": "被积函数 $e^{y^2}$ 的原函数不是初等函数，无法直接计算内层积分。因此，我们必须尝试交换积分次序。\\n1. **画出积分区域D：**\\n   外层积分限：$0 \\le x \\le 2$。\\n   内层积分限：$x/2 \\le y \\le 1$。\\n   区域 $D$ 由直线 $y=x/2$ (下界)，$y=1$ (上界)，$x=0$ (左界) 围成。这是一个三角形区域，顶点为 $(0,0), (2,1), (0,1)$。\\n2. **重新描述区域（看作Y型区域）：**\\n   $y$ 的范围是 $[0,1]$。\\n   对于固定的 $y$，左边界是 $x=0$，右边界是 $y=x/2 \\Rightarrow x=2y$。\\n   所以，区域可以描述为 $D = \\{(x,y) | 0 \\le y \\le 1, 0 \\le x \\le 2y\\}$。\\n3. **建立并计算新的累次积分：**\\n   $$I = \\int_0^1 dy \\int_0^{2y} e^{y^2} dx$$\\n   先对 $x$ 积分 (将 $e^{y^2}$ 视为常数)：\\n   $$\\int_0^{2y} e^{y^2} dx = e^{y^2} [x]_0^{2y} = e^{y^2}(2y-0) = 2ye^{y^2}$$\\n   再对 $y$ 积分：\\n   $$I = \\int_0^1 2ye^{y^2} dy$$\\n   使用换元法，令 $u=y^2, du=2ydy$。\\n   当 $y=0, u=0$；当 $y=1, u=1$。\\n   $$I = \\int_0^1 e^u du = [e^u]_0^1 = e^1 - e^0 = e-1$$\\n   所以，积分值为 $e-1$。"
+    },
+    {
+      "id": "C_e10_016",
+      "content": "计算二重积分 $\\iint_D e^{-(x^2+y^2)} d\\sigma$，其中 $D$ 是由圆 $x^2+y^2=R^2$ 所围成的闭区域。",
+      "solution_method": "极坐标系下二重积分的计算",
+      "detailed_solution": "1. **分析积分：**\\n   积分区域 $D$ 是一个圆域，被积函数含有 $x^2+y^2$ 项，非常适合使用极坐标。\\n2. **进行极坐标变换：**\\n   $x = r\\cos\\theta, y=r\\sin\\theta$。\\n   $x^2+y^2=r^2$。\\n   面积微元 $d\\sigma = rdrd\\theta$。\\n   积分区域 $D$ 在极坐标下表示为 $D' = \\{(r,\\theta) | 0 \\le r \\le R, 0 \\le \\theta \\le 2\\pi\\}$。\\n3. **建立并计算新的累次积分：**\\n   $$\\iint_D e^{-(x^2+y^2)} d\\sigma = \\iint_{D'} e^{-r^2} rdrd\\theta$$\\n   $$= \\int_0^{2\\pi} d\\theta \\int_0^R e^{-r^2} rdr$$\\n   先对 $r$ 积分（使用换元法，令 $u=-r^2, du=-2rdr$）：\\n   $$\\int_0^R e^{-r^2} rdr = \\int_0^{-R^2} e^u (-\\frac{du}{2}) = -\\frac{1}{2}[e^u]_0^{-R^2} = -\\frac{1}{2}(e^{-R^2}-1) = \\frac{1}{2}(1-e^{-R^2})$$\\n   再对 $\\theta$ 积分：\\n   $$I = \\int_0^{2\\pi} \\frac{1}{2}(1-e^{-R^2}) d\\theta = \\frac{1}{2}(1-e^{-R^2}) [\\theta]_0^{2\\pi} = \\frac{1}{2}(1-e^{-R^2})(2\\pi) = \\pi(1-e^{-R^2})$$"
+    },
+    {
+      "id": "C_e10_017",
+      "content": "计算二重积分 $\\iint_D \\frac{1}{1+x^2+y^2} d\\sigma$，其中 $D$ 是由 $x^2+y^2=1$ 和坐标轴在第一象限围成的区域。",
+      "solution_method": "极坐标系下二重积分的计算",
+      "detailed_solution": "1. **分析积分：**\\n   积分区域是四分之一圆盘，被积函数含有 $x^2+y^2$ 项，适合使用极坐标。\\n2. **进行极坐标变换：**\\n   $x = r\\cos\\theta, y=r\\sin\\theta$。\\n   $x^2+y^2=r^2$。\\n   $d\\sigma = rdrd\\theta$。\\n   积分区域 $D$ 在极坐标下表示为 $D' = \\{(r,\\theta) | 0 \\le r \\le 1, 0 \\le \\theta \\le \\pi/2\\}$。\\n3. **建立并计算新的累次积分：**\\n   $$\\iint_D \\frac{1}{1+x^2+y^2} d\\sigma = \\iint_{D'} \\frac{1}{1+r^2} rdrd\\theta$$\\n   $$= \\int_0^{\\pi/2} d\\theta \\int_0^1 \\frac{r}{1+r^2} dr$$\\n   先对 $r$ 积分（令 $u=1+r^2, du=2rdr$）：\\n   $$\\int_0^1 \\frac{r}{1+r^2} dr = \\frac{1}{2}\\int_1^2 \\frac{1}{u} du = \\frac{1}{2}[\\ln u]_1^2 = \\frac{1}{2}(\\ln 2 - \\ln 1) = \\frac{1}{2}\\ln 2$$\\n   再对 $\\theta$ 积分：\\n   $$I = \\int_0^{\\pi/2} \\frac{1}{2}\\ln 2 d\\theta = \\frac{1}{2}\\ln 2 [\\theta]_0^{\\pi/2} = \\frac{1}{2}\\ln 2 \\cdot \\frac{\\pi}{2} = \\frac{\\pi}{4}\\ln 2$$"
+    },
+    {
+      "id": "C_e10_018",
+      "content": "计算高斯积分 $I = \\int_{-\\infty}^{+\\infty} e^{-x^2} dx$。",
+      "solution_method": "利用二重积分（极坐标）计算反常积分",
+      "detailed_solution": "直接计算这个积分的原函数不是初等函数。我们通过计算 $I^2$ 来求解。\\n1. **构造二重积分：**\\n   $$I^2 = \\left(\\int_{-\\infty}^{+\\infty} e^{-x^2} dx\\right) \\left(\\int_{-\\infty}^{+\\infty} e^{-y^2} dy\\right) = \\int_{-\\infty}^{+\\infty} \\int_{-\\infty}^{+\\infty} e^{-x^2} e^{-y^2} dxdy$$\\n   $$= \\iint_{\\mathbb{R}^2} e^{-(x^2+y^2)} dxdy$$\\n   这个二重积分的积分区域是整个 $xOy$ 平面。\\n2. **使用极坐标变换：**\\n   $x^2+y^2=r^2$, $dxdy = rdrd\\theta$。\\n   积分区域 $\\mathbb{R}^2$ 在极坐标下是 $D' = \\{(r,\\theta) | 0 \\le r < \\infty, 0 \\le \\theta \\le 2\\pi\\}$。\\n   $$I^2 = \\int_0^{2\\pi} d\\theta \\int_0^{+\\infty} e^{-r^2} rdr$$\\n3. **计算反常积分：**\\n   内层积分是一个反常积分：\\n   $$\\int_0^{+\\infty} e^{-r^2} rdr = \\lim_{R \\to \\infty} \\int_0^R e^{-r^2} rdr = \\lim_{R \\to \\infty} [-\\frac{1}{2}e^{-r^2}]_0^R$$ \\n   $$= \\lim_{R \\to \\infty} -\\frac{1}{2}(e^{-R^2}-1) = \\frac{1}{2}$$\\n   外层积分：\\n   $$I^2 = \\int_0^{2\\pi} \\frac{1}{2} d\\theta = \\frac{1}{2} [\\theta]_0^{2\\pi} = \\frac{1}{2}(2\\pi) = \\pi$$\\n4. **求解 I：**\\n   $I^2 = \\pi$。因为被积函数 $e^{-x^2} > 0$，所以积分值 $I$ 必定为正。\\n   因此，$I = \\sqrt{\\pi}$。"
+    },
+    {
+      "id": "C_e10_019",
+      "content": "设 $f(x,y,z)=c$ 是常数，利用三重积分的定义计算 $\\iiint_\\Omega c dV$，其中 $\\Omega$ 是一个体积为 $V$ 的空间区域。",
+      "solution_method": "三重积分定义法",
+      "detailed_solution": "1. **区域分割与求和：** 将空间区域 $\\Omega$ 分割成 $n$ 个小区域 $\\Delta V_i$，其体积为 $\\Delta v_i$。在每个小区域上任取一点 $(\\xi_i, \\eta_i, \\zeta_i)$，构造黎曼和：\\n   $$S_n = \\sum_{i=1}^{n} f(\\xi_i, \\eta_i, \\zeta_i) \\Delta v_i$$\\n   由于被积函数 $f(x,y,z)=c$ 是一个常数，所以 $f(\\xi_i, \\eta_i, \\zeta_i) = c$。\\n   $$S_n = \\sum_{i=1}^{n} c \\Delta v_i = c \\sum_{i=1}^{n} \\Delta v_i$$\\n2. **求极限：** 所有小区域体积之和等于总区域的体积 $V$。\\n   所以，$S_n = cV$。\\n   这个和式的值是一个与分割方式无关的常数。因此，当所有小区域直径趋于0时，其极限就是它本身。\\n   $$\\iiint_\\Omega c dV = \\lim_{\\lambda \\to 0} S_n = cV$$"
+    },
+    {
+      "id": "C_e10_020",
+      "content": "若 $\\Omega$ 为单位正方体 $[0,1]\\times[0,1]\\times[0,1]$，则 $\\iiint_\\Omega (x+y+z) dV$ 的物理意义是什么？",
+      "solution_method": "三重积分的物理意义",
+      "detailed_solution": "三重积分 $\\iiint_\\Omega \\rho(x,y,z) dV$ 通常可以表示一个空间物体 $\\Omega$ 的总质量，其中 $\\rho(x,y,z)$ 是该物体的密度函数。\\n1. **密度函数：** 在这个问题中，被积函数是 $f(x,y,z)=x+y+z$。我们可以把它看作是一个密度函数 $\\rho(x,y,z)=x+y+z$。\\n2. **空间物体：** 积分区域 $\\Omega$ 是单位正方体。\\n3. **物理意义：**\\n   因此，该三重积分的物理意义是：**一个占据单位立方体空间，且其在点 $(x,y,z)$ 处的密度为 $\\rho(x,y,z)=x+y+z$ 的非均匀物体的总质量**。\\n   另外，如果该立方体的密度为1，那么 $\\iiint_\\Omega x dV$, $\\iiint_\\Omega y dV$, $\\iiint_\\Omega z dV$ 分别表示该物体对 $yOz, xOz, xOy$ 平面的静矩。所以 $\\iiint_\\Omega (x+y+z) dV$ 是这三个静矩之和。"
+    },
+    {
+      "id": "C_e10_021",
+      "content": "利用三重积分的几何意义，计算 $\\iiint_{\\Omega} (x^2+y^2+z^2) dV$，其中 $\\Omega$ 是一个半径为R的球体。",
+      "solution_method": "三重积分的对称性与球坐标",
+      "detailed_solution": "这个问题直接计算比较复杂，但我们可以利用对称性和几何意义。\\n1. **利用对称性：**\\n   由于积分区域 $\\Omega$ (球体) 和被积函数 $x^2, y^2, z^2$ 的对称性，我们有：\\n   $$\\iiint_{\\Omega} x^2 dV = \\iiint_{\\Omega} y^2 dV = \\iiint_{\\Omega} z^2 dV$$\\n   因此，原积分 $I = \\iiint_{\\Omega} (x^2+y^2+z^2) dV = 3 \\iiint_{\\Omega} z^2 dV$。\\n2. **计算其中一个积分（以z为例）：**\\n   我们使用球面坐标计算 $\\iiint_{\\Omega} z^2 dV$。\\n   变换：$x=\\rho\\sin\\phi\\cos\\theta, y=\\rho\\sin\\phi\\sin\\theta, z=\\rho\\cos\\phi$, $dV = \\rho^2\\sin\\phi d\\rho d\\phi d\\theta$。\\n   积分区域 $\\Omega'$: $0 \\le \\rho \\le R, 0 \\le \\phi \\le \\pi, 0 \\le \\theta \\le 2\\pi$。\\n   被积函数：$z^2 = \\rho^2\\cos^2\\phi$。\\n   $$\\iiint_{\\Omega} z^2 dV = \\int_0^{2\\pi}d\\theta \\int_0^{\\pi}d\\phi \\int_0^R (\\rho^2\\cos^2\\phi) \\rho^2\\sin\\phi d\\rho$$\\n   $$= \\int_0^{2\\pi}d\\theta \\int_0^{\\pi} \\cos^2\\phi\\sin\\phi d\\phi \\int_0^R \\rho^4 d\\rho$$\\n   - $\\int_0^{2\\pi}d\\theta = 2\\pi$。\\n   - $\\int_0^R \\rho^4 d\\rho = [\\frac{\\rho^5}{5}]_0^R = \\frac{R^5}{5}$。\\n   - $\\int_0^{\\pi} \\cos^2\\phi\\sin\\phi d\\phi = [-\\frac{\\cos^3\\phi}{3}]_0^{\\pi} = -\\frac{1}{3}(\\cos^3\\pi - \\cos^3 0) = -\\frac{1}{3}(-1-1) = \\frac{2}{3}$。\\n   所以，$\\iiint_{\\Omega} z^2 dV = 2\\pi \\cdot \\frac{2}{3} \\cdot \\frac{R^5}{5} = \\frac{4\\pi R^5}{15}$。\\n3. **计算总积分：**\\n   $I = 3 \\times \\frac{4\\pi R^5}{15} = \\frac{4\\pi R^5}{5}$。\\n   **注：** $\\iiint_{\\Omega} (x^2+y^2+z^2) dV$ 的物理意义是球体对其球心的转动惯量（密度为1时）。"
+    },
+    {
+      "id": "C_e10_022",
+      "content": "计算 $\\iiint_{\\Omega} z dV$，其中 $\\Omega$ 是由抛物面 $z=x^2+y^2$ 和平面 $z=1$ 围成的空间区域。",
+      "solution_method": "三重积分（柱面坐标）",
+      "detailed_solution": "1. **分析积分区域：**\\n   区域 $\\Omega$ 是一个倒置的抛物面碗，顶部被平面 $z=1$ 截平。其在 $xOy$ 平面上的投影 $D$ 是 $x^2+y^2=1$ 的圆盘。区域形状和被积函数都适合使用柱面坐标。\\n2. **柱面坐标变换：**\\n   $x=r\\cos\\theta, y=r\\sin\\theta, z=z$, $dV=rdrd\\theta dz$。\\n   积分限：\\n   - $z$ 的范围：从下曲面 $z=x^2+y^2=r^2$ 到上曲面 $z=1$，即 $r^2 \\le z \\le 1$。\\n   - 投影区域 $D$ 的范围：$0 \\le r \\le 1, 0 \\le \\theta \\le 2\\pi$。\\n3. **建立并计算积分：**\\n   $$\\iiint_{\\Omega} z dV = \\int_0^{2\\pi}d\\theta \\int_0^1 dr \\int_{r^2}^1 z \\cdot r dz$$\\n   - 先对 $z$ 积分：\\n     $\\int_{r^2}^1 rz dz = r[\\frac{z^2}{2}]_{r^2}^1 = \\frac{r}{2}(1-r^4)$。\\n   - 再对 $r$ 积分：\\n     $\\int_0^1 \\frac{r}{2}(1-r^4)dr = \\frac{1}{2}\\int_0^1(r-r^5)dr = \\frac{1}{2}[\\frac{r^2}{2}-\\frac{r^6}{6}]_0^1 = \\frac{1}{2}(\\frac{1}{2}-\\frac{1}{6}) = \\frac{1}{2}(\\frac{2}{6}) = \\frac{1}{6}$。\\n   - 最后对 $\\theta$ 积分：\\n     $\\int_0^{2\\pi} \\frac{1}{6} d\\theta = \\frac{1}{6}[\\theta]_0^{2\\pi} = \\frac{2\\pi}{6} = \\frac{\\pi}{3}$。\\n   所以，积分值为 $\\frac{\\pi}{3}$。"
+    },
+    {
+      "id": "C_e10_023",
+      "content": "利用对称性计算三重积分 $\\iiint_{\\Omega} (x\\sin(yz)+z^2) dV$，其中 $\\Omega$ 是球体 $x^2+y^2+z^2 \\le 1$。",
+      "solution_method": "三重积分的性质（对称性）",
+      "detailed_solution": "1. **利用线性性质拆分积分：**\\n   $$I = \\iiint_{\\Omega} x\\sin(yz) dV + \\iiint_{\\Omega} z^2 dV$$\\n2. **利用对称性分析第一个积分：**\\n   令 $f(x,y,z) = x\\sin(yz)$。积分区域 $\\Omega$ 是关于 $yOz$ 平面（即 $x=0$ 平面）对称的。\\n   我们考察被积函数关于 $x$ 的奇偶性：\\n   $f(-x, y, z) = (-x)\\sin(yz) = -f(x,y,z)$。\\n   由于被积函数是关于 $x$ 的奇函数，且积分区域关于 $yOz$ 平面对称，所以该积分为0。\\n   $$\\iiint_{\\Omega} x\\sin(yz) dV = 0$$\\n3. **计算第二个积分：**\\n   $\\iiint_{\\Omega} z^2 dV$。由于球体的对称性，我们有 $\\iiint_{\\Omega} x^2 dV = \\iiint_{\\Omega} y^2 dV = \\iiint_{\\Omega} z^2 dV$。\\n   所以，$\\iiint_{\\Omega} (x^2+y^2+z^2)dV = 3 \\iiint_{\\Omega} z^2 dV$。\\n   我们计算 $\\iiint_{\\Omega} (x^2+y^2+z^2)dV$。在球坐标下，$x^2+y^2+z^2=\\rho^2$。\\n   $$\\int_0^{2\\pi}d\\theta \\int_0^{\\pi}d\\phi \\int_0^1 \\rho^2 \\cdot (\\rho^2\\sin\\phi) d\\rho = \\int_0^{2\\pi}d\\theta \\int_0^{\\pi}\\sin\\phi d\\phi \\int_0^1 \\rho^4 d\\rho$$\\n   $$= [\\theta]_0^{2\\pi} \\cdot [-\\cos\\phi]_0^{\\pi} \\cdot [\\frac{\\rho^5}{5}]_0^1 = (2\\pi) \\cdot (1-(-1)) \\cdot (\\frac{1}{5}) = \\frac{4\\pi}{5}$$\\n   所以，$3 \\iiint_{\\Omega} z^2 dV = \\frac{4\\pi}{5} \\Rightarrow \\iiint_{\\Omega} z^2 dV = \\frac{4\\pi}{15}$。\\n4. **合并结果：**\\n   $I = 0 + \\frac{4\\pi}{15} = \\frac{4\\pi}{15}$。"
+    },
+    {
+      "id": "C_e10_024",
+      "content": "计算 $\\int_0^1 dx \\int_0^x dy \\int_0^{xy} z dz$。",
+      "solution_method": "累次积分的计算",
+      "detailed_solution": "这是一个给定的累次积分，我们按照从内到外的顺序依次积分。\\n1. **对z积分：**\\n   $$\\int_0^{xy} z dz = [\\frac{z^2}{2}]_0^{xy} = \\frac{(xy)^2}{2} = \\frac{x^2y^2}{2}$$\\n2. **对y积分：**\\n   $$\\int_0^x \\frac{x^2y^2}{2} dy = \\frac{x^2}{2} \\int_0^x y^2 dy = \\frac{x^2}{2} [\\frac{y^3}{3}]_0^x = \\frac{x^2}{2} \\frac{x^3}{3} = \\frac{x^5}{6}$$\\n3. **对x积分：**\\n   $$\\int_0^1 \\frac{x^5}{6} dx = \\frac{1}{6} [\\frac{x^6}{6}]_0^1 = \\frac{1}{36}(1^6-0^6) = \\frac{1}{36}$$\\n   所以，积分值为 $\\frac{1}{36}$。"
+    },
+    {
+      "id": "C_e10_025",
+      "content": "计算三重积分 $\\iiint_{\\Omega} \\frac{1}{(x+y+z+1)^3} dV$，其中 $\\Omega$ 是由平面 $x=0, y=0, z=0$ 及 $x+y+z=1$ 围成的四面体。",
+      "solution_method": "直角坐标系下三重积分的计算",
+      "detailed_solution": "1. **确定积分限：**\\n   区域 $\\Omega$ 在 $xOy$ 平面上的投影 $D$ 是由 $x=0, y=0, x+y=1$ 围成的三角形。\\n   - $z$ 的范围：从下界 $z=0$ 到上界 $z=1-x-y$。\\n   - $y$ 的范围 (在D上)：从下界 $y=0$ 到上界 $y=1-x$。\\n   - $x$ 的范围：从 0 到 1。\\n2. **建立累次积分：**\\n   $$I = \\int_0^1 dx \\int_0^{1-x} dy \\int_0^{1-x-y} \\frac{1}{(x+y+z+1)^3} dz$$\\n3. **计算积分：**\\n   - 对 $z$ 积分：令 $u=x+y+z+1, du=dz$。\\n     $\\int \\frac{1}{u^3}du = -\\frac{1}{2u^2}$。\\n     $\\int_0^{1-x-y} \\frac{1}{(x+y+z+1)^3} dz = [-\\frac{1}{2(x+y+z+1)^2}]_0^{1-x-y} = -\\frac{1}{2}(\\frac{1}{(1-x-y+x+y+1)^2} - \\frac{1}{(x+y+1)^2}) = -\\frac{1}{2}(\\frac{1}{4} - \\frac{1}{(x+y+1)^2})$。\\n   - 对 $y$ 积分：\\n     $\\int_0^{1-x} -\\frac{1}{2}(\\frac{1}{4} - \\frac{1}{(x+y+1)^2}) dy = -\\frac{1}{2}[\\frac{y}{4} + \\frac{1}{x+y+1}]_0^{1-x} = -\\frac{1}{2}[(\\frac{1-x}{4}+\\frac{1}{2}) - (0+\\frac{1}{x+1})] = -\\frac{1}{2}[\\frac{3-x}{4} - \\frac{1}{x+1}]$。\\n   - 对 $x$ 积分：\\n     $I = -\\frac{1}{2} \\int_0^1 (\\frac{3}{4}-\\frac{x}{4} - \\frac{1}{x+1})dx = -\\frac{1}{2}[\\frac{3}{4}x-\\frac{x^2}{8}-\\ln(x+1)]_0^1 = -\\frac{1}{2}[(\\frac{3}{4}-\\frac{1}{8}-\\ln 2) - 0] = -\\frac{1}{2}(\\frac{5}{8}-\\ln 2) = \\frac{\\ln 2}{2}-\\frac{5}{16}$。"
+    },
+    {
+      "id": "C_e10_026",
+      "content": "交换累次积分的积分次序 $\\int_0^1 dx \\int_0^{1-x} dy \\int_0^{x+y} f(x,y,z) dz$ 为 $dzdydx$ 的次序。",
+      "solution_method": "三重积分交换积分次序",
+      "detailed_solution": "1. **确定积分区域 $\\Omega$：**\\n   由积分限可知：$0 \\le x \\le 1$, $0 \\le y \\le 1-x$, $0 \\le z \\le x+y$。\\n   这是一个由平面 $x=0, y=0, z=0, x+y=1$ (柱面) 和 $z=x+y$ (斜面) 围成的空间区域。\\n2. **确定新的积分次序 $dzdydx$：** 这是不可能的，因为 x,y,z 必须是独立的变量。应该是交换为 $dydzdx$ 或其他次序。我们交换为 $dzdydx$。\\n   **题目应为交换为 $dydxdz$。**\\n3. **投影到 $xOz$ 平面：**\\n   我们需要找到区域在 $xOz$ 平面上的投影。区域的边界为 $x=0, y=0, y=1-x, z=0, z=x+y$。\\n   将 $y$ 消去。投影区域由 $z=x$ (由$y=0, z=x+y$得到) 和 $z=x+(1-x)=1$ (由$y=1-x, z=x+y$得到) 以及 $x=0, z=0$ 围成。\\n   投影区域 $D_{xz}$ 是由 $x=0, z=0, z=x, z=1$ 围成的梯形。\\n4. **确定新的积分限：**\\n   积分次序 $dydxdz$。\\n   - $z$ 的范围：从 0 到 1。\\n   - 对于给定的 $z$, $x$ 的范围：从 $x=z$ 到 $x=1$。 (在 $D_{xz}$ 上)\\n   - 对于给定的 $z,x$, $y$ 的范围：从 $y=0$ 到 $y=1-x$ 和 $y=z-x$ 中较小的那个。这很复杂。\\n\\n**让我们换一个积分次序，例如 $dxdydz$。**\\n1. **投影到 $yOz$ 平面：**\\n   投影区域由 $y=0, z=0, z=y$ (由$x=0, z=x+y$得到) 和 $z=1-y+y=1$ (由$x=1-y, z=x+y$得到) 围成。\\n   是 $y=0, z=0, z=y, z=1$ 围成的梯形。\\n2. **确定积分限：**\\n   - $z$ 的范围：从 0 到 1。\\n   - 对于给定的 $z$, $y$ 的范围：从 $y=z$ 到 $y=1$。\\n   - 对于给定的 $z,y$, $x$ 的范围：从 $x=z-y$ 到 $x=1-y$。\\n3. **写出新积分：**\\n   $$\\int_0^1 dz \\int_z^1 dy \\int_{z-y}^{1-y} f(x,y,z) dx$$"
+    },
+    {
+      "id": "C_e10_027",
+      "content": "计算 $\\iiint_\\Omega (x^2+y^2) dV$，其中 $\\Omega$ 是由锥面 $z=\\sqrt{x^2+y^2}$ 与平面 $z=1$ 围成的区域。",
+      "solution_method": "三重积分（柱面坐标）",
+      "detailed_solution": "1. **分析积分区域和被积函数：**\\n   区域 $\\Omega$ 是一个圆锥体，其在 $xOy$ 上的投影是圆盘 $x^2+y^2=1$。被积函数是 $x^2+y^2$。非常适合用柱面坐标。\\n2. **柱面坐标变换：**\\n   $x^2+y^2=r^2$。$dV = rdrd\\theta dz$。\\n   积分限：\\n   - $z$ 的范围：从下曲面 $z=\\sqrt{x^2+y^2}=r$ 到上曲面 $z=1$，即 $r \\le z \\le 1$。\\n   - 投影区域 $D$ 的范围：$0 \\le r \\le 1, 0 \\le \\theta \\le 2\\pi$。\\n3. **建立并计算积分：**\\n   $$I = \\int_0^{2\\pi}d\\theta \\int_0^1 dr \\int_r^1 r^2 \\cdot r dz = \\int_0^{2\\pi}d\\theta \\int_0^1 r^3 dr \\int_r^1 dz$$\\n   - 先对 $z$ 积分：\\n     $\\int_r^1 dz = [z]_r^1 = 1-r$。\\n   - 再对 $r$ 积分：\\n     $\\int_0^1 r^3(1-r)dr = \\int_0^1 (r^3-r^4)dr = [\\frac{r^4}{4}-\\frac{r^5}{5}]_0^1 = \\frac{1}{4}-\\frac{1}{5} = \\frac{1}{20}$。\\n   - 最后对 $\\theta$ 积分：\\n     $\\int_0^{2\\pi} \\frac{1}{20} d\\theta = \\frac{1}{20}[\\theta]_0^{2\\pi} = \\frac{2\\pi}{20} = \\frac{\\pi}{10}$。"
+    },
+    {
+      "id": "C_e10_028",
+      "content": "计算三重积分 $\\iiint_{\\Omega} zdV$，其中 $\\Omega$ 是由曲面 $z=\\sqrt{4-x^2-y^2}$ 和 $xOy$ 平面围成的上半球体。",
+      "solution_method": "三重积分（球面坐标）",
+      "detailed_solution": "1. **分析积分区域和被积函数：**\\n   区域是半球体，适合用球面坐标。\\n2. **球面坐标变换：**\\n   $z=\\rho\\cos\\phi$, $dV = \\rho^2\\sin\\phi d\\rho d\\phi d\\theta$。\\n   积分限：\\n   - $\\rho$ 的范围：从0到半径2，即 $0 \\le \\rho \\le 2$。\\n   - $\\phi$ 的范围：上半球体，从z轴正向到xy平面，即 $0 \\le \\phi \\le \\pi/2$。\\n   - $\\theta$ 的范围：绕z轴一周，即 $0 \\le \\theta \\le 2\\pi$。\\n3. **建立并计算积分：**\\n   $$I = \\int_0^{2\\pi}d\\theta \\int_0^{\\pi/2}d\\phi \\int_0^2 (\\rho\\cos\\phi) \\cdot (\\rho^2\\sin\\phi) d\\rho$$\\n   $$= \\int_0^{2\\pi}d\\theta \\int_0^{\\pi/2} \\cos\\phi\\sin\\phi d\\phi \\int_0^2 \\rho^3 d\\rho$$\\n   积分可以分离计算：\\n   - $\\int_0^{2\\pi}d\\theta = 2\\pi$。\\n   - $\\int_0^2 \\rho^3 d\\rho = [\\frac{\\rho^4}{4}]_0^2 = \\frac{16}{4} = 4$。\\n   - $\\int_0^{\\pi/2} \\sin\\phi\\cos\\phi d\\phi = \\frac{1}{2}\\int_0^{\\pi/2} \\sin(2\\phi)d\\phi = \\frac{1}{2}[-\\frac{\\cos(2\\phi)}{2}]_0^{\\pi/2} = -\\frac{1}{4}(\\cos\\pi - \\cos 0) = -\\frac{1}{4}(-1-1) = \\frac{1}{2}$。\\n   $$I = 2\\pi \\cdot \\frac{1}{2} \\cdot 4 = 4\\pi$$"
+    },
+    {
+      "id": "C_e10_029",
+      "content": "计算 $\\iiint_{\\Omega} (x^2+y^2)dV$，其中 $\\Omega$ 是由圆柱面 $x^2+y^2=1$ 和平面 $z=0, z=1$ 围成的区域。",
+      "solution_method": "三重积分（柱面坐标）",
+      "detailed_solution": "1. **分析区域和被积函数：**\\n   区域是单位圆柱体，被积函数是 $x^2+y^2$，非常适合用柱面坐标。\\n2. **柱面坐标变换：**\\n   $x^2+y^2=r^2$, $dV=rdrd\\theta dz$。\\n   积分限：$0 \\le z \\le 1, 0 \\le r \\le 1, 0 \\le \\theta \\le 2\\pi$。\\n3. **建立并计算积分：**\\n   $$I = \\int_0^{2\\pi}d\\theta \\int_0^1 dr \\int_0^1 r^2 \\cdot r dz = \\int_0^{2\\pi}d\\theta \\int_0^1 r^3 dr \\int_0^1 dz$$\\n   三个积分是独立的：\\n   - $\\int_0^{2\\pi}d\\theta = 2\\pi$。\\n   - $\\int_0^1 r^3 dr = [\\frac{r^4}{4}]_0^1 = \\frac{1}{4}$。\\n   - $\\int_0^1 dz = [z]_0^1 = 1$。\\n   $$I = 2\\pi \\cdot \\frac{1}{4} \\cdot 1 = \\frac{\\pi}{2}$$"
+    },
+    {
+      "id": "C_e10_030",
+      "content": "计算 $\\iiint_{\\Omega} (x^2+y^2+z^2)dV$，其中 $\\Omega$ 为单位球 $x^2+y^2+z^2 \\le 1$。",
+      "solution_method": "三重积分（球面坐标）",
+      "detailed_solution": "1. **分析区域和被积函数：**\\n   区域是球体，被积函数是 $x^2+y^2+z^2$，非常适合用球面坐标。\\n2. **球面坐标变换：**\\n   $x^2+y^2+z^2=\\rho^2$, $dV=\\rho^2\\sin\\phi d\\rho d\\phi d\\theta$。\\n   积分限：$0 \\le \\rho \\le 1, 0 \\le \\phi \\le \\pi, 0 \\le \\theta \\le 2\\pi$。\\n3. **建立并计算积分：**\\n   $$I = \\int_0^{2\\pi}d\\theta \\int_0^{\\pi}d\\phi \\int_0^1 \\rho^2 \\cdot (\\rho^2\\sin\\phi) d\\rho = \\int_0^{2\\pi}d\\theta \\int_0^{\\pi}\\sin\\phi d\\phi \\int_0^1 \\rho^4 d\\rho$$\\n   三个积分是独立的：\\n   - $\\int_0^{2\\pi}d\\theta = 2\\pi$。\\n   - $\\int_0^{\\pi}\\sin\\phi d\\phi = [-\\cos\\phi]_0^{\\pi} = -(-1-1) = 2$。\\n   - $\\int_0^1 \\rho^4 d\\rho = [\\frac{\\rho^5}{5}]_0^1 = \\frac{1}{5}$。\\n   $$I = 2\\pi \\cdot 2 \\cdot \\frac{1}{5} = \\frac{4\\pi}{5}$$"
+    },
+    {
+      "id": "C_e10_031",
+      "content": "计算由椭圆抛物面 $z = x^2+y^2$ 与平面 $z=1$ 所围立体的体积。",
+      "solution_method": "二重积分或三重积分计算体积",
+      "detailed_solution": "方法一：二重积分\\n体积 $V = \\iint_D (z_{上}-z_{下})d\\sigma$。\\n$z_{上}=1$, $z_{下}=x^2+y^2$。\\n投影区域 $D$ 是由 $x^2+y^2=1$ 围成的圆盘。\\n$$V = \\iint_D (1-(x^2+y^2))d\\sigma$$\\n使用极坐标计算：$D': 0 \\le r \\le 1, 0 \\le \\theta \\le 2\\pi$。\\n$$V = \\int_0^{2\\pi}d\\theta \\int_0^1 (1-r^2)r dr = 2\\pi \\int_0^1 (r-r^3)dr$$ \\n$$= 2\\pi [\\frac{r^2}{2}-\\frac{r^4}{4}]_0^1 = 2\\pi (\\frac{1}{2}-\\frac{1}{4}) = 2\\pi (\\frac{1}{4}) = \\frac{\\pi}{2}$$\\n\\n方法二：三重积分\\n$V = \\iiint_{\\Omega} dV$。\\n使用柱面坐标，积分限同例题e10_022。$r^2 \\le z \\le 1, 0 \\le r \\le 1, 0 \\le \\theta \\le 2\\pi$。\\n$$V = \\int_0^{2\\pi}d\\theta \\int_0^1 dr \\int_{r^2}^1 r dz = \\int_0^{2\\pi}d\\theta \\int_0^1 r(1-r^2)dr$$\\n$= \\int_0^{2\\pi}d\\theta [\\frac{r^2}{2}-\\frac{r^4}{4}]_0^1 = \\int_0^{2\\pi} \\frac{1}{4}d\\theta = \\frac{2\\pi}{4} = \\frac{\\pi}{2}$。"
+    },
+    {
+      "id": "C_e10_032",
+      "content": "求球体 $\\rho \\le a$ 被圆锥面 $\\phi = \\pi/3$ 所割下的小部分的体积。",
+      "solution_method": "三重积分（球面坐标）计算体积",
+      "detailed_solution": "这是一个典型的适合用球面坐标计算的体积问题。\\n1. **球面坐标变换与积分限：**\\n   体积 $V = \\iiint_{\\Omega} dV = \\iiint_{\\Omega'} \\rho^2\\sin\\phi d\\rho d\\phi d\\theta$。\\n   积分区域 $\\Omega$ 描述为：\\n   - $\\rho$ 的范围：从球心到球面，即 $0 \\le \\rho \\le a$。\\n   - $\\phi$ 的范围：从z轴正向到锥面，即 $0 \\le \\phi \\le \\pi/3$。\\n   - $\\theta$ 的范围：绕z轴一周，即 $0 \\le \\theta \\le 2\\pi$。\\n2. **建立并计算积分：**\\n   $$V = \\int_0^{2\\pi}d\\theta \\int_0^{\\pi/3}d\\phi \\int_0^a \\rho^2\\sin\\phi d\\rho$$\\n   三个积分是独立的：\\n   - $\\int_0^{2\\pi}d\\theta = 2\\pi$。\\n   - $\\int_0^{\\pi/3}\\sin\\phi d\\phi = [-\\cos\\phi]_0^{\\pi/3} = -(\\cos(\\pi/3) - \\cos 0) = -(\\frac{1}{2}-1) = \\frac{1}{2}$。\\n   - $\\int_0^a \\rho^2 d\\rho = [\\frac{\\rho^3}{3}]_0^a = \\frac{a^3}{3}$。\\n   $$V = 2\\pi \\cdot \\frac{1}{2} \\cdot \\frac{a^3}{3} = \\frac{\\pi a^3}{3}$$"
+    },
+    {
+      "id": "C_e10_033",
+      "content": "求由两个圆柱面 $x^2+y^2=R^2$ 和 $x^2+z^2=R^2$ 所围成的立体的体积。",
+      "solution_method": "三重积分（切片法）计算体积",
+      "detailed_solution": "这个立体称为牟合方盖。\\n1. **分析区域与对称性：**\\n   立体关于三个坐标平面都对称。我们可以计算第一卦限部分的体积，再乘以8。\\n   在第一卦限，$x,y,z \\ge 0$。$z$ 的上界为 $z=\\sqrt{R^2-x^2}$，$y$ 的上界为 $y=\\sqrt{R^2-x^2}$。\\n2. **建立积分表达式（切片法）：**\\n   我们用垂直于x轴的平面去截立体。在任意 $x \\in [0,R]$ 处，截面是一个正方形。\\n   正方形的边长由 $y$ 和 $z$ 的范围决定。$0 \\le y \\le \\sqrt{R^2-x^2}$, $0 \\le z \\le \\sqrt{R^2-x^2}$。\\n   所以，截面是边长为 $\\sqrt{R^2-x^2}$ 的正方形。\\n   截面面积 $A(x) = (\\sqrt{R^2-x^2})^2 = R^2-x^2$。\\n3. **计算体积：**\\n   第一卦限的体积 $V_1 = \\int_0^R A(x)dx = \\int_0^R (R^2-x^2)dx$。\\n   $$V_1 = [R^2x - \\frac{x^3}{3}]_0^R = R^3 - \\frac{R^3}{3} = \\frac{2}{3}R^3$$\\n   总体积 $V = 8V_1 = 8 \\cdot \\frac{2}{3}R^3 = \\frac{16}{3}R^3$。"
+    },
+    {
+      "id": "C_e10_034",
+      "content": "求曲面 $z=xy$ 与 $xOy$ 平面在圆柱体 $x^2+y^2 \\le a^2$ 内部所围成的体积。",
+      "solution_method": "二重积分计算体积（考虑正负）",
+      "detailed_solution": "1. **分析区域和被积函数：**\\n   积分区域 $D$ 是圆盘 $x^2+y^2 \\le a^2$。\\n   曲面 $z=xy$ 在 $D$ 上方和下方都有部分。\\n   在第一、三象限，$xy>0$，曲面在 $xOy$ 平面上方。\\n   在第二、四象限，$xy<0$，曲面在 $xOy$ 平面下方。\\n   由于对称性，$D$ 在第一、三象限部分的体积与第二、四象限部分的体积大小相等。\\n   直接计算体积 $V = \\iint_D |xy| d\\sigma$。利用对称性，我们计算第一象限的体积再乘以4。\\n   $V = 4 \\iint_{D_1} xy d\\sigma$，其中 $D_1$ 是第一象限的四分之一圆盘。\\n2. **使用极坐标计算：**\\n   $x=r\\cos\\theta, y=r\\sin\\theta$, $d\\sigma = rdrd\\theta$。\\n   $D_1'$: $0 \\le r \\le a, 0 \\le \\theta \\le \\pi/2$。\\n   $$V = 4 \\int_0^{\\pi/2} d\\theta \\int_0^a (r\\cos\\theta)(r\\sin\\theta) rdr$$ \\n   $$= 4 \\int_0^{\\pi/2} \\sin\\theta\\cos\\theta d\\theta \\int_0^a r^3 dr$$ \\n   - $\\int_0^{\\pi/2} \\sin\\theta\\cos\\theta d\\theta = [\\frac{\\sin^2\\theta}{2}]_0^{\\pi/2} = \\frac{1}{2}$。\\n   - $\\int_0^a r^3 dr = [\\frac{r^4}{4}]_0^a = \\frac{a^4}{4}$。\\n   $V = 4 \\cdot \\frac{1}{2} \\cdot \\frac{a^4}{4} = \\frac{a^4}{2}$。\\n   **注意：** 如果题目问的是二重积分 $\\iint_D xy d\\sigma$ 的值，由于对称性结果为0。"
+    },
+    {
+      "id": "C_e10_035",
+      "content": "求由平面 $x+y+z=1$ 在第一卦限所截得的四面体的体积。",
+      "solution_method": "二重积分或三重积分计算体积",
+      "detailed_solution": "方法一：二重积分\\n1. **确定区域和上下曲面：**\\n   四面体由 $x=0, y=0, z=0$ 和 $z=1-x-y$ 围成。\\n   $z_{上}=1-x-y$, $z_{下}=0$。\\n   投影区域 $D$ 是由 $x=0, y=0, x+y=1$ 围成的三角形。\\n2. **建立积分：**\\n   $V = \\iint_D (1-x-y)d\\sigma = \\int_0^1 dx \\int_0^{1-x} (1-x-y)dy$。\\n3. **计算：**\\n   $\\int_0^{1-x} (1-x-y)dy = [(1-x)y-\\frac{y^2}{2}]_0^{1-x} = (1-x)^2 - \\frac{(1-x)^2}{2} = \\frac{1}{2}(1-x)^2$。\\n   $V = \\int_0^1 \\frac{1}{2}(1-x)^2 dx = \\frac{1}{2} [-\\frac{(1-x)^3}{3}]_0^1 = -\\frac{1}{6}(0-1) = \\frac{1}{6}$。\\n\\n方法二：三重积分\\n$V = \\iiint_{\\Omega} dV = \\int_0^1 dx \\int_0^{1-x} dy \\int_0^{1-x-y} dz$。\\n$\\int_0^{1-x-y} dz = 1-x-y$。\\n后续计算同方法一。"
+    },
+    {
+      "id": "C_e10_036",
+      "content": "求由 $z=x^2+y^2$ 和 $z^2=x^2+y^2$ 所围成的立体的体积。",
+      "solution_method": "二重积分计算体积",
+      "detailed_solution": "1. **分析曲面和区域：**\\n   $z=x^2+y^2$ 是开口向上的旋转抛物面。\\n   $z^2=x^2+y^2$ ($z\\ge0$) 是开口向上的圆锥面 $z=\\sqrt{x^2+y^2}$。\\n   求两个曲面的交线：$z=z^2 \\Rightarrow z(z-1)=0 \\Rightarrow z=0, z=1$。\\n   当 $z=1$ 时，$x^2+y^2=1$。\\n   在交线围成的区域内，$\\sqrt{x^2+y^2} \\ge x^2+y^2$。\\n   所以 $z_{上}=\\sqrt{x^2+y^2}, z_{下}=x^2+y^2$。\\n   投影区域 $D$ 是圆盘 $x^2+y^2 \\le 1$。\\n2. **建立积分（使用极坐标）：**\\n   $V = \\iint_D (\\sqrt{x^2+y^2} - (x^2+y^2)) d\\sigma$。\\n   $V = \\int_0^{2\\pi}d\\theta \\int_0^1 (r-r^2)r dr = 2\\pi \\int_0^1 (r^2-r^3)dr$。\\n3. **计算：**\\n   $V = 2\\pi [\\frac{r^3}{3}-\\frac{r^4}{4}]_0^1 = 2\\pi (\\frac{1}{3}-\\frac{1}{4}) = 2\\pi (\\frac{1}{12}) = \\frac{\\pi}{6}$。"
+    },
+    {
+      "id": "C_e10_037",
+      "content": "求由 $y=x, y=1, x=0$ 围成的三角形薄片，若其密度函数为 $\\rho(x,y)=x+y$，求其质量。",
+      "solution_method": "二重积分求质量",
+      "detailed_solution": "1. **确定积分区域和公式：**\\n   质量 $M = \\iint_D \\rho(x,y) d\\sigma$。\\n   区域 $D$ 是由 $y=x, y=1, x=0$ 围成的三角形。\\n   可以看作Y型区域：$0 \\le y \\le 1, 0 \\le x \\le y$。\\n2. **建立并计算积分：**\\n   $$M = \\int_0^1 dy \\int_0^y (x+y) dx$$\\n   - 内层积分：$\\int_0^y (x+y)dx = [\\frac{x^2}{2}+yx]_0^y = \\frac{y^2}{2}+y^2 = \\frac{3}{2}y^2$。\\n   - 外层积分：$\\int_0^1 \\frac{3}{2}y^2 dy = \\frac{3}{2}[\\frac{y^3}{3}]_0^1 = \\frac{1}{2}(1-0) = \\frac{1}{2}$。\\n   所以，薄片的质量为 $\\frac{1}{2}$。"
+    },
+    {
+      "id": "C_e10_038",
+      "content": "求密度均匀的半圆形薄片 $D: x^2+y^2 \\le R^2, y \\ge 0$ 的质心。",
+      "solution_method": "二重积分求质心",
+      "detailed_solution": "设密度 $\\rho(x,y)=1$。\\n1. **利用对称性求 $\\bar{x}$：**\\n   区域 $D$ 关于y轴对称，且密度均匀，所以质心必在y轴上，$\\bar{x}=0$。\\n2. **计算质量（面积）：**\\n   $M = A = \\frac{1}{2}\\pi R^2$。\\n3. **计算对x轴的静矩 $M_x$：**\\n   $M_x = \\iint_D y d\\sigma$。\\n   使用极坐标：$y=r\\sin\\theta$, $d\\sigma=rdrd\\theta$。\\n   区域 $D'$: $0 \\le r \\le R, 0 \\le \\theta \\le \\pi$。\\n   $$M_x = \\int_0^R dr \\int_0^{\\pi} (r\\sin\\theta) r d\\theta = \\int_0^R r^2 dr \\int_0^{\\pi} \\sin\\theta d\\theta$$\\n   - $\\int_0^R r^2 dr = [\\frac{r^3}{3}]_0^R = \\frac{R^3}{3}$。\\n   - $\\int_0^{\\pi} \\sin\\theta d\\theta = [-\\cos\\theta]_0^{\\pi} = -(-1-1)=2$。\\n   $M_x = \\frac{R^3}{3} \\cdot 2 = \\frac{2R^3}{3}$。\\n4. **计算质心y坐标 $\\bar{y}$：**\\n   $$\\bar{y} = \\frac{M_x}{M} = \\frac{2R^3/3}{\\pi R^2/2} = \\frac{4R}{3\\pi}$$\\n   质心坐标为 $(0, \\frac{4R}{3\\pi})$。"
+    },
+    {
+      "id": "C_e10_039",
+      "content": "求均匀半球体 $\\Omega: x^2+y^2+z^2 \\le R^2, z \\ge 0$ 的质心。",
+      "solution_method": "三重积分求质心",
+      "detailed_solution": "设密度 $\\rho(x,y,z)=1$。\\n1. **利用对称性求 $\\bar{x}, \\bar{y}$：**\\n   区域 $\\Omega$ 关于 $yOz$ 平面和 $xOz$ 平面对称，且密度均匀，所以质心在z轴上，$\\bar{x}=0, \\bar{y}=0$。\\n2. **计算质量（体积）：**\\n   $M=V=\\frac{1}{2} \\cdot \\frac{4}{3}\\pi R^3 = \\frac{2}{3}\\pi R^3$。\\n3. **计算对 $xOy$ 平面的静矩 $M_{xy}$：**\\n   $M_{xy} = \\iiint_{\\Omega} z dV$。\\n   使用球面坐标：$z=\\rho\\cos\\phi$, $dV=\\rho^2\\sin\\phi d\\rho d\\phi d\\theta$。\\n   区域 $\\Omega'$: $0 \\le \\rho \\le R, 0 \\le \\phi \\le \\pi/2, 0 \\le \\theta \\le 2\\pi$。\\n   $M_{xy} = \\int_0^{2\\pi}d\\theta \\int_0^{\\pi/2}d\\phi \\int_0^R (\\rho\\cos\\phi)(\\rho^2\\sin\\phi) d\\rho = (\\int_0^{2\\pi}d\\theta) (\\int_0^{\\pi/2}\\cos\\phi\\sin\\phi d\\phi) (\\int_0^R \\rho^3 d\\rho)$\\n   - $\\int_0^{2\\pi}d\\theta = 2\\pi$。\\n   - $\\int_0^{\\pi/2}\\cos\\phi\\sin\\phi d\\phi = [\\frac{\\sin^2\\phi}{2}]_0^{\\pi/2} = \\frac{1}{2}$。\\n   - $\\int_0^R \\rho^3 d\\rho = [\\frac{\\rho^4}{4}]_0^R = \\frac{R^4}{4}$。\\n   $M_{xy} = 2\\pi \\cdot \\frac{1}{2} \\cdot \\frac{R^4}{4} = \\frac{\\pi R^4}{4}$。\\n4. **计算质心z坐标 $\\bar{z}$：**\\n   $\\bar{z} = \\frac{M_{xy}}{M} = \\frac{\\pi R^4/4}{2\\pi R^3/3} = \\frac{3R}{8}$。\\n   质心坐标为 $(0, 0, \\frac{3R}{8})$。"
+    },
+    {
+      "id": "C_e10_040",
+      "content": "求密度为 $\\rho(x,y)=1$ 的矩形薄片 $D: 0 \\le x \\le a, 0 \\le y \\le b$ 对x轴和y轴的转动惯量。",
+      "solution_method": "二重积分求转动惯量",
+      "detailed_solution": "1. **求对x轴的转动惯量 $I_x$：**\\n   $$I_x = \\iint_D y^2 \\rho(x,y) d\\sigma = \\int_0^a dx \\int_0^b y^2 dy$$\\n   $$= \\int_0^a dx [\\frac{y^3}{3}]_0^b = \\int_0^a \\frac{b^3}{3} dx = \\frac{b^3}{3} [x]_0^a = \\frac{ab^3}{3}$$\\n   又因为质量 $M=ab$，所以 $I_x = \\frac{1}{3}Mb^2$。\\n2. **求对y轴的转动惯量 $I_y$：**\\n   $$I_y = \\iint_D x^2 \\rho(x,y) d\\sigma = \\int_0^a dx \\int_0^b x^2 dy$$\\n   $$= \\int_0^a x^2 [y]_0^b dx = \\int_0^a bx^2 dx = b[\\frac{x^3}{3}]_0^a = \\frac{a^3b}{3}$$\\n   $I_y = \\frac{1}{3}Ma^2$。"
+    },
+    {
+      "id": "C_e10_041",
+      "content": "求密度均匀的圆盘 $D: x^2+y^2 \\le R^2$ 对圆心（原点）的转动惯量。",
+      "solution_method": "二重积分（极坐标）求转动惯量",
+      "detailed_solution": "设密度为 $\\rho$。\\n1. **确定公式和坐标系：**\\n   对原点的转动惯量 $I_0 = \\iint_D (x^2+y^2)\\rho d\\sigma$。\\n   使用极坐标。$x^2+y^2=r^2, d\\sigma=rdrd\\theta$。\\n   区域 $D'$: $0 \\le r \\le R, 0 \\le \\theta \\le 2\\pi$。\\n2. **建立并计算积分：**\\n   $$I_0 = \\iint_{D'} r^2 \\rho \\cdot rdrd\\theta = \\rho \\int_0^{2\\pi}d\\theta \\int_0^R r^3 dr$$\\n   - $\\int_0^{2\\pi} d\\theta = 2\\pi$。\\n   - $\\int_0^R r^3 dr = [\\frac{r^4}{4}]_0^R = \\frac{R^4}{4}$。\\n   $I_0 = \\rho \\cdot 2\\pi \\cdot \\frac{R^4}{4} = \\frac{\\pi\\rho R^4}{2}$。\\n3. **用质量表示：**\\n   圆盘质量 $M = \\text{密度} \\times \\text{面积} = \\rho \\cdot \\pi R^2$。\\n   所以 $I_0 = (\\rho\\pi R^2) \\frac{R^2}{2} = \\frac{1}{2}MR^2$。"
+    },
+    {
+      "id": "C_e10_042",
+      "content": "求密度为1的均匀球体 $\\Omega: x^2+y^2+z^2 \\le R^2$ 对z轴的转动惯量。",
+      "solution_method": "三重积分求转动惯量",
+      "detailed_solution": "1. **确定公式：**\\n   对z轴的转动惯量 $I_z = \\iiint_{\\Omega} (x^2+y^2) \\rho dV$。这里 $\\rho=1$。\\n2. **使用球面坐标：**\\n   $x^2+y^2 = (\\rho\\sin\\phi\\cos\\theta)^2 + (\\rho\\sin\\phi\\sin\\theta)^2 = \\rho^2\\sin^2\\phi$。\\n   $dV=\\rho^2\\sin\\phi d\\rho d\\phi d\\theta$。\\n   积分限：$0 \\le \\rho \\le R, 0 \\le \\phi \\le \\pi, 0 \\le \\theta \\le 2\\pi$。\\n3. **建立并计算积分：**\\n   $$I_z = \\int_0^{2\\pi}d\\theta \\int_0^{\\pi}d\\phi \\int_0^R (\\rho^2\\sin^2\\phi) \\cdot (\\rho^2\\sin\\phi) d\\rho$$\\n   $$= \\int_0^{2\\pi}d\\theta \\int_0^{\\pi} \\sin^3\\phi d\\phi \\int_0^R \\rho^4 d\\rho$$\\n   - $\\int_0^{2\\pi}d\\theta = 2\\pi$。\\n   - $\\int_0^R \\rho^4 d\\rho = \\frac{R^5}{5}$。\\n   - $\\int_0^{\\pi} \\sin^3\\phi d\\phi = \\int_0^{\\pi} (1-\\cos^2\\phi)\\sin\\phi d\\phi = [-\\cos\\phi+\\frac{\\cos^3\\phi}{3}]_0^{\\pi} = (1-\\frac{1}{3}) - (-1+\\frac{1}{3}) = \\frac{2}{3} - (-\\frac{2}{3}) = \\frac{4}{3}$。\\n   $I_z = 2\\pi \\cdot \\frac{4}{3} \\cdot \\frac{R^5}{5} = \\frac{8\\pi R^5}{15}$。\\n4. **用质量表示：**\\n   球体质量 $M=\\frac{4}{3}\\pi R^3$。\\n   $I_z = (\\frac{4}{3}\\pi R^3) \\frac{2R^2}{5} = \\frac{2}{5}MR^2$。"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "examples": [
+    {
+      "id": "C_e04_001",
+      "content": "判断函数$y = x^2 + 1$的导函数$y' = 2x$是否为$y$的原函数。",
+      "solution_method": "原函数定义判断",
+      "detailed_solution": "根据原函数的定义，如果$F(x)$是$f(x)$的原函数，则$F'(x) = f(x)$。\\n这里需要判断$y' = 2x$是否为$y = x^2 + 1$的原函数。\\n计算$y'$的导数：$(2x)' = 2$，而$y = x^2 + 1$。\\n由于$(2x)' = 2 \\neq x^2 + 1$，所以$y' = 2x$不是$y = x^2 + 1$的原函数。"
+    },
+    {
+      "id": "C_e04_002",
+      "content": "求函数$f(x) = e^x + \\ln x$的一个原函数。",
+      "solution_method": "原函数求解",
+      "detailed_solution": "根据原函数的定义，需要求一个函数$F(x)$使得$F'(x) = f(x) = e^x + \\ln x$。\\n对$f(x)$的各项分别求原函数：\\n1. $e^x$的原函数是$e^x$\\n2. $\\ln x$的原函数是$x\\ln x - x$\\n所以，$f(x) = e^x + \\ln x$的一个原函数是$F(x) = e^x + x\\ln x - x + C$，其中$C$是任意常数。"
+    },
+    {
+      "id": "C_e04_003",
+      "content": "求$x^2$在区间$[-1, 3]$上的原函数$F(x)$，且满足$F(0) = 1$。",
+      "solution_method": "特定条件下的原函数求解",
+      "detailed_solution": "原函数$F(x)$满足$F'(x) = x^2$，所以$F(x) = \\int x^2 dx = \\frac{x^3}{3} + C$。\\n根据条件$F(0) = 1$，有$\\frac{0^3}{3} + C = 1$，即$C = 1$。\\n因此，所求原函数为$F(x) = \\frac{x^3}{3} + 1$。"
+    },
+    {
+      "id": "C_e04_004",
+      "content": "证明连续函数$f(x) = \\sin x$在$\\mathbb{R}$上存在原函数。",
+      "solution_method": "原函数存在定理应用",
+      "detailed_solution": "根据原函数存在定理，如果函数$f(x)$在区间$I$上连续，那么$f(x)$在区间$I$上一定存在原函数。\\n因为$f(x) = \\sin x$在$\\mathbb{R}$上是连续函数，所以$f(x) = \\sin x$在$\\mathbb{R}$上存在原函数。\\n实际上，$F(x) = -\\cos x + C$是$f(x) = \\sin x$的原函数，因为$F'(x) = (-\\cos x)' = \\sin x = f(x)$。"
+    },
+    {
+      "id": "C_e04_005",
+      "content": "在区间$(0, +\\infty)$上，是否每个函数都存在原函数？",
+      "solution_method": "原函数存在性判断",
+      "detailed_solution": "不是每个函数都存在原函数。根据原函数存在定理，在区间$I$上连续的函数在该区间上一定存在原函数。\\n而对于不连续的函数，比如$f(x) = \\begin{cases} 1, & x \\in \\mathbb{Q} \\\\ 0, & x \\notin \\mathbb{Q} \\end{cases}$，在$(0, +\\infty)$上是不存在原函数的，因为这个函数在每一点都不连续。\\n所以，不是区间$(0, +\\infty)$上的每个函数都存在原函数，只有连续函数才能保证存在原函数。"
+    },
+    {
+      "id": "C_e04_006",
+      "content": "已知$f(x) = \\begin{cases} x^2\\sin\\frac{1}{x}, & x \\neq 0 \\\\ 0, & x = 0 \\end{cases}$，判断$f(x)$在$x = 0$处是否连续，以及是否存在原函数。",
+      "solution_method": "连续性与原函数存在性判断",
+      "detailed_solution": "首先判断$f(x)$在$x = 0$处是否连续。\\n$\\lim_{x \\to 0} f(x) = \\lim_{x \\to 0} x^2\\sin\\frac{1}{x}$\\n由于$|\\sin\\frac{1}{x}| \\leq 1$，所以$|x^2\\sin\\frac{1}{x}| \\leq |x^2|$。\\n当$x \\to 0$时，$|x^2| \\to 0$，由夹逼定理得$\\lim_{x \\to 0} x^2\\sin\\frac{1}{x} = 0 = f(0)$。\\n因此，$f(x)$在$x = 0$处连续。\\n又因为$f(x)$在$\\mathbb{R}$上处处连续，根据原函数存在定理，$f(x)$在$\\mathbb{R}$上存在原函数。"
+    },
+    {
+      "id": "C_e04_007",
+      "content": "求$\\int (2x+3)dx$。",
+      "solution_method": "基本积分公式与不定积分性质",
+      "detailed_solution": "应用不定积分的线性性质：\\n$\\int (2x+3)dx = 2\\int x dx + 3\\int dx$\\n$= 2 \\cdot \\frac{x^2}{2} + 3x + C$\\n$= x^2 + 3x + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_008",
+      "content": "求$\\int \\cos 2x dx$。",
+      "solution_method": "基本积分公式应用",
+      "detailed_solution": "使用基本积分公式$\\int \\cos ax dx = \\frac{1}{a}\\sin ax + C$：\\n$\\int \\cos 2x dx = \\frac{1}{2}\\sin 2x + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_009",
+      "content": "求$\\int (x^2 - \\sin x + e^x)dx$。",
+      "solution_method": "不定积分的线性性质",
+      "detailed_solution": "利用不定积分的线性性质：\\n$\\int (x^2 - \\sin x + e^x)dx = \\int x^2 dx - \\int \\sin x dx + \\int e^x dx$\\n$= \\frac{x^3}{3} - (-\\cos x) + e^x + C$\\n$= \\frac{x^3}{3} + \\cos x + e^x + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_010",
+      "content": "证明不定积分的线性性质：$\\int [f(x) + g(x)]dx = \\int f(x)dx + \\int g(x)dx$。",
+      "solution_method": "不定积分性质证明",
+      "detailed_solution": "设$F(x)$是$f(x)$的一个原函数，$G(x)$是$g(x)$的一个原函数。\\n那么，$F'(x) = f(x)$，$G'(x) = g(x)$。\\n考虑函数$H(x) = F(x) + G(x)$，计算其导数：\\n$H'(x) = F'(x) + G'(x) = f(x) + g(x)$。\\n这表明$H(x) = F(x) + G(x)$是$f(x) + g(x)$的一个原函数。\\n因此，$\\int [f(x) + g(x)]dx = F(x) + G(x) + C = \\int f(x)dx + \\int g(x)dx$。"
+    },
+    {
+      "id": "C_e04_011",
+      "content": "求$\\int \\frac{3}{x}dx$。",
+      "solution_method": "不定积分的数乘性质",
+      "detailed_solution": "利用不定积分的数乘性质$\\int kf(x)dx = k\\int f(x)dx$，以及基本积分公式$\\int \\frac{1}{x}dx = \\ln|x| + C$：\\n$\\int \\frac{3}{x}dx = 3\\int \\frac{1}{x}dx = 3\\ln|x| + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_012",
+      "content": "证明不定积分的数乘性质：$\\int k f(x)dx = k \\int f(x)dx$，其中$k$为非零常数。",
+      "solution_method": "不定积分性质证明",
+      "detailed_solution": "设$F(x)$是$f(x)$的一个原函数，即$F'(x) = f(x)$。\\n考虑函数$G(x) = kF(x)$，计算其导数：\\n$G'(x) = k \\cdot F'(x) = k \\cdot f(x)$。\\n这表明$G(x) = kF(x)$是$kf(x)$的一个原函数。\\n因此，$\\int kf(x)dx = kF(x) + C = k\\int f(x)dx$。"
+    },
+    {
+      "id": "C_e04_013",
+      "content": "求$\\int \\frac{1}{1+x^2}dx$。",
+      "solution_method": "基本积分公式应用",
+      "detailed_solution": "根据基本积分公式$\\int \\frac{1}{1+x^2}dx = \\arctan x + C$，可直接得到答案：$\\int \\frac{1}{1+x^2}dx = \\arctan x + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_014",
+      "content": "求$\\int \\sec^2 x dx$。",
+      "solution_method": "基本积分公式应用",
+      "detailed_solution": "根据基本积分公式$\\int \\sec^2 x dx = \\tan x + C$，可直接得到答案：$\\int \\sec^2 x dx = \\tan x + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_015",
+      "content": "求$\\int \\frac{1}{\\sqrt{1-x^2}}dx$。",
+      "solution_method": "基本积分公式应用",
+      "detailed_solution": "根据基本积分公式$\\int \\frac{1}{\\sqrt{1-x^2}}dx = \\arcsin x + C$，可直接得到答案：$\\int \\frac{1}{\\sqrt{1-x^2}}dx = \\arcsin x + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_016",
+      "content": "求$\\int x e^{x^2} dx$。",
+      "solution_method": "第一类换元法（凑微分法）",
+      "detailed_solution": "令$u = x^2$，则$du = 2x dx$，即$x dx = \\frac{1}{2}du$。\\n所以，$\\int x e^{x^2} dx = \\int e^u \\cdot \\frac{1}{2}du = \\frac{1}{2}\\int e^u du = \\frac{1}{2}e^u + C = \\frac{1}{2}e^{x^2} + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_017",
+      "content": "求$\\int \\sin(\\ln x) dx$。",
+      "solution_method": "第一类换元法（凑微分法）",
+      "detailed_solution": "令$u = \\ln x$，则$du = \\frac{1}{x}dx$，即$dx = e^u du$。\\n所以，$\\int \\sin(\\ln x) dx = \\int \\sin u \\cdot e^u du$。\\n使用分部积分法，令$v = \\sin u$，$dw = e^u du$，则$dv = \\cos u du$，$w = e^u$。\\n$\\int \\sin u \\cdot e^u du = \\sin u \\cdot e^u - \\int e^u \\cos u du$\\n再次使用分部积分，令$v = \\cos u$，$dw = e^u du$，则$dv = -\\sin u du$，$w = e^u$。\\n$\\int e^u \\cos u du = \\cos u \\cdot e^u - \\int e^u (-\\sin u) du = \\cos u \\cdot e^u + \\int e^u \\sin u du$\\n所以，$\\int \\sin u \\cdot e^u du = \\sin u \\cdot e^u - \\cos u \\cdot e^u - \\int e^u \\sin u du$\\n将$\\int \\sin u \\cdot e^u du$移到等式左边，得：\\n$2 \\int \\sin u \\cdot e^u du = \\sin u \\cdot e^u - \\cos u \\cdot e^u$\\n$\\int \\sin u \\cdot e^u du = \\frac{1}{2} e^u (\\sin u - \\cos u)$\\n将$u = \\ln x$代回，得：\\n$\\int \\sin(\\ln x) dx = \\frac{1}{2} e^{\\ln x} (\\sin(\\ln x) - \\cos(\\ln x)) = \\frac{1}{2} x (\\sin(\\ln x) - \\cos(\\ln x)) + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_018",
+      "content": "求$\\int \\tan x dx$。",
+      "solution_method": "第一类换元法（凑微分法）",
+      "detailed_solution": "$\\int \\tan x dx = \\int \\frac{\\sin x}{\\cos x} dx$\\n令$u = \\cos x$，则$du = -\\sin x dx$，即$-du = \\sin x dx$。\\n所以，$\\int \\tan x dx = -\\int \\frac{1}{u} du = -\\ln |u| + C = -\\ln |\\cos x| + C = \\ln |\\sec x| + C = \\ln |\\frac{1}{\\cos x}| + C = \\ln |\\sec x| + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_019",
+      "content": "求$\\int \\sqrt{1-x^2} dx$。",
+      "solution_method": "第二类换元法",
+      "detailed_solution": "令$x = \\sin t$，则$dx = \\cos t dt$，且$\\sqrt{1-x^2} = \\sqrt{1-\\sin^2 t} = |\\cos t| = \\cos t$（因为$t$在$[0, \\frac{\\pi}{2}]$时，$x$在$[0, 1]$）。\\n所以，$\\int \\sqrt{1-x^2} dx = \\int \\cos t \\cos t dt = \\int \\cos^2 t dt$。\\n利用半角公式$\\cos^2 t = \\frac{1+\\cos 2t}{2}$，有：\\n$\\int \\cos^2 t dt = \\int \\frac{1+\\cos 2t}{2} dt = \\frac{1}{2}\\int dt + \\frac{1}{2}\\int \\cos 2t dt = \\frac{t}{2} + \\frac{1}{4}\\sin 2t + C = \\frac{t}{2} + \\frac{1}{2}\\sin t \\cos t + C$。\\n由$x = \\sin t$，得$t = \\arcsin x$，且$\\sin t = x$，$\\cos t = \\sqrt{1-x^2}$。\\n所以，$\\int \\sqrt{1-x^2} dx = \\frac{\\arcsin x}{2} + \\frac{1}{2}x\\sqrt{1-x^2} + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_020",
+      "content": "求$\\int \\frac{dx}{\\sqrt{x^2+4}}$。",
+      "solution_method": "第二类换元法",
+      "detailed_solution": "对于含有$\\sqrt{x^2+a^2}$型的积分，可以令$x = 2\\tan t$。\\n此时，$dx = 2\\sec^2 t dt$，且$\\sqrt{x^2+4} = \\sqrt{4\\tan^2 t + 4} = \\sqrt{4(\\tan^2 t + 1)} = 2\\sqrt{\\sec^2 t} = 2|\\sec t| = 2\\sec t$（因为$t$在$(-\\frac{\\pi}{2}, \\frac{\\pi}{2})$时，$\\sec t > 0$）。\\n所以，$\\int \\frac{dx}{\\sqrt{x^2+4}} = \\int \\frac{2\\sec^2 t dt}{2\\sec t} = \\int \\sec t dt$。\\n由于$\\int \\sec t dt = \\ln|\\sec t + \\tan t| + C$，所以：\\n$\\int \\frac{dx}{\\sqrt{x^2+4}} = \\ln|\\sec t + \\tan t| + C$。\\n由$x = 2\\tan t$，得$\\tan t = \\frac{x}{2}$，以及$\\sec t = \\sqrt{1 + \\tan^2 t} = \\sqrt{1 + \\frac{x^2}{4}} = \\frac{\\sqrt{x^2+4}}{2}$。\\n所以，$\\int \\frac{dx}{\\sqrt{x^2+4}} = \\ln|\\frac{\\sqrt{x^2+4}}{2} + \\frac{x}{2}| + C = \\ln|\\frac{\\sqrt{x^2+4} + x}{2}| + C = \\ln|\\sqrt{x^2+4} + x| - \\ln 2 + C = \\ln|\\sqrt{x^2+4} + x| + C_1$，其中$C_1 = C - \\ln 2$为任意常数。"
+    },
+    {
+      "id": "C_e04_021",
+      "content": "求$\\int \\sqrt{\\frac{1+x}{1-x}} dx$。",
+      "solution_method": "第二类换元法",
+      "detailed_solution": "令$t = \\sqrt{\\frac{1+x}{1-x}}$，则$t^2 = \\frac{1+x}{1-x}$。\\n解得$x = \\frac{t^2-1}{t^2+1}$。\\n求导得$dx = \\frac{4t}{(t^2+1)^2} dt$。\\n代入原积分：$\\int \\sqrt{\\frac{1+x}{1-x}} dx = \\int t \\cdot \\frac{4t}{(t^2+1)^2} dt = 4\\int \\frac{t^2}{(t^2+1)^2} dt$。\\n令$u = t^2+1$，则$du = 2t dt$，即$t dt = \\frac{du}{2}$。\\n所以，$4\\int \\frac{t^2}{(t^2+1)^2} dt = 4\\int \\frac{u-1}{u^2} \\cdot \\frac{du}{2t} = 2\\int \\frac{u-1}{u^2} \\cdot \\frac{du}{t}$。\\n而$t = \\sqrt{\\frac{1+x}{1-x}}$，所以$t = \\sqrt{\\frac{u-1}{2}}$。\\n代入：$2\\int \\frac{u-1}{u^2} \\cdot \\frac{du}{\\sqrt{\\frac{u-1}{2}}} = 2\\int \\frac{u-1}{u^2} \\cdot \\frac{du}{\\sqrt{\\frac{u-1}{2}}} = 2\\sqrt{2}\\int \\frac{\\sqrt{u-1}}{u^2} \\cdot du$。\\n这个积分比较复杂，我们换个方法。\\n回到$t = \\sqrt{\\frac{1+x}{1-x}}$，有$x = \\frac{t^2-1}{t^2+1}$。\\n所以$1-x = 1-\\frac{t^2-1}{t^2+1} = \\frac{2}{t^2+1}$，$1+x = 1+\\frac{t^2-1}{t^2+1} = \\frac{2t^2}{t^2+1}$。\\n计算$dx = \\frac{d}{dt}\\left(\\frac{t^2-1}{t^2+1}\\right) dt = \\frac{4t}{(t^2+1)^2} dt$。\\n代入原积分：\\n$\\int \\sqrt{\\frac{1+x}{1-x}} dx = \\int t \\cdot \\frac{4t}{(t^2+1)^2} dt = 4\\int \\frac{t^2}{(t^2+1)^2} dt = 4\\int \\left(\\frac{1}{t^2+1} - \\frac{1}{(t^2+1)^2}\\right) dt$。\\n$= 4\\left(\\arctan t - \\frac{t}{t^2+1}\\right) + C = 4\\arctan t - \\frac{4t}{t^2+1} + C$。\\n回代$t = \\sqrt{\\frac{1+x}{1-x}}$，得：\\n$\\int \\sqrt{\\frac{1+x}{1-x}} dx = 4\\arctan\\sqrt{\\frac{1+x}{1-x}} - \\frac{4\\sqrt{\\frac{1+x}{1-x}}}{\\frac{1+x}{1-x}+1} + C = 4\\arctan\\sqrt{\\frac{1+x}{1-x}} - 2\\sqrt{(1+x)(1-x)} + C$\\n$= 4\\arctan\\sqrt{\\frac{1+x}{1-x}} - 2\\sqrt{1-x^2} + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_022",
+      "content": "求$\\int x e^x dx$。",
+      "solution_method": "分部积分法",
+      "detailed_solution": "使用分部积分公式$\\int u dv = uv - \\int v du$。\\n令$u = x$，$dv = e^x dx$，则$du = dx$，$v = e^x$。\\n代入分部积分公式：\\n$\\int x e^x dx = x e^x - \\int e^x dx = x e^x - e^x + C = e^x(x-1) + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_023",
+      "content": "求$\\int \\ln x dx$。",
+      "solution_method": "分部积分法",
+      "detailed_solution": "使用分部积分公式$\\int u dv = uv - \\int v du$。\\n令$u = \\ln x$，$dv = dx$，则$du = \\frac{1}{x}dx$，$v = x$。\\n代入分部积分公式：\\n$\\int \\ln x dx = x\\ln x - \\int x \\cdot \\frac{1}{x}dx = x\\ln x - \\int dx = x\\ln x - x + C = x(\\ln x - 1) + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_024",
+      "content": "求$\\int x^2 \\cos x dx$。",
+      "solution_method": "分部积分法",
+      "detailed_solution": "使用分部积分公式$\\int u dv = uv - \\int v du$。\\n令$u = x^2$，$dv = \\cos x dx$，则$du = 2x dx$，$v = \\sin x$。\\n代入分部积分公式：\\n$\\int x^2 \\cos x dx = x^2 \\sin x - \\int 2x \\sin x dx$\\n现在需要计算$\\int 2x \\sin x dx = 2\\int x \\sin x dx$。\\n再次使用分部积分法，令$u = x$，$dv = \\sin x dx$，则$du = dx$，$v = -\\cos x$。\\n$\\int x \\sin x dx = -x\\cos x - \\int (-\\cos x) dx = -x\\cos x + \\int \\cos x dx = -x\\cos x + \\sin x + C_1$\\n所以，$\\int x^2 \\cos x dx = x^2 \\sin x - 2(-x\\cos x + \\sin x + C_1) = x^2 \\sin x + 2x\\cos x - 2\\sin x + C$\\n$= x^2 \\sin x + 2x\\cos x - 2\\sin x + C$，其中$C = -2C_1$为任意常数。"
+    },
+    {
+      "id": "C_e04_025",
+      "content": "求$\\int \\frac{1}{x^2 - 3x + 2} dx$。",
+      "solution_method": "有理函数的积分（部分分式分解）",
+      "detailed_solution": "首先将分母因式分解：$x^2 - 3x + 2 = (x-1)(x-2)$。\\n使用部分分式分解：$\\frac{1}{(x-1)(x-2)} = \\frac{A}{x-1} + \\frac{B}{x-2}$。\\n通分得：$1 = A(x-2) + B(x-1)$。\\n令$x = 1$，得$1 = A(1-2) = -A$，所以$A = -1$。\\n令$x = 2$，得$1 = B(2-1) = B$，所以$B = 1$。\\n因此，$\\frac{1}{x^2 - 3x + 2} = \\frac{-1}{x-1} + \\frac{1}{x-2}$。\\n所以，$\\int \\frac{1}{x^2 - 3x + 2} dx = -\\int \\frac{1}{x-1} dx + \\int \\frac{1}{x-2} dx = -\\ln|x-1| + \\ln|x-2| + C = \\ln|\\frac{x-2}{x-1}| + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_026",
+      "content": "求$\\int \\frac{2x+1}{x^2+x+1} dx$。",
+      "solution_method": "有理函数的积分（配方分解）",
+      "detailed_solution": "首先观察到分子的$2x$是分母的导数，可以采用换元法。\\n令$u = x^2+x+1$，则$du = (2x+1)dx$，所以$(2x+1)dx = du$。\\n因此，$\\int \\frac{2x+1}{x^2+x+1} dx = \\int \\frac{1}{u} du = \\ln|u| + C = \\ln|x^2+x+1| + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_027",
+      "content": "求$\\int \\frac{x^2+1}{(x-1)(x^2+x+1)} dx$。",
+      "solution_method": "有理函数的积分（部分分式分解）",
+      "detailed_solution": "使用部分分式分解：$\\frac{x^2+1}{(x-1)(x^2+x+1)} = \\frac{A}{x-1} + \\frac{Bx+C}{x^2+x+1}$。\\n通分得：$x^2+1 = A(x^2+x+1) + (Bx+C)(x-1)$。\\n$x^2+1 = A(x^2+x+1) + (Bx+C)(x-1)$\\n$x^2+1 = Ax^2+Ax+A + Bx^2-Bx + Cx-C$\\n$x^2+1 = (A+B)x^2 + (A-B+C)x + (A-C)$\\n比较系数得：$A+B = 1$，$A-B+C = 0$，$A-C = 1$。\\n从第三个方程得$A = 1+C$。\\n代入第一个方程：$(1+C)+B = 1$，得$B = -C$。\\n代入第二个方程：$(1+C)-(-C)+C = 0$，即$1+C+C+C = 0$，$1+3C = 0$，得$C = -\\frac{1}{3}$。\\n所以$A = 1+C = 1-\\frac{1}{3} = \\frac{2}{3}$，$B = -C = \\frac{1}{3}$。\\n因此，$\\frac{x^2+1}{(x-1)(x^2+x+1)} = \\frac{2/3}{x-1} + \\frac{(1/3)x-1/3}{x^2+x+1}$\\n$= \\frac{2}{3} \\cdot \\frac{1}{x-1} + \\frac{1}{3} \\cdot \\frac{x-1}{x^2+x+1}$。\\n所以，$\\int \\frac{x^2+1}{(x-1)(x^2+x+1)} dx = \\frac{2}{3}\\int \\frac{1}{x-1} dx + \\frac{1}{3}\\int \\frac{x-1}{x^2+x+1} dx$\\n$= \\frac{2}{3}\\ln|x-1| + \\frac{1}{3}\\int \\frac{x-1}{x^2+x+1} dx$。\\n对于$\\int \\frac{x-1}{x^2+x+1} dx$：\\n将$x^2+x+1$配方：$x^2+x+1 = (x+\\frac{1}{2})^2 + \\frac{3}{4}$。\\n令$u = x+\\frac{1}{2}$，则$x = u-\\frac{1}{2}$，$dx = du$，且$x-1 = u-\\frac{3}{2}$。\\n所以，$\\int \\frac{x-1}{x^2+x+1} dx = \\int \\frac{u-\\frac{3}{2}}{u^2+\\frac{3}{4}} du = \\int \\frac{u}{u^2+\\frac{3}{4}} du - \\frac{3}{2}\\int \\frac{1}{u^2+\\frac{3}{4}} du$\\n$= \\frac{1}{2}\\ln|u^2+\\frac{3}{4}| - \\frac{3}{2} \\cdot \\frac{2}{\\sqrt{3}}\\arctan(\\frac{2u}{\\sqrt{3}}) + C$\\n$= \\frac{1}{2}\\ln|x^2+x+1| - \\frac{3}{\\sqrt{3}}\\arctan(\\frac{2(x+\\frac{1}{2})}{\\sqrt{3}}) + C$\\n$= \\frac{1}{2}\\ln|x^2+x+1| - \\frac{3}{\\sqrt{3}}\\arctan(\\frac{2x+1}{\\sqrt{3}}) + C$。\\n因此，$\\int \\frac{x^2+1}{(x-1)(x^2+x+1)} dx = \\frac{2}{3}\\ln|x-1| + \\frac{1}{6}\\ln|x^2+x+1| - \\frac{1}{\\sqrt{3}}\\arctan(\\frac{2x+1}{\\sqrt{3}}) + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_028",
+      "content": "求$\\int \\frac{1}{1+\\sin x} dx$。",
+      "solution_method": "三角函数有理式的积分（万能代换）",
+      "detailed_solution": "使用万能代换$t = \\tan \\frac{x}{2}$，则有：\\n$\\sin x = \\frac{2t}{1+t^2}$，$\\cos x = \\frac{1-t^2}{1+t^2}$，$dx = \\frac{2}{1+t^2}dt$。\\n代入原积分：\\n$\\int \\frac{1}{1+\\sin x} dx = \\int \\frac{1}{1+\\frac{2t}{1+t^2}} \\cdot \\frac{2}{1+t^2}dt$\\n$= \\int \\frac{2}{1+t^2+2t} \\cdot dt = \\int \\frac{2}{(1+t)^2} \\cdot dt$\\n$= -\\frac{2}{1+t} + C = -\\frac{2}{1+\\tan \\frac{x}{2}} + C$。\\n进一步化简：\\n$-\\frac{2}{1+\\tan \\frac{x}{2}} = -2 \\cdot \\frac{\\cos \\frac{x}{2}}{\\cos \\frac{x}{2} + \\sin \\frac{x}{2}} = -2 \\cdot \\frac{\\cos \\frac{x}{2}}{\\sqrt{2} \\sqrt{1+\\sin x}}$。\\n注意到$1+\\sin x = (\\sin \\frac{x}{2} + \\cos \\frac{x}{2})^2$，所以$\\sqrt{1+\\sin x} = |\\sin \\frac{x}{2} + \\cos \\frac{x}{2}|$。\\n当$x \\in (-\\pi, \\pi)$时，$\\sin \\frac{x}{2} + \\cos \\frac{x}{2} > 0$，所以$\\sqrt{1+\\sin x} = \\sin \\frac{x}{2} + \\cos \\frac{x}{2}$。\\n因此，$-\\frac{2}{1+\\tan \\frac{x}{2}} = -\\frac{2\\cos \\frac{x}{2}}{\\sin \\frac{x}{2} + \\cos \\frac{x}{2}}$。\\n所以，$\\int \\frac{1}{1+\\sin x} dx = -\\frac{2\\cos \\frac{x}{2}}{\\sin \\frac{x}{2} + \\cos \\frac{x}{2}} + C = -\\frac{2\\cos \\frac{x}{2}}{\\sin \\frac{x}{2} + \\cos \\frac{x}{2}} + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_029",
+      "content": "求$\\int \\frac{dx}{2+\\sin x}$。",
+      "solution_method": "三角函数有理式的积分（万能代换）",
+      "detailed_solution": "使用万能代换$t = \\tan \\frac{x}{2}$，则有：\\n$\\sin x = \\frac{2t}{1+t^2}$，$\\cos x = \\frac{1-t^2}{1+t^2}$，$dx = \\frac{2}{1+t^2}dt$。\\n代入原积分：\\n$\\int \\frac{dx}{2+\\sin x} = \\int \\frac{\\frac{2}{1+t^2}dt}{2+\\frac{2t}{1+t^2}} = \\int \\frac{2dt}{(1+t^2)(2) + 2t}$\\n$= \\int \\frac{2dt}{2+2t^2+2t} = \\int \\frac{2dt}{2(1+t+t^2)}$\\n$= \\int \\frac{dt}{1+t+t^2}$。\\n进一步处理分母：$1+t+t^2 = (t+\\frac{1}{2})^2 + \\frac{3}{4}$。\\n令$u = t+\\frac{1}{2}$，则$t = u-\\frac{1}{2}$，$dt = du$，且$1+t+t^2 = u^2 + \\frac{3}{4}$。\\n所以，$\\int \\frac{dt}{1+t+t^2} = \\int \\frac{du}{u^2 + \\frac{3}{4}} = \\frac{2}{\\sqrt{3}}\\arctan(\\frac{2u}{\\sqrt{3}}) + C = \\frac{2}{\\sqrt{3}}\\arctan(\\frac{2t+1}{\\sqrt{3}}) + C$\\n$= \\frac{2}{\\sqrt{3}}\\arctan(\\frac{2\\tan\\frac{x}{2}+1}{\\sqrt{3}}) + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_030",
+      "content": "求$\\int \\frac{dx}{1+\\cos x}$。",
+      "solution_method": "三角函数有理式的积分（万能代换）",
+      "detailed_solution": "使用万能代换$t = \\tan \\frac{x}{2}$，则有：\\n$\\sin x = \\frac{2t}{1+t^2}$，$\\cos x = \\frac{1-t^2}{1+t^2}$，$dx = \\frac{2}{1+t^2}dt$。\\n代入原积分：\\n$\\int \\frac{dx}{1+\\cos x} = \\int \\frac{\\frac{2}{1+t^2}dt}{1+\\frac{1-t^2}{1+t^2}} = \\int \\frac{2dt}{1+t^2+1-t^2}$\\n$= \\int \\frac{2dt}{2} = \\int dt = t + C = \\tan \\frac{x}{2} + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_031",
+      "content": "求$\\int \\frac{dx}{\\sqrt{x+\\sqrt{x}}}$。",
+      "solution_method": "简单无理函数的积分（有理化代换）",
+      "detailed_solution": "令$t = \\sqrt{x}$，则$x = t^2$，$dx = 2t dt$。\\n代入原积分：\\n$\\int \\frac{dx}{\\sqrt{x+\\sqrt{x}}} = \\int \\frac{2t dt}{\\sqrt{t^2+t}}$。\\n将$t^2+t$配方：$t^2+t = (t+\\frac{1}{2})^2 - \\frac{1}{4}$。\\n令$u = t+\\frac{1}{2}$，则$t = u-\\frac{1}{2}$，$dt = du$，且$t^2+t = u^2 - \\frac{1}{4}$。\\n所以，$\\int \\frac{2t dt}{\\sqrt{t^2+t}} = \\int \\frac{2(u-\\frac{1}{2}) du}{\\sqrt{u^2 - \\frac{1}{4}}}$\\n$= 2\\int \\frac{u du}{\\sqrt{u^2 - \\frac{1}{4}}} - \\int \\frac{du}{\\sqrt{u^2 - \\frac{1}{4}}}$。\\n对于第一个积分，令$u = \\frac{1}{2}\\sec v$，则$u^2 - \\frac{1}{4} = \\frac{1}{4}\\sec^2 v - \\frac{1}{4} = \\frac{1}{4}\\tan^2 v$，且$\\sqrt{u^2 - \\frac{1}{4}} = \\frac{1}{2}\\tan v$。\\n同时，$du = \\frac{1}{2}\\sec v \\tan v dv$。\\n所以，$2\\int \\frac{u du}{\\sqrt{u^2 - \\frac{1}{4}}} = 2\\int \\frac{\\frac{1}{2}\\sec v \\cdot \\frac{1}{2}\\sec v \\tan v dv}{\\frac{1}{2}\\tan v} = 2\\int \\frac{1}{2}\\sec^2 v dv = \\int \\sec^2 v dv = \\tan v + C$。\\n对于第二个积分，使用公式$\\int \\frac{du}{\\sqrt{u^2-a^2}} = \\ln|u + \\sqrt{u^2-a^2}| + C$（其中$a = \\frac{1}{2}$）：\\n$\\int \\frac{du}{\\sqrt{u^2 - \\frac{1}{4}}} = \\ln|u + \\sqrt{u^2-\\frac{1}{4}}| + C$。\\n因此，$\\int \\frac{2t dt}{\\sqrt{t^2+t}} = \\tan v - \\ln|u + \\sqrt{u^2-\\frac{1}{4}}| + C$。\\n回代$u = t+\\frac{1}{2}$，$t = \\sqrt{x}$，$\\tan v = \\frac{\\sqrt{u^2 - \\frac{1}{4}}}{\\frac{1}{2}} = 2\\sqrt{u^2 - \\frac{1}{4}} = 2\\sqrt{(t+\\frac{1}{2})^2 - \\frac{1}{4}} = 2\\sqrt{t^2+t} = 2\\sqrt{\\sqrt{x}^2 + \\sqrt{x}} = 2\\sqrt{x+\\sqrt{x}}$。\\n所以，$\\int \\frac{dx}{\\sqrt{x+\\sqrt{x}}} = 2\\sqrt{x+\\sqrt{x}} - \\ln|(\\sqrt{x}+\\frac{1}{2}) + \\sqrt{(\\sqrt{x}+\\frac{1}{2})^2 - \\frac{1}{4}}| + C$\\n$= 2\\sqrt{x+\\sqrt{x}} - \\ln|\\sqrt{x}+\\frac{1}{2} + \\sqrt{x+\\sqrt{x}}| + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_032",
+      "content": "求$\\int \\sqrt{1 + \\sqrt{x}} dx$。",
+      "solution_method": "简单无理函数的积分（有理化代换）",
+      "detailed_solution": "令$t = \\sqrt{x}$，则$x = t^2$，$dx = 2t dt$。\\n代入原积分：\\n$\\int \\sqrt{1 + \\sqrt{x}} dx = \\int \\sqrt{1+t} \\cdot 2t dt = 2\\int t\\sqrt{1+t} dt$。\\n令$u = 1+t$，则$t = u-1$，$dt = du$，且$1+t = u$。\\n所以，$2\\int t\\sqrt{1+t} dt = 2\\int (u-1)\\sqrt{u} du = 2\\int (u^{3/2} - u^{1/2}) du$\\n$= 2(\\frac{2}{5}u^{5/2} - \\frac{2}{3}u^{3/2}) + C = 2(\\frac{2}{5}(1+\\sqrt{x})^{5/2} - \\frac{2}{3}(1+\\sqrt{x})^{3/2}) + C$\\n$= \\frac{4}{5}(1+\\sqrt{x})^{5/2} - \\frac{4}{3}(1+\\sqrt{x})^{3/2} + C$，其中$C$为任意常数。"
+    },
+    {
+      "id": "C_e04_033",
+      "content": "求$\\int \\frac{dx}{\\sqrt{x^2+1}}$。",
+      "solution_method": "简单无理函数的积分（有理化代换）",
+      "detailed_solution": "对于含有$\\sqrt{x^2+1}$型的积分，可以使用双曲函数代换$x = \\sinh t$，则$dx = \\cosh t dt$，且$\\sqrt{x^2+1} = \\sqrt{\\sinh^2 t + 1} = \\sqrt{\\cosh^2 t} = \\cosh t$。\\n代入原积分：\\n$\\int \\frac{dx}{\\sqrt{x^2+1}} = \\int \\frac{\\cosh t dt}{\\cosh t} = \\int dt = t + C = \\operatorname{arcsinh} x + C$，其中$C$为任意常数。\\n其中，$\\operatorname{arcsinh} x = \\ln(x + \\sqrt{x^2+1})$。\\n所以，$\\int \\frac{dx}{\\sqrt{x^2+1}} = \\ln(x + \\sqrt{x^2+1}) + C$，其中$C$为任意常数。"
+    }
+  ]
+}

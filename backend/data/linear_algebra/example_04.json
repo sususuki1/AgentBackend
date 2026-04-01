@@ -1,0 +1,172 @@
+{
+  "examples": [
+    {
+      "id": "L_e04_001",
+      "content": "将线性方程组 $ \\begin{cases} 2x_1 - x_2 + 3x_3 = 8 \\\\ x_1 + 4x_2 - x_3 = -1 \\end{cases} $ 写成矩阵形式 $A\\boldsymbol{x} = \\boldsymbol{b}$ 和向量形式。",
+      "solution_method": "线性方程组的表示",
+      "detailed_solution": "1. **矩阵形式 $A\\boldsymbol{x} = \\boldsymbol{b}$：**\\n   - **系数矩阵A** 由方程组左边的系数构成，每一行对应一个方程，每一列对应一个未知数。\\n     $$ A = \\begin{pmatrix} 2 & -1 & 3 \\\\ 1 & 4 & -1 \\end{pmatrix} $$\\n   - **未知数向量x** 由未知数构成列向量。\\n     $$ \\boldsymbol{x} = \\begin{pmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{pmatrix} $$\\n   - **常数向量b** 由方程组右边的常数项构成列向量。\\n     $$ \\boldsymbol{b} = \\begin{pmatrix} 8 \\\\ -1 \\end{pmatrix} $$\\n   所以矩阵形式为：$\\begin{pmatrix} 2 & -1 & 3 \\\\ 1 & 4 & -1 \\end{pmatrix} \\begin{pmatrix} x_1 \\\\ x_2 \\\\ x_3 \\end{pmatrix} = \\begin{pmatrix} 8 \\\\ -1 \\end{pmatrix}$。\\n2. **向量形式：**\\n   向量形式是将系数矩阵A的列向量记为 $\\boldsymbol{\\alpha}_1, \\boldsymbol{\\alpha}_2, \\boldsymbol{\\alpha}_3$，方程组表示为这些列向量的线性组合。\\n   $\\boldsymbol{\\alpha}_1 = \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}, \\boldsymbol{\\alpha}_2 = \\begin{pmatrix} -1 \\\\ 4 \\end{pmatrix}, \\boldsymbol{\\alpha}_3 = \\begin{pmatrix} 3 \\\\ -1 \\end{pmatrix}$。\\n   向量形式为：$x_1\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix} + x_2\\begin{pmatrix} -1 \\\\ 4 \\end{pmatrix} + x_3\\begin{pmatrix} 3 \\\\ -1 \\end{pmatrix} = \\begin{pmatrix} 8 \\\\ -1 \\end{pmatrix}$。"
+    },
+    {
+      "id": "L_e04_002",
+      "content": "用高斯消元法解线性方程组：$ \\begin{cases} x_1 + x_2 + 2x_3 = 4 \\\\ 2x_1 - x_2 + 3x_3 = 9 \\\\ 3x_1 - x_2 - x_3 = 2 \\end{cases} $",
+      "solution_method": "高斯消元法",
+      "detailed_solution": "1. **写出增广矩阵：**\\n   $$ [A|\\boldsymbol{b}] = \\left[ \\begin{array}{ccc|c} 1 & 1 & 2 & 4 \\\\ 2 & -1 & 3 & 9 \\\\ 3 & -1 & -1 & 2 \\end{array} \\right] $$\\n2. **通过初等行变换化为行阶梯形矩阵：**\\n   - $r_2 - 2r_1, r_3 - 3r_1$：\\n     $$ \\rightarrow \\left[ \\begin{array}{ccc|c} 1 & 1 & 2 & 4 \\\\ 0 & -3 & -1 & 1 \\\\ 0 & -4 & -7 & -10 \\end{array} \\right] $$\\n   - $r_3 \\times (-1), r_2 \\times (-1)$：\\n     $$ \\rightarrow \\left[ \\begin{array}{ccc|c} 1 & 1 & 2 & 4 \\\\ 0 & 3 & 1 & -1 \\\\ 0 & 4 & 7 & 10 \\end{array} \\right] $$\\n   - $r_3 - (4/3)r_2$ (为避免分数，可以先做 $3r_3-4r_2$):\\n     $3r_3-4r_2 \\rightarrow (0, 0, 21-4, 30-(-4)) = (0, 0, 17, 34)$。\\n     $$ \\rightarrow \\left[ \\begin{array}{ccc|c} 1 & 1 & 2 & 4 \\\\ 0 & 3 & 1 & -1 \\\\ 0 & 0 & 17 & 34 \\end{array} \\right] $$\\n   - $r_3 \\div 17$：\\n     $$ \\rightarrow \\left[ \\begin{array}{ccc|c} 1 & 1 & 2 & 4 \\\\ 0 & 3 & 1 & -1 \\\\ 0 & 0 & 1 & 2 \\end{array} \\right] $$\\n3. **回代求解：**\\n   阶梯形矩阵对应的方程组为：\\n   $$ \\begin{cases} x_1 + x_2 + 2x_3 = 4 \\\\ 3x_2 + x_3 = -1 \\\\ x_3 = 2 \\end{cases} $$\\n   - 由第三式，得 $x_3=2$。\\n   - 代入第二式，$3x_2+2=-1 \\implies 3x_2=-3 \\implies x_2=-1$。\\n   - 代入第一式，$x_1+(-1)+2(2)=4 \\implies x_1+3=4 \\implies x_1=1$。\\n**结论：** 方程组有唯一解 $x_1=1, x_2=-1, x_3=2$。"
+    },
+    {
+      "id": "L_e04_003",
+      "content": "判断线性方程组 $ \\begin{cases} x_1 + 2x_2 - x_3 = 1 \\\\ 3x_1 - x_2 + 2x_3 = 7 \\\\ x_1 - 5x_2 + 4x_3 = 4 \\end{cases} $ 解的情况。",
+      "solution_method": "利用秩判断解的情况",
+      "detailed_solution": "我们通过计算系数矩阵A和增广矩阵$\\bar{A}$的秩来判断解的情况。\\n1. **对增广矩阵进行初等行变换：**\\n   $$ [A|\\boldsymbol{b}] = \\left[ \\begin{array}{ccc|c} 1 & 2 & -1 & 1 \\\\ 3 & -1 & 2 & 7 \\\\ 1 & -5 & 4 & 4 \\end{array} \\right] $$\\n   - $r_2 - 3r_1, r_3 - r_1$：\\n     $$ \\rightarrow \\left[ \\begin{array}{ccc|c} 1 & 2 & -1 & 1 \\\\ 0 & -7 & 5 & 4 \\\\ 0 & -7 & 5 & 3 \\end{array} \\right] $$\\n   - $r_3 - r_2$：\\n     $$ \\rightarrow \\left[ \\begin{array}{ccc|c} 1 & 2 & -1 & 1 \\\\ 0 & -7 & 5 & 4 \\\\ 0 & 0 & 0 & -1 \\end{array} \\right] $$\\n2. **判断秩：**\\n   - **系数矩阵A的秩：** 变换后的系数矩阵部分(前三列)有两个非零行，所以 $r(A)=2$。\\n   - **增广矩阵$\\bar{A}$的秩：** 变换后的整个增广矩阵有三个非零行，所以 $r(\\bar{A})=3$。\\n3. **根据判别定理得出结论：**\\n   因为 $r(A) = 2 \\ne r(\\bar{A}) = 3$。\\n**结论：** 该线性方程组 **无解**。"
+    },
+    {
+      "id": "L_e04_004",
+      "content": "a, b为何值时，线性方程组 $ \\begin{cases} x_1 + x_2 + x_3 = 1 \\\\ x_1 + 2x_2 + 4x_3 = 2 \\\\ x_1 + 3x_2 + ax_3 = b \\end{cases} $ 有唯一解、无穷多解、无解？",
+      "solution_method": "含参数线性方程组的讨论",
+      "detailed_solution": "我们对增广矩阵进行初等行变换。\\n1. **行变换：**\\n   $$ [A|\\boldsymbol{b}] = \\left[ \\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 1 & 2 & 4 & 2 \\\\ 1 & 3 & a & b \\end{array} \\right] $$\\n   - $r_2 - r_1, r_3 - r_1$：\\n     $$ \\rightarrow \\left[ \\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 0 & 1 & 3 & 1 \\\\ 0 & 2 & a-1 & b-1 \\end{array} \\right] $$\\n   - $r_3 - 2r_2$：\\n     $$ \\rightarrow \\left[ \\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 0 & 1 & 3 & 1 \\\\ 0 & 0 & (a-1)-6 & (b-1)-2 \\end{array} \\right] = \\left[ \\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 0 & 1 & 3 & 1 \\\\ 0 & 0 & a-7 & b-3 \\end{array} \\right] $$\\n2. **根据秩进行讨论：**\\n   - **有唯一解：** 当 $r(A)=r(\\bar{A})=3$ (未知数个数) 时。\\n     这需要第三行的主元 $a-7 \\ne 0$。\\n     所以，当 $a \\ne 7$ 时，无论b取何值，方程组都有唯一解。\\n   - **有无穷多解：** 当 $r(A)=r(\\bar{A}) < 3$ 时。\\n     这需要第三行全为0，即 $a-7=0$ 且 $b-3=0$。\\n     所以，当 $a=7$ 且 $b=3$ 时，方程组有无穷多解。\\n   - **无解：** 当 $r(A) \\ne r(\\bar{A})$ 时。\\n     这需要系数矩阵的秩小于增广矩阵的秩，即 $a-7=0$ 且 $b-3 \\ne 0$。\\n     所以，当 $a=7$ 且 $b \\ne 3$ 时，方程组无解。\\n**结论：**\\n   - 当 $a \\ne 7$ 时，方程组有唯一解。\\n   - 当 $a=7, b=3$ 时，方程组有无穷多解。\\n   - 当 $a=7, b \\ne 3$ 时，方程组无解。"
+    },
+    {
+      "id": "L_e04_005",
+      "content": "求齐次线性方程组 $ \\begin{cases} x_1 + x_2 - 3x_3 = 0 \\\\ 2x_1 + x_2 - 2x_3 = 0 \\\\ x_1 + 2x_2 - 5x_3 = 0 \\end{cases} $ 的基础解系和通解。",
+      "solution_method": "求解齐次方程组的基础解系",
+      "detailed_solution": "1. **对系数矩阵A进行行变换：**\\n   $$ A = \\begin{pmatrix} 1 & 1 & -3 \\\\ 2 & 1 & -2 \\\\ 1 & 2 & -5 \\end{pmatrix} $$\\n   $r_2-2r_1, r_3-r_1$：\\n   $$ \\rightarrow \\begin{pmatrix} 1 & 1 & -3 \\\\ 0 & -1 & 4 \\\\ 0 & 1 & -2 \\end{pmatrix} $$\\n   $r_3+r_2$：\\n   $$ \\rightarrow \\begin{pmatrix} 1 & 1 & -3 \\\\ 0 & -1 & 4 \\\\ 0 & 0 & 2 \\end{pmatrix} $$\\n2. **判断解的情况：**\\n   矩阵A的秩 $r(A)=3$。未知数个数 $n=3$。\\n   因为 $r(A)=n$，所以该齐次方程组只有唯一的零解。\\n   基础解系不存在（或为空集），解空间的维数为 $n-r(A)=3-3=0$。\\n**结论：** 该方程组只有零解 $\\boldsymbol{x}=(0,0,0)^T$。没有基础解系，其通解就是零解本身。"
+    },
+    {
+      "id": "L_e04_006",
+      "content": "求齐次线性方程组 $ \\begin{cases} x_1 - 2x_2 + 3x_3 - x_4 = 0 \\\\ 3x_1 - x_2 + 5x_3 - 3x_4 = 0 \\\\ 2x_1 + x_2 + 2x_3 - 2x_4 = 0 \\end{cases} $ 的基础解系。",
+      "solution_method": "求解齐次方程组的基础解系",
+      "detailed_solution": "1. **对系数矩阵A进行行变换，化为最简行阶梯形：**\\n   $$ A = \\begin{pmatrix} 1 & -2 & 3 & -1 \\\\ 3 & -1 & 5 & -3 \\\\ 2 & 1 & 2 & -2 \\end{pmatrix} $$\\n   $r_2-3r_1, r_3-2r_1$：\\n   $$ \\rightarrow \\begin{pmatrix} 1 & -2 & 3 & -1 \\\\ 0 & 5 & -4 & 0 \\\\ 0 & 5 & -4 & 0 \\end{pmatrix} $$\\n   $r_3-r_2$：\\n   $$ \\rightarrow \\begin{pmatrix} 1 & -2 & 3 & -1 \\\\ 0 & 5 & -4 & 0 \\\\ 0 & 0 & 0 & 0 \\end{pmatrix} $$\\n   $r_2 \\div 5$: $\\rightarrow \\begin{pmatrix} 1 & -2 & 3 & -1 \\\\ 0 & 1 & -4/5 & 0 \\\\ 0 & 0 & 0 & 0 \\end{pmatrix}$。\\n   $r_1+2r_2$: $\\rightarrow \\begin{pmatrix} 1 & 0 & 7/5 & -1 \\\\ 0 & 1 & -4/5 & 0 \\\\ 0 & 0 & 0 & 0 \\end{pmatrix}$。\\n2. **确定维数和自由变量：**\\n   $r(A)=2, n=4$。解空间的维数是 $n-r(A)=4-2=2$。基础解系包含2个向量。\\n   主元是 $x_1, x_2$。自由变量是 $x_3, x_4$。\\n3. **求解基础解系：**\\n   方程组为 $\\begin{cases} x_1 + 7/5 x_3 - x_4 = 0 \\\\ x_2 - 4/5 x_3 = 0 \\end{cases} \\implies \\begin{cases} x_1 = -7/5 x_3 + x_4 \\\\ x_2 = 4/5 x_3 \\end{cases}$。\\n   - 令 $x_3=1, x_4=0$ (为避免分数，可令$x_3=5, x_4=0$)：\\n     令 $x_3=5, x_4=0$，得 $x_1=-7, x_2=4$。基础解系第一个向量 $\\boldsymbol{\\eta}_1 = (-7, 4, 5, 0)^T$。\\n   - 令 $x_3=0, x_4=1$：\\n     得 $x_1=1, x_2=0$。基础解系第二个向量 $\\boldsymbol{\\eta}_2 = (1, 0, 0, 1)^T$。\\n**结论：** 该方程组的基础解系为 $\\{ (-7, 4, 5, 0)^T, (1, 0, 0, 1)^T \\}$。"
+    },
+    {
+      "id": "L_e04_007",
+      "content": "设 $\\boldsymbol{\\xi}_1=(1,0,2,1)^T$ 和 $\\boldsymbol{\\xi}_2=(0,1,1,3)^T$ 是某非齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的两个解。求其对应的齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的一个非零解。",
+      "solution_method": "非齐次线性方程组解的性质",
+      "detailed_solution": "根据非齐次线性方程组解的性质，若 $\\boldsymbol{\\xi}_1$ 和 $\\boldsymbol{\\xi}_2$ 都是 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的解，则它们的差 $\\boldsymbol{\\eta} = \\boldsymbol{\\xi}_1 - \\boldsymbol{\\xi}_2$ 必为对应的齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的解。\\n1. **计算差向量：**\\n   $\\boldsymbol{\\eta} = \\boldsymbol{\\xi}_1 - \\boldsymbol{\\xi}_2 = (1,0,2,1)^T - (0,1,1,3)^T$。\\n   $= (1-0, 0-1, 2-1, 1-3)^T$。\\n   $= (1, -1, 1, -2)^T$。\\n2. **验证：**\\n   $A\\boldsymbol{\\xi}_1 = \\boldsymbol{b}$。\\n   $A\\boldsymbol{\\xi}_2 = \\boldsymbol{b}$。\\n   $A(\\boldsymbol{\\xi}_1 - \\boldsymbol{\\xi}_2) = A\\boldsymbol{\\xi}_1 - A\\boldsymbol{\\xi}_2 = \\boldsymbol{b} - \\boldsymbol{b} = \\boldsymbol{0}$。\\n   所以 $\\boldsymbol{\\xi}_1 - \\boldsymbol{\\xi}_2$ 确实是齐次方程组的解。由于 $\\boldsymbol{\\xi}_1 \\ne \\boldsymbol{\\xi}_2$，它们的差不为零向量。\\n**结论：** 对应齐次线性方程组的一个非零解是 $(1, -1, 1, -2)^T$。"
+    },
+    {
+      "id": "L_e04_008",
+      "content": "已知非齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的一个特解为 $\\boldsymbol{\\xi}^*=(1,1,1,1)^T$，其导出组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的一个基础解系为 $\\boldsymbol{\\eta}_1=(1,0,1,0)^T, \\boldsymbol{\\eta}_2=(0,1,0,1)^T$。写出 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的通解。",
+      "solution_method": "非齐次线性方程组解的结构",
+      "detailed_solution": "根据非齐次线性方程组解的结构定理，其通解等于“对应齐次线性方程组的通解”加上“非齐次方程组的一个特解”。\\n1. **写出对应齐次组的通解：**\\n   $A\\boldsymbol{x}=\\boldsymbol{0}$ 的通解是其基础解系的任意线性组合。\\n   $\\boldsymbol{x}_h = k_1\\boldsymbol{\\eta}_1 + k_2\\boldsymbol{\\eta}_2 = k_1(1,0,1,0)^T + k_2(0,1,0,1)^T$，其中 $k_1, k_2$ 是任意常数。\\n2. **加上非齐次组的特解：**\\n   $A\\boldsymbol{x}=\\boldsymbol{b}$ 的通解 $\\boldsymbol{x} = \\boldsymbol{x}_h + \\boldsymbol{\\xi}^*$。\\n   $\\boldsymbol{x} = k_1\\begin{pmatrix} 1 \\\\ 0 \\\\ 1 \\\\ 0 \\end{pmatrix} + k_2\\begin{pmatrix} 0 \\\\ 1 \\\\ 0 \\\\ 1 \\end{pmatrix} + \\begin{pmatrix} 1 \\\\ 1 \\\\ 1 \\\\ 1 \\end{pmatrix}$。\\n**结论：** 该非齐次线性方程组的通解为 $\\boldsymbol{x} = k_1(1,0,1,0)^T + k_2(0,1,0,1)^T + (1,1,1,1)^T$，其中 $k_1, k_2$ 为任意常数。"
+    },
+    {
+      "id": "L_e04_009",
+      "content": "求解非齐次线性方程组 $ \\begin{cases} x_1 + x_2 - x_3 = 2 \\\\ 2x_1 - x_2 + 3x_3 = 1 \\\\ 4x_1 + x_2 + x_3 = 5 \\end{cases} $ 的通解。",
+      "solution_method": "高斯消元法求非齐次方程组通解",
+      "detailed_solution": "1. **对增广矩阵进行行变换：**\\n   $$ [A|\\boldsymbol{b}] = \\left[ \\begin{array}{ccc|c} 1 & 1 & -1 & 2 \\\\ 2 & -1 & 3 & 1 \\\\ 4 & 1 & 1 & 5 \\end{array} \\right] $$\\n   $r_2-2r_1, r_3-4r_1$：\\n   $$ \\rightarrow \\left[ \\begin{array}{ccc|c} 1 & 1 & -1 & 2 \\\\ 0 & -3 & 5 & -3 \\\\ 0 & -3 & 5 & -3 \\end{array} \\right] $$\\n   $r_3-r_2$：\\n   $$ \\rightarrow \\left[ \\begin{array}{ccc|c} 1 & 1 & -1 & 2 \\\\ 0 & -3 & 5 & -3 \\\\ 0 & 0 & 0 & 0 \\end{array} \\right] $$\\n2. **判断解的情况：**\\n   $r(A)=2, r(\\bar{A})=2, n=3$。因为 $r(A)=r(\\bar{A}) < n$，所以方程组有无穷多解。\\n3. **求对应齐次组的基础解系：**\\n   令 $A\\boldsymbol{x}=\\boldsymbol{0}$，其系数矩阵行变换后为 $\\begin{pmatrix} 1 & 1 & -1 \\\\ 0 & -3 & 5 \\end{pmatrix}$。\\n   方程组为 $\\begin{cases} x_1+x_2-x_3=0 \\\\ -3x_2+5x_3=0 \\end{cases}$。\\n   $x_3$ 是自由变量。令 $x_3=1$，则 $-3x_2+5=0 \\implies x_2=5/3$。\\n   $x_1+5/3-1=0 \\implies x_1=-2/3$。\\n   为避免分数，可令 $x_3=3$，则 $x_2=5, x_1=-2$。\\n   基础解系 $\\boldsymbol{\\eta} = (-2, 5, 3)^T$。\\n   齐次组通解为 $k(-2,5,3)^T$。\\n4. **求非齐次组的一个特解：**\\n   在行变换后的方程组 $\\begin{cases} x_1+x_2-x_3=2 \\\\ -3x_2+5x_3=-3 \\end{cases}$ 中，令自由变量 $x_3=0$。\\n   则 $-3x_2=-3 \\implies x_2=1$。\\n   $x_1+1-0=2 \\implies x_1=1$。\\n   所以一个特解是 $\\boldsymbol{\\xi}^* = (1,1,0)^T$。\\n5. **写出通解：**\\n   通解 = 齐次通解 + 特解。\\n**结论：** 通解为 $\\boldsymbol{x} = k(-2, 5, 3)^T + (1, 1, 0)^T$，其中k为任意常数。"
+    },
+    {
+      "id": "L_e04_010",
+      "content": "设 $A$ 是一个 $m \\times n$ 矩阵。若 $m < n$，证明齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 必有非零解。",
+      "solution_method": "利用秩与未知数个数的关系",
+      "detailed_solution": "1. **回顾有非零解的条件：**\\n   n元齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 有非零解的充分必要条件是其系数矩阵A的秩 $r(A) < n$。\\n2. **分析矩阵的秩：**\\n   矩阵的秩定义为其行秩或列秩，即线性无关的行或列向量的最大数目。\\n   矩阵的秩不会超过其行数，也不会超过其列数。\\n   即 $r(A) \\le \\min(m, n)$。\\n3. **利用已知条件 $m < n$：**\\n   因为 $m < n$，所以 $\\min(m, n) = m$。\\n   因此，我们有 $r(A) \\le m$。\\n   结合已知条件，我们得到 $r(A) \\le m < n$。\\n4. **得出结论：**\\n   由于我们证明了 $r(A) < n$，根据定理，该齐次线性方程组必有非零解。\\n**结论：** 证明完毕。这个结论说明，方程个数少于未知数个数的齐次线性方程组，必然有无穷多解（因为至少有非零解，而齐次解的任意倍数仍是解）。"
+    },
+    {
+      "id": "L_e04_011",
+      "content": "若非齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 无解，则其系数矩阵A的秩 $r(A)$ 与其行数m有何关系？",
+      "solution_method": "有解判别定理的应用",
+      "detailed_solution": "1. **回顾无解的条件：**\\n   非齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 无解的充要条件是 $r(A) \\ne r([A|\\boldsymbol{b}])$，即 $r(A) < r([A|\\boldsymbol{b}])$。\\n2. **分析增广矩阵的秩：**\\n   增广矩阵 $[A|\\boldsymbol{b}]$ 是在A的基础上增加了一列得到的。\\n   因此，增广矩阵的秩要么等于原矩阵的秩，要么比原矩阵的秩大1。\\n   即 $r([A|\\boldsymbol{b}]) = r(A)$ 或 $r([A|\\boldsymbol{b}]) = r(A)+1$。\\n   结合无解的条件，可知当方程组无解时，必然有 $r([A|\\boldsymbol{b}]) = r(A)+1$。\\n3. **分析与行数m的关系：**\\n   矩阵的秩不大于其行数。对于 $m \\times (n+1)$ 的增广矩阵 $[A|\\boldsymbol{b}]$，我们有 $r([A|\\boldsymbol{b}]) \\le m$。\\n   将 $r([A|\\boldsymbol{b}]) = r(A)+1$ 代入，得到 $r(A)+1 \\le m$。\\n   即 $r(A) \\le m-1$。\\n**结论：** 如果非齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 无解，则其系数矩阵A的秩必小于其行数m，即 $r(A) < m$。"
+    },
+    {
+      "id": "L_e04_012",
+      "content": "设 $A$ 为 $n \\times n$ 方阵，$\\boldsymbol{b}$为n维列向量。若对任意的 $\\boldsymbol{b}$，方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 恒有唯一解，证明 $A$ 可逆。",
+      "solution_method": "矩阵可逆的等价条件",
+      "detailed_solution": "这是一个证明矩阵可逆的等价条件的问题。\\n1. **分析“恒有唯一解”的条件：**\\n   - 方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 有解的条件是 $r(A)=r([A|\\boldsymbol{b}])$。\\n   - 方程组有唯一解的条件是 $r(A)=r([A|\\boldsymbol{b}])=n$ (n为未知数个数)。\\n   - “对任意的 $\\boldsymbol{b}$” 都成立，意味着无论 $\\boldsymbol{b}$ 取何值，$r(A)=r([A|\\boldsymbol{b}])=n$ 都必须成立。\\n2. **推导 $r(A)$ 的值：**\\n   增广矩阵 $[A|\\boldsymbol{b}]$ 的秩最大为n（因为它只有n行）。如果 $r(A)<n$，我们总可以构造一个 $\\boldsymbol{b}$ 使得增广矩阵的秩变为 $r(A)+1$，从而导致 $r(A) \ne r([A|\\boldsymbol{b}])$ 而无解，或者 $r(A)=r([A|\\boldsymbol{b}])=r(A)<n$ 而有无穷多解。这与“恒有唯一解”矛盾。\\n   因此，要保证对任意 $\\boldsymbol{b}$ 都有唯一解，必须有 $r(A)=n$。\\n3. **与可逆性建立联系：**\\n   对于n阶方阵A，其秩 $r(A)=n$ 是矩阵A可逆（非奇异）的其中一个充分必要条件。\\n   当 $r(A)=n$ 时，其行列式 $|A| \\ne 0$，因此A可逆。\\n**结论：** 证明完毕。n阶方阵A可逆的等价条件之一就是对于任意n维向量 $\\boldsymbol{b}$，方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 都有唯一解。"
+    },
+    {
+      "id": "L_e04_013",
+      "content": "已知4元齐次线性方程组的基础解系为 $\\boldsymbol{\\eta}_1=(2,-3,1,0)^T, \\boldsymbol{\\eta}_2=(1,-2,0,1)^T$。求该方程组的通解。",
+      "solution_method": "齐次线性方程组的通解",
+      "detailed_solution": "齐次线性方程组的通解是其基础解系的任意线性组合。\\n1. **确定基础解系：**\\n   题目已经给出了基础解系 $\\{\\boldsymbol{\\eta}_1, \\boldsymbol{\\eta}_2\\}$。\\n   $\\boldsymbol{\\eta}_1 = (2,-3,1,0)^T$。\\n   $\\boldsymbol{\\eta}_2 = (1,-2,0,1)^T$。\\n2. **写出通解：**\\n   通解 $\\boldsymbol{x}$ 是基础解系中所有向量的线性组合。\\n   $\\boldsymbol{x} = k_1\\boldsymbol{\\eta}_1 + k_2\\boldsymbol{\\eta}_2$，其中 $k_1, k_2$ 是任意常数。\\n**结论：** 该方程组的通解为 $\\boldsymbol{x} = k_1\\begin{pmatrix} 2 \\\\ -3 \\\\ 1 \\\\ 0 \\end{pmatrix} + k_2\\begin{pmatrix} 1 \\\\ -2 \\\\ 0 \\\\ 1 \\end{pmatrix}$，其中 $k_1, k_2$ 为任意常数。"
+    },
+    {
+      "id": "L_e04_014",
+      "content": "设4阶方阵A的秩为2，求齐次方程组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的解空间的维数。",
+      "solution_method": "解空间的维数",
+      "detailed_solution": "齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的解空间的维数由以下公式确定：\\n维数 = 未知数个数(n) - 系数矩阵的秩(r(A))。\\n1. **确定未知数个数n：**\\n   A是4阶方阵，这意味着它是一个 $4 \\times 4$ 矩阵。方程组有4个未知数，所以 n=4。\\n2. **确定系数矩阵的秩r(A)：**\\n   题目已知 $r(A)=2$。\\n3. **计算维数：**\\n   维数 = $n - r(A) = 4 - 2 = 2$。\\n**结论：** 该齐次方程组的解空间的维数是2。这意味着其基础解系由2个线性无关的解向量构成。"
+    },
+    {
+      "id": "L_e04_015",
+      "content": "设n阶矩阵A满足 $A^2=O$ (零矩阵)。证明方程组 $(E-A)\\boldsymbol{x}=\\boldsymbol{b}$ 对任意向量 $\\boldsymbol{b}$ 都有唯一解。",
+      "solution_method": "利用矩阵可逆性判断解的情况",
+      "detailed_solution": "对于n元线性方程组 $C\\boldsymbol{x}=\\boldsymbol{b}$，如果系数矩阵C是可逆的（即非奇异的），那么方程组对任意$\\boldsymbol{b}$都有唯一解 $\\boldsymbol{x}=C^{-1}\\boldsymbol{b}$。\\n1. **确定系数矩阵：**\\n   本题的系数矩阵是 $C = E-A$。\\n2. **判断 $E-A$ 是否可逆：**\\n   在例题e02_035的推广中，若 $A^k=O$，则 $E-A$ 可逆，且 $(E-A)^{-1}=E+A+A^2+...+A^{k-1}$。\\n   本题中，$A^2=O$，所以我们可以验证 $(E-A)(E+A) = E^2+EA-AE-A^2 = E+A-A-A^2 = E-A^2$。\\n   因为 $A^2=O$，所以 $(E-A)(E+A)=E$。\\n   根据逆矩阵的定义，矩阵 $E-A$ 是可逆的，其逆矩阵为 $E+A$。\\n3. **得出结论：**\\n   由于系数矩阵 $E-A$ 可逆，所以方程组 $(E-A)\\boldsymbol{x}=\\boldsymbol{b}$ 对任意向量 $\\boldsymbol{b}$ 都有唯一的解。\\n**结论：** 证明完毕。其唯一解为 $\\boldsymbol{x}=(E-A)^{-1}\\boldsymbol{b}=(E+A)\\boldsymbol{b}$。"
+    },
+    {
+      "id": "L_e04_016",
+      "content": "设向量 $\\boldsymbol{\\alpha}_1=(1,1,0)^T, \\boldsymbol{\\alpha}_2=(1,0,1)^T, \\boldsymbol{\\alpha}_3=(0,1,1)^T$ 是非齐次方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的三个解。求 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的通解。",
+      "solution_method": "非齐次解的性质与解的结构",
+      "detailed_solution": "1. **求对应齐次组的解：**\\n   根据非齐次解的性质，任意两个解的差是对应齐次组的解。\\n   - $\\boldsymbol{\\eta}_1 = \\boldsymbol{\\alpha}_1 - \\boldsymbol{\\alpha}_3 = (1,0,-1)^T$ 是 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的解。\\n   - $\\boldsymbol{\\eta}_2 = \\boldsymbol{\\alpha}_2 - \\boldsymbol{\\alpha}_3 = (1,-1,0)^T$ 是 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的解。\\n2. **判断 $\\boldsymbol{\\eta}_1, \\boldsymbol{\\eta}_2$ 是否构成基础解系：**\\n   $\\boldsymbol{\\eta}_1, \\boldsymbol{\\eta}_2$ 显然线性无关（不成比例）。\\n   我们需要知道解空间的维数 $n-r(A)$。这里 $n=3$。\\n   由于存在非零解，所以 $r(A) < 3$。又因为方程组有解，所以 $r(A)=r(\\bar{A})$。\\n   $A\\boldsymbol{\\eta}_1=\\boldsymbol{0}, A\\boldsymbol{\\eta}_2=\\boldsymbol{0}$ 意味着 $A\\begin{pmatrix} 1 & 1 \\\\ 0 & -1 \\\\ -1 & 0 \\end{pmatrix} = O$。这说明 $r(A) \\le 3-2 = 1$。\\n   如果 $r(A)=1$，那么 $\\boldsymbol{\\eta}_1, \\boldsymbol{\\eta}_2$ 应该线性相关，矛盾。所以这个假设不成立。\\n   重新考虑：我们有3个不同的解，说明解不唯一，所以必有无穷多解，因此 $r(A)<3$。\\n   $A(\\boldsymbol{\\alpha}_1-\\boldsymbol{\\alpha}_2)=(0,1,-1)^T$。$A(\\boldsymbol{\\alpha}_1-\\boldsymbol{\\alpha}_3)=(1,0,-1)^T$。\\n   向量 $(0,1,-1)^T, (1,0,-1)^T$ 线性无关，所以解空间的维数至少为2。\\n   因此 $n-r(A) \\ge 2 \\implies 3-r(A) \\ge 2 \\implies r(A) \\le 1$。\\n   如果 $r(A)=1$，则解空间维数为2，$\\boldsymbol{\\eta}_1, \\boldsymbol{\\eta}_2$ 构成基础解系。\\n3. **写出通解：**\\n   - 齐次组通解为 $k_1\\boldsymbol{\\eta}_1 + k_2\\boldsymbol{\\eta}_2 = k_1(1,0,-1)^T + k_2(1,-1,0)^T$。\\n   - 非齐次组的特解可以是给出的任意一个解，例如 $\\boldsymbol{\\alpha}_3=(0,1,1)^T$。\\n   - 非齐次组的通解 = 齐次通解 + 特解。\\n**结论：** 通解为 $\\boldsymbol{x} = k_1(1,0,-1)^T + k_2(1,-1,0)^T + (0,1,1)^T$，其中 $k_1, k_2$ 为任意常数。"
+    },
+    {
+      "id": "L_e04_017",
+      "content": "已知 $A=\\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 2 & a \\\\ 1 & 4 & a^2 \\end{pmatrix}$，$\\boldsymbol{b}=\\begin{pmatrix} 1 \\\\ 2 \\\\ 4 \\end{pmatrix}$。已知 $r(A)=2$，求a的值，并求方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的解。",
+      "solution_method": "利用秩求解并解方程",
+      "detailed_solution": "1. **利用 $r(A)=2$ 求a：**\\n   矩阵A的秩为2，意味着其行列式为0（因为如果是3则可逆，秩为3）。\\n   $|A| = \\begin{vmatrix} 1 & 1 & 1 \\\\ 1 & 2 & a \\\\ 1 & 4 & a^2 \\end{vmatrix}$。这是一个范德蒙德行列式的转置，其变量为 $1, 2, a$。\\n   $|A| = (2-1)(a-1)(a-2) = (a-1)(a-2)$。\\n   $|A|=0 \\implies (a-1)(a-2)=0 \\implies a=1$ 或 $a=2$。\\n   - 若a=1，第二列和第三列相同，秩为2。\\n   - 若a=2，第一列和第三列相同(不對)。$A=\\begin{pmatrix} 1&1&1\\\\1&2&2\\\\1&4&4\\end{pmatrix}$，第二列和第三列相同，秩为2。\\n   所以 $a=1$ 或 $a=2$。\\n2. **对方程组求解，判断a的值：**\\n   方程组要有解，必须满足 $r(A)=r([A|\\boldsymbol{b}])$。已知 $r(A)=2$。\\n   - **当a=1时：**\\n     $[A|b] = \\left[ \\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 1 & 2 & 1 & 2 \\\\ 1 & 4 & 1 & 4 \\end{array} \\right] \\xrightarrow[r_3-r_1]{r_2-r_1} \\left[ \\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 3 & 0 & 3 \\end{array} \\right] \\xrightarrow{r_3-3r_2} \\left[ \\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 0 & 0 & 0 \\end{array} \\right]$。\\n     此时 $r([A|b])=2=r(A)$，方程组有解。\\n   - **当a=2时：**\\n     $[A|b] = \\left[ \\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\\\ 1 & 2 & 2 & 2 \\\\ 1 & 4 & 4 & 4 \\end{array} \\right]$。第二、三行分别是第一行的2倍和4倍。$r(A)=2, r([A|b])=2$。不对。\\n     $r_2-r_1, r_3-r_1$: $\\left[ \\begin{array}{ccc|c} 1&1&1&1 \\\\ 0&1&1&1 \\\\ 0&3&3&3 \\end{array} \\right] \\rightarrow \\left[ \\begin{array}{ccc|c} 1&1&1&1 \\\\ 0&1&1&1 \\\\ 0&0&0&0 \\end{array} \\right]$。\\n     此时 $r([A|b])=2=r(A)$，也有解。\\n     题目可能有歧义，我们以a=1为例求解。\\n3. **求解 (当a=1时)：**\\n   行最简形为 $\\begin{pmatrix} 1&0&1&0 \\\\ 0&1&0&1 \\end{pmatrix}$。方程为 $\\begin{cases} x_1+x_3=0 \\\\ x_2=1 \\end{cases}$。\\n   $x_3$为自由变量。令 $x_3=k$,则 $x_1=-k$。\\n**结论：** 当a=1时，$r(A)=2$，通解为 $\\boldsymbol{x} = k(-1,0,1)^T + (0,1,0)^T$。当a=2时，$r(A)=2$，通解为 $\\boldsymbol{x}=k(0,-1,1)^T+(1,0,0)^T$。"
+    },
+    {
+      "id": "L_e04_018",
+      "content": "若n元齐次线性方程组 $A_{m \\times n}\\boldsymbol{x}=\\boldsymbol{0}$ 的系数矩阵的秩为r，则其任意两个线性无关的解 $\\boldsymbol{\\eta}_1, \\boldsymbol{\\eta}_2$ 的线性组合 $c_1\\boldsymbol{\\eta}_1+c_2\\boldsymbol{\\eta}_2$ 都是该方程组的解吗？",
+      "solution_method": "解空间的性质",
+      "detailed_solution": "是的，都是该方程组的解。\\n1. **解集的向量空间特性：**\\n   齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的解集构成一个向量空间，称为解空间。\\n   根据向量空间的定义，它必须对向量的加法和数乘运算封闭。\\n2. **验证封闭性：**\\n   - 设 $\\boldsymbol{\\eta}_1, \\boldsymbol{\\eta}_2$ 是方程组的解，则 $A\\boldsymbol{\\eta}_1=\\boldsymbol{0}$ 且 $A\\boldsymbol{\\eta}_2=\\boldsymbol{0}$。\\n   - 设 $c_1, c_2$ 是任意常数。\\n   - 考虑线性组合 $\\boldsymbol{\\eta} = c_1\\boldsymbol{\\eta}_1+c_2\\boldsymbol{\\eta}_2$。\\n   - 将其代入方程的左边：\\n     $A\\boldsymbol{\\eta} = A(c_1\\boldsymbol{\\eta}_1+c_2\\boldsymbol{\\eta}_2)$。\\n   - 根据矩阵乘法的分配律和结合律：\\n     $= A(c_1\\boldsymbol{\\eta}_1) + A(c_2\\boldsymbol{\\eta}_2) = c_1(A\\boldsymbol{\\eta}_1) + c_2(A\\boldsymbol{\\eta}_2)$。\\n   - 将已知条件代入：\\n     $= c_1(\\boldsymbol{0}) + c_2(\\boldsymbol{0}) = \\boldsymbol{0} + \\boldsymbol{0} = \\boldsymbol{0}$。\\n3. **得出结论：**\\n   由于 $A\\boldsymbol{\\eta} = \\boldsymbol{0}$，所以向量 $\\boldsymbol{\\eta}$ 也是该方程组的解。\\n**结论：** 是的。齐次线性方程组的任意解的线性组合仍然是该方程组的解。这是解集构成向量空间的核心性质。"
+    },
+    {
+      "id": "L_e04_019",
+      "content": "设 $A$ 是 $3 \\times 4$ 矩阵，$A\\boldsymbol{x}=\\boldsymbol{0}$ 的基础解系为 $\\boldsymbol{\\eta}_1, \\boldsymbol{\\eta}_2$。非齐次方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 有特解 $\\boldsymbol{\\xi}^*=(1,2,3,4)^T$。求 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的通解的一般形式。",
+      "solution_method": "非齐次解的结构",
+      "detailed_solution": "1. **分析齐次解部分：**\\n   $A\\boldsymbol{x}=\\boldsymbol{0}$ 是一个4元齐次方程组。\\n   其基础解系包含2个向量 $\\boldsymbol{\\eta}_1, \\boldsymbol{\\eta}_2$。这意味着其解空间的维数是2。\\n   ($n-r(A)=2 \\implies 4-r(A)=2 \\implies r(A)=2$)\\n   齐次组的通解是基础解系的任意线性组合：\\n   $\\boldsymbol{x}_h = c_1\\boldsymbol{\\eta}_1 + c_2\\boldsymbol{\\eta}_2$，其中 $c_1, c_2$ 是任意常数。\\n2. **分析非齐次解部分：**\\n   题目给出了一个特解 $\\boldsymbol{\\xi}^*=(1,2,3,4)^T$。\\n3. **构造通解：**\\n   非齐次线性方程组的通解 = 对应齐次线性方程组的通解 + 非齐次线性方程组的一个特解。\\n   $\\boldsymbol{x} = \\boldsymbol{x}_h + \\boldsymbol{\\xi}^*$。\\n**结论：** 该非齐次方程组的通解为 $\\boldsymbol{x} = c_1\\boldsymbol{\\eta}_1 + c_2\\boldsymbol{\\eta}_2 + (1,2,3,4)^T$，其中 $c_1, c_2$ 是任意常数，$\\boldsymbol{\\eta}_1, \\boldsymbol{\\eta}_2$ 是 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的基础解系。"
+    },
+    {
+      "id": "L_e04_020",
+      "content": "若向量组 $\\{\\boldsymbol{\\alpha}_1, \\boldsymbol{\\alpha}_2, \\boldsymbol{\\alpha}_3\\}$ 线性无关，而向量组 $\\{\\boldsymbol{\\alpha}_1, \\boldsymbol{\\alpha}_2, \\boldsymbol{\\alpha}_3, \\boldsymbol{b}\\}$ 线性相关，则方程组 $x_1\\boldsymbol{\\alpha}_1+x_2\\boldsymbol{\\alpha}_2+x_3\\boldsymbol{\\alpha}_3=\\boldsymbol{b}$ 的解是什么情况？",
+      "solution_method": "线性表示与方程组解的关系",
+      "detailed_solution": "1. **分析前提条件：**\\n   - 向量组 $\\{\\boldsymbol{\\alpha}_1, \\boldsymbol{\\alpha}_2, \\boldsymbol{\\alpha}_3\\}$ 线性无关，意味着由它们作为列向量构成的系数矩阵A的秩 $r(A)=3$。\\n   - 向量组 $\\{\\boldsymbol{\\alpha}_1, \\boldsymbol{\\alpha}_2, \\boldsymbol{\\alpha}_3, \\boldsymbol{b}\\}$ 线性相关，意味着将 $\\boldsymbol{b}$ 添加到A中构成增广矩阵 $[A|\\boldsymbol{b}]$，其列向量组是线性相关的。这表明 $\\boldsymbol{b}$ 可以由 $\\boldsymbol{\\alpha}_1, \\boldsymbol{\\alpha}_2, \\boldsymbol{\\alpha}_3$ 线性表示。\\n2. **利用秩判别定理：**\\n   - “$\\boldsymbol{b}$ 可以由 $\\{\\boldsymbol{\\alpha}_i\\}$ 线性表示” 的充要条件是 $r(A) = r([A|\\boldsymbol{b}])$。\\n   - 我们已经知道 $r(A)=3$。\\n   - 所以 $r([A|\\boldsymbol{b}])=3$。\\n3. **判断解的情况：**\\n   - 方程组有解，因为 $r(A)=r([A|\\boldsymbol{b}])$。\\n   - 未知数的个数为n=3。\\n   - 因为 $r(A)=r([A|\\boldsymbol{b}])=3=n$。\\n   - 根据有解判别定理，当秩等于未知数个数时，方程组有唯一解。\\n**结论：** 该方程组有唯一解。"
+    },
+    {
+      "id": "L_e04_021",
+      "content": "已知3阶矩阵 $A = (\\boldsymbol{\\alpha}_1, \\boldsymbol{\\alpha}_2, \\boldsymbol{\\alpha}_3)$ 的秩为2，且 $\\boldsymbol{\\alpha}_1+\\boldsymbol{\\alpha}_2=\\boldsymbol{\\alpha}_3$。非齐次方程组 $A\\boldsymbol{x}=\\boldsymbol{\\alpha}_1+\\boldsymbol{\\alpha}_2$ 的通解是什么？",
+      "solution_method": "非齐次解的结构与特解的观察",
+      "detailed_solution": "1. **分析齐次方程组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的解：**\\n   - 该方程组可以写成向量形式 $x_1\\boldsymbol{\\alpha}_1+x_2\\boldsymbol{\\alpha}_2+x_3\\boldsymbol{\\alpha}_3=\\boldsymbol{0}$。\\n   - 已知条件 $\\boldsymbol{\\alpha}_1+\\boldsymbol{\\alpha}_2=\\boldsymbol{\\alpha}_3$ 可以变形为 $1\\cdot\\boldsymbol{\\alpha}_1+1\\cdot\\boldsymbol{\\alpha}_2-1\\cdot\\boldsymbol{\\alpha}_3=\\boldsymbol{0}$。\\n   - 这正好是齐次方程组的一个非零解。所以 $\\boldsymbol{\\eta}=(1,1,-1)^T$ 是 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的一个解。\\n   - 矩阵A是3x3矩阵，秩为2。所以解空间的维数是 $n-r(A)=3-2=1$。\\n   - 因此，$\\boldsymbol{\\eta}=(1,1,-1)^T$ 构成了 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的一个基础解系。齐次组的通解为 $k(1,1,-1)^T$。\\n2. **寻找非齐次方程组 $A\\boldsymbol{x}=\\boldsymbol{\\alpha}_1+\\boldsymbol{\\alpha}_2$ 的一个特解：**\\n   - 该方程组的向量形式为 $x_1\\boldsymbol{\\alpha}_1+x_2\\boldsymbol{\\alpha}_2+x_3\\boldsymbol{\\alpha}_3=\\boldsymbol{\\alpha}_1+\\boldsymbol{\\alpha}_2$。\\n   - 通过观察，我们可以轻易发现一组系数满足该方程：令 $x_1=1, x_2=1, x_3=0$。\\n   - 此时方程变为 $1\\cdot\\boldsymbol{\\alpha}_1+1\\cdot\\boldsymbol{\\alpha}_2+0\\cdot\\boldsymbol{\\alpha}_3 = \\boldsymbol{\\alpha}_1+\\boldsymbol{\\alpha}_2$，等式成立。\\n   - 所以，$\\boldsymbol{\\xi}^*=(1,1,0)^T$ 是该非齐次方程组的一个特解。\\n3. **写出通解：**\\n   通解 = 齐次通解 + 特解。\\n**结论：** 该非齐次方程组的通解为 $\\boldsymbol{x} = k(1,1,-1)^T + (1,1,0)^T$，其中k为任意常数。"
+    },
+    {
+      "id": "L_e04_022",
+      "content": "设 $\\boldsymbol{\\eta}$ 是齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的一个解，$\\boldsymbol{\\xi}$ 是非齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的一个解。\\n(1) 向量 $\\boldsymbol{\\eta}+\\boldsymbol{\\xi}$ 是哪个方程组的解？\\n(2) 向量 $2\\boldsymbol{\\xi}$ 是哪个方程组的解？",
+      "solution_method": "线性方程组解的性质",
+      "detailed_solution": "1. **对于向量 $\\boldsymbol{\\eta}+\\boldsymbol{\\xi}$：**\\n   - 已知 $A\\boldsymbol{\\eta}=\\boldsymbol{0}$ 和 $A\\boldsymbol{\\xi}=\\boldsymbol{b}$。\\n   - 我们将 $\\boldsymbol{\\eta}+\\boldsymbol{\\xi}$ 代入方程 $A\\boldsymbol{x}$ 中：\\n   - $A(\\boldsymbol{\\eta}+\\boldsymbol{\\xi}) = A\\boldsymbol{\\eta} + A\\boldsymbol{\\xi}$ (根据矩阵乘法分配律)。\\n   - $= \\boldsymbol{0} + \\boldsymbol{b} = \\boldsymbol{b}$。\\n   - **结论：** $\\boldsymbol{\\eta}+\\boldsymbol{\\xi}$ 是非齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的解。这正是非齐次解的结构定理的体现。\\n\\n2. **对于向量 $2\\boldsymbol{\\xi}$：**\\n   - 已知 $A\\boldsymbol{\\xi}=\\boldsymbol{b}$。\\n   - 我们将 $2\\boldsymbol{\\xi}$ 代入方程 $A\\boldsymbol{x}$ 中：\\n   - $A(2\\boldsymbol{\\xi}) = 2(A\\boldsymbol{\\xi})$ (根据矩阵数乘结合律)。\\n   - $= 2\\boldsymbol{b}$。\\n   - **结论：** 除非 $\\boldsymbol{b}=\\boldsymbol{0}$ (即原方程组是齐次的) 或者 $\\boldsymbol{b}$ 恰好等于 $2\\boldsymbol{b}$ (仅当$\\boldsymbol{b}=\\boldsymbol{0}$时)，否则 $2\\boldsymbol{\\xi}$ 通常不是原方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的解。它是另一个非齐次方程组 $A\\boldsymbol{x}=2\\boldsymbol{b}$ 的解。"
+    },
+    {
+      "id": "L_e04_023",
+      "content": "已知某非齐次线性方程组的通解为 $\\boldsymbol{x} = c_1(1,2,0,1)^T + c_2(0,1,1,0)^T + (1,0,0,1)^T$，其中 $c_1, c_2$ 为任意常数。\\n(1) 写出其导出组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的一个基础解系。\\n(2) 该方程组的系数矩阵的秩是多少（假设有4个未知数）？",
+      "solution_method": "非齐次解的结构",
+      "detailed_solution": "非齐次线性方程组的通解结构为：$\\boldsymbol{x} = (\\text{导出组的通解}) + (\\text{一个特解})$。\\n1. **导出组的基础解系：**\\n   - 观察通解的结构，包含任意常数 $c_1, c_2$ 的部分就是其导出组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的通解。\\n   - 导出组的通解为 $c_1(1,2,0,1)^T + c_2(0,1,1,0)^T$。\\n   - 构成这个通解的线性无关的向量组就是基础解系。\\n   - **结论：** 导出组的一个基础解系是 $\\{ (1,2,0,1)^T, (0,1,1,0)^T \\}$。\\n2. **系数矩阵的秩：**\\n   - 解空间的维数等于基础解系中向量的个数。这里基础解系包含2个向量，所以解空间维数是2。\\n   - 解空间的维数公式为 $n - r(A)$，其中n是未知数个数，r(A)是系数矩阵的秩。\\n   - 题目假设有4个未知数，所以n=4。\\n   - $2 = 4 - r(A)$。\\n   - $r(A) = 4 - 2 = 2$。\\n   - **结论：** 系数矩阵的秩是2。"
+    },
+    {
+      "id": "L_e04_024",
+      "content": "若非齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 有两个不同的解 $\\boldsymbol{\\xi}_1, \\boldsymbol{\\xi}_2$，它有多少个解？为什么？",
+      "solution_method": "非齐次解的结构定理",
+      "detailed_solution": "结论：它有 **无穷多个解**。\\n\\n**理由如下：**\\n1. **构造齐次解：**\\n   根据非齐次解的性质，两个不同解的差是对应齐次方程组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的解。\\n   令 $\\boldsymbol{\\eta} = \\boldsymbol{\\xi}_1 - \\boldsymbol{\\xi}_2$。\\n   因为 $\\boldsymbol{\\xi}_1 \\ne \\boldsymbol{\\xi}_2$，所以 $\\boldsymbol{\\eta} \\ne \\boldsymbol{0}$。\\n   这表明，对应的齐次方程组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 存在一个非零解 $\\boldsymbol{\\eta}$。\\n2. **齐次解的性质：**\\n   由于 $A\\boldsymbol{x}=\\boldsymbol{0}$ 存在非零解，它的解空间的维数至少为1，因此它有无穷多个解（所有 $k\\boldsymbol{\\eta}$ 形式的向量都是解，其中k是任意常数）。\\n3. **构造非齐次解：**\\n   根据非齐次解的结构定理，其通解等于一个特解加上齐次组的通解。\\n   我们可以取 $\\boldsymbol{\\xi}_1$ 作为那个特解。那么，对于任意常数k，向量\\n   $\\boldsymbol{x} = k\\boldsymbol{\\eta} + \\boldsymbol{\\xi}_1 = k(\\boldsymbol{\\xi}_1 - \\boldsymbol{\\xi}_2) + \\boldsymbol{\\xi}_1$\\n   都是原方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的解。\\n   由于k可以取无穷多个值，所以方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 有无穷多个解。\\n**结论：** 只要一个线性方程组（无论齐次还是非齐次）有两个不同的解，它就必然有无穷多个解。"
+    },
+    {
+      "id": "L_e04_025",
+      "content": "设 $A = \\begin{pmatrix} 1 & 1 & 1 \\\\ 1 & 2 & t \\\\ 1 & 4 & t^2 \\end{pmatrix}$, $\\boldsymbol{b}=\\begin{pmatrix} 1 \\\\ 2 \\\\ 4 \\end{pmatrix}$。问t为何值时，方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 有唯一解？",
+      "solution_method": "利用行列式判断唯一解",
+      "detailed_solution": "对于n元线性方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$，当系数矩阵A是方阵时，它有唯一解的充分必要条件是A可逆，即其行列式 $|A| \\ne 0$。\\n1. **计算系数矩阵A的行列式：**\\n   $|A| = \\begin{vmatrix} 1 & 1 & 1 \\\\ 1 & 2 & t \\\\ 1 & 4 & t^2 \\end{vmatrix}$。\\n   这是一个范德蒙德行列式的转置，其变量为 $1, 2, t$。\\n   根据范德蒙德行列式公式 $|A| = (2-1)(t-1)(t-2)$。\\n   $|A| = (t-1)(t-2)$。\\n2. **应用唯一解的条件：**\\n   方程组有唯一解 $\\iff |A| \\ne 0$。\\n   $(t-1)(t-2) \\ne 0$。\\n   这意味着 $t-1 \\ne 0$ 且 $t-2 \\ne 0$。\\n   即 $t \\ne 1$ 且 $t \\ne 2$。\\n**结论：** 当 $t \\ne 1$ 且 $t \\ne 2$ 时，方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 有唯一解。"
+    },
+    {
+      "id": "L_e04_026",
+      "content": "设 $A$ 是一个 $4 \\times 5$ 矩阵，且 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的解空间的维数是2。求矩阵A的秩。",
+      "solution_method": "解空间维数与矩阵秩的关系",
+      "detailed_solution": "对于齐次线性方程组 $A_{m \\times n}\\boldsymbol{x}=\\boldsymbol{0}$，其解空间的维数、未知数个数(n)和系数矩阵的秩(r(A))之间存在以下关系：\\n维数 = $n - r(A)$。\\n1. **确定参数：**\\n   - 矩阵A是 $4 \\times 5$ 的，所以方程组有5个未知数，即 $n=5$。\\n   - 题目已知解空间的维数是2。\\n2. **代入公式计算秩：**\\n   $2 = 5 - r(A)$。\\n   $r(A) = 5 - 2 = 3$。\\n**结论：** 矩阵A的秩为3。"
+    },
+    {
+      "id": "L_e04_027",
+      "content": "设 $\\boldsymbol{\\xi}_1, \\boldsymbol{\\xi}_2, \\boldsymbol{\\xi}_3$ 是非齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的三个解。证明：向量 $\\boldsymbol{\\eta} = \\boldsymbol{\\xi}_1 - 2\\boldsymbol{\\xi}_2 + \\boldsymbol{\\xi}_3$ 是对应齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的解。",
+      "solution_method": "非齐次解的性质",
+      "detailed_solution": "1. **写出已知条件：**\\n   因为 $\\boldsymbol{\\xi}_1, \\boldsymbol{\\xi}_2, \\boldsymbol{\\xi}_3$ 都是 $A\\boldsymbol{x}=\\boldsymbol{b}$ 的解，所以它们满足：\\n   $A\\boldsymbol{\\xi}_1 = \\boldsymbol{b}$。\\n   $A\\boldsymbol{\\xi}_2 = \\boldsymbol{b}$。\\n   $A\\boldsymbol{\\xi}_3 = \\boldsymbol{b}$。\\n2. **将 $\\boldsymbol{\\eta}$ 代入齐次方程的左边：**\\n   我们要计算 $A\\boldsymbol{\\eta}$，看其结果是否为零向量。\\n   $A\\boldsymbol{\\eta} = A(\\boldsymbol{\\xi}_1 - 2\\boldsymbol{\\xi}_2 + \\boldsymbol{\\xi}_3)$。\\n3. **利用矩阵乘法的线性性质：**\\n   $A\\boldsymbol{\\eta} = A\\boldsymbol{\\xi}_1 - A(2\\boldsymbol{\\xi}_2) + A\\boldsymbol{\\xi}_3$。\\n   $= A\\boldsymbol{\\xi}_1 - 2(A\\boldsymbol{\\xi}_2) + A\\boldsymbol{\\xi}_3$。\\n4. **代入已知条件：**\\n   $A\\boldsymbol{\\eta} = \\boldsymbol{b} - 2\\boldsymbol{b} + \\boldsymbol{b}$。\\n   $= (1 - 2 + 1)\\boldsymbol{b} = 0 \\cdot \\boldsymbol{b} = \\boldsymbol{0}$。\\n**结论：** 由于 $A\\boldsymbol{\\eta} = \\boldsymbol{0}$，所以向量 $\\boldsymbol{\\eta}$ 是对应齐次线性方程组 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的解。证明完毕。"
+    },
+    {
+      "id": "L_e04_028",
+      "content": "设 $A$ 是 $m \\times n$ 矩阵。证明：齐次线性方程组 $A^TA\\boldsymbol{x}=\\boldsymbol{0}$ 与 $A\\boldsymbol{x}=\\boldsymbol{0}$ 同解。",
+      "solution_method": "同解方程组的证明",
+      "detailed_solution": "要证明两个方程组同解，我们需要证明它们的解集相互包含。\\n**1. 证明 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的解必是 $A^TA\\boldsymbol{x}=\\boldsymbol{0}$ 的解：**\\n   - 设 $\\boldsymbol{\\xi}$ 是 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的一个解，则 $A\\boldsymbol{\\xi}=\\boldsymbol{0}$。\\n   - 在这个等式两边左乘 $A^T$：\\n     $A^T(A\\boldsymbol{\\xi}) = A^T\\boldsymbol{0}$。\\n   - $(A^TA)\\boldsymbol{\\xi} = \\boldsymbol{0}$。\\n   - 这表明 $\\boldsymbol{\\xi}$ 也是 $A^TA\\boldsymbol{x}=\\boldsymbol{0}$ 的解。\\n**2. 证明 $A^TA\\boldsymbol{x}=\\boldsymbol{0}$ 的解必是 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的解：**\\n   - 设 $\\boldsymbol{\\eta}$ 是 $A^TA\\boldsymbol{x}=\\boldsymbol{0}$ 的一个解，则 $A^TA\\boldsymbol{\\eta}=\\boldsymbol{0}$。\\n   - 在这个等式两边左乘 $\\boldsymbol{\\eta}^T$：\\n     $\\boldsymbol{\\eta}^T(A^TA\\boldsymbol{\\eta}) = \\boldsymbol{\\eta}^T\\boldsymbol{0} = 0$。\\n   - 利用转置的性质 $(BC)^T=C^TB^T$，我们可以将左边变形：\\n     $\\boldsymbol{\\eta}^TA^TA\\boldsymbol{\\eta} = (A\\boldsymbol{\\eta})^T(A\\boldsymbol{\\eta}) = 0$。\\n   - 令向量 $\\boldsymbol{y} = A\\boldsymbol{\\eta}$。则上式变为 $\\boldsymbol{y}^T\\boldsymbol{y} = 0$。\\n   - 设 $\\boldsymbol{y}=(y_1, y_2, ..., y_m)^T$，则 $\\boldsymbol{y}^T\\boldsymbol{y} = y_1^2 + y_2^2 + ... + y_m^2$。\\n   - 平方和为0，当且仅当每一项都为0，即 $y_1=y_2=...=y_m=0$。\\n   - 这意味着向量 $\\boldsymbol{y}$ 必须是零向量 $\\boldsymbol{0}$。\\n   - 因为 $\\boldsymbol{y}=A\\boldsymbol{\\eta}$，所以 $A\\boldsymbol{\\eta}=\\boldsymbol{0}$。\\n   - 这表明 $\\boldsymbol{\\eta}$ 也是 $A\\boldsymbol{x}=\\boldsymbol{0}$ 的解。\\n**结论：** 由于两个方程组的解集相互包含，所以它们是同解的。"
+    }
+  ]
+}

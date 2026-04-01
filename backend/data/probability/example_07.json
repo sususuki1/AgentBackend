@@ -1,0 +1,238 @@
+{
+  "examples": [
+    {
+      "id": "P_e07_001",
+      "content": "设总体X服从参数为p的几何分布, $P(X=k)=(1-p)^{k-1}p, k=1,2,...$。$X_1,...,X_n$为来自该总体的样本，求参数p的矩估计量。",
+      "solution_method": "矩估计法",
+      "detailed_solution": "矩估计法的思想是用样本矩估计总体矩。\\n1. **计算总体的一阶矩（期望）：**\\n   对于几何分布，我们知道其期望为 $E(X) = 1/p$。\\n   所以，总体一阶矩 $\\mu_1 = 1/p$。\\n2. **计算样本的一阶矩：**\\n   样本一阶原点矩是样本均值 $\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i$。\\n3. **建立方程并求解：**\\n   令总体矩等于样本矩：$E(X) = \\bar{X}$。\\n   $\\frac{1}{p} = \\bar{X}$。\\n   从中解出p，得到的估计量记为 $\\hat{p}$。\\n   $$\\hat{p} = \\frac{1}{\\bar{X}}$$\\n**结论：** 参数p的矩估计量是 $\\hat{p} = \\frac{1}{\\bar{X}}$。"
+    },
+    {
+      "id": "P_e07_002",
+      "content": "设总体X服从均匀分布 $U(\\theta_1, \\theta_2)$。$X_1,...,X_n$为来自该总体的样本，求参数 $\\theta_1, \\theta_2$ 的矩估计量。",
+      "solution_method": "矩估计法（多参数）",
+      "detailed_solution": "这里有两个未知参数，因此我们需要使用一阶和二阶矩来建立两个方程。\\n1. **计算总体的一阶和二阶矩：**\\n   - $E(X) = \\frac{\\theta_1+\\theta_2}{2}$。\\n   - $D(X) = \\frac{(\\theta_2-\\theta_1)^2}{12}$。\\n   - $E(X^2) = D(X) + [E(X)]^2 = \\frac{(\\theta_2-\\theta_1)^2}{12} + (\\frac{\\theta_1+\\theta_2}{2})^2$。\\n2. **计算样本的一阶和二阶矩：**\\n   - 样本一阶矩: $\\bar{X} = \\frac{1}{n}\\sum X_i$。\\n   - 样本二阶矩: $A_2 = \\frac{1}{n}\\sum X_i^2$。\\n3. **建立方程组并求解：**\\n   $\\begin{cases} \\frac{\\theta_1+\\theta_2}{2} = \\bar{X} & (1) \\\\ \\frac{(\\theta_2-\\theta_1)^2}{12} + \\bar{X}^2 = A_2 & (2) \\end{cases}$。\\n   从(1)得 $\\theta_1+\\theta_2 = 2\\bar{X}$。\\n   从(2)得 $(\\theta_2-\\theta_1)^2 = 12(A_2 - \\bar{X}^2)$。\\n   由于 $\\theta_2 > \\theta_1$，所以 $\\theta_2-\\theta_1 = \\sqrt{12(A_2 - \\bar{X}^2)} = 2\\sqrt{3(A_2 - \\bar{X}^2)}$。\\n   现在我们有方程组：\\n   $\\begin{cases} \\theta_1+\\theta_2 = 2\\bar{X} \\\\ \\theta_2-\\theta_1 = 2\\sqrt{3(A_2 - \\bar{X}^2)} \\end{cases}$。\\n   两式相加除以2得到 $\\theta_2$，相减除以2得到 $\\theta_1$。\\n**结论：** 参数的矩估计量为：\\n   $$\\hat{\\theta}_2 = \\bar{X} + \\sqrt{3(A_2 - \\bar{X}^2)}$$\\n   $$\\hat{\\theta}_1 = \\bar{X} - \\sqrt{3(A_2 - \\bar{X}^2)}$$"
+    },
+    {
+      "id": "P_e07_003",
+      "content": "设总体X服从参数为p的伯努利分布，$P(X=1)=p, P(X=0)=1-p$。求参数p的最大似然估计量。",
+      "solution_method": "最大似然估计法 (MLE)",
+      "detailed_solution": "1. **写出总体的分布律：**\\n   $f(x;p) = p^x(1-p)^{1-x}, x=0,1$。\\n2. **写出似然函数：**\\n   设 $X_1, ..., X_n$ 为样本，其观测值为 $x_1, ..., x_n$。\\n   $L(p) = \\prod_{i=1}^n f(x_i;p) = \\prod_{i=1}^n p^{x_i}(1-p)^{1-x_i} = p^{\\sum x_i} (1-p)^{n-\\sum x_i}$。\\n3. **写出对数似然函数：**\\n   $\\ln L(p) = (\\sum x_i) \\ln p + (n-\\sum x_i) \\ln(1-p)$。\\n4. **求导并令其为0：**\\n   $\\frac{d \\ln L(p)}{dp} = \\frac{\\sum x_i}{p} - \\frac{n-\\sum x_i}{1-p} = 0$。\\n   $\\frac{\\sum x_i}{p} = \\frac{n-\\sum x_i}{1-p}$。\\n   $(1-p)\\sum x_i = p(n-\\sum x_i)$。\\n   $\\sum x_i - p\\sum x_i = np - p\\sum x_i$。\\n   $\\sum x_i = np$。\\n   $p = \\frac{\\sum x_i}{n} = \\bar{x}$。\\n**结论：** 参数p的最大似然估计量是 $\\hat{p}_{MLE} = \\bar{X}$，即样本均值。这符合直觉，即用成功的频率来估计成功的概率。"
+    },
+    {
+      "id": "P_e07_004",
+      "content": "设总体X服从均匀分布 $U(0, \\theta)$，其中$\\theta>0$。求$\\theta$的最大似然估计量。",
+      "solution_method": "最大似然估计法（非正则情况）",
+      "detailed_solution": "这是一个特殊情况，求导法不适用。\\n1. **写出总体的概率密度函数：**\\n   $$ f(x;\\theta) = \\begin{cases} 1/\\theta, & 0 \\le x \\le \\theta \\\\ 0, & \\text{其他} \\end{cases} $$\\n2. **写出似然函数：**\\n   $L(\\theta) = \\prod_{i=1}^n f(x_i;\\theta)$。\\n   为了使 $L(\\theta)$ 不为0，必须对所有的样本观测值 $x_i$ 都满足 $0 \\le x_i \\le \\theta$。\\n   这等价于 $x_i \\ge 0$ 对所有i成立，并且 $x_i \\le \\theta$ 对所有i成立。后者意味着 $\\max(x_1, ..., x_n) \\le \\theta$。\\n   在满足这个条件时，$L(\\theta) = \\prod_{i=1}^n \\frac{1}{\\theta} = (\\frac{1}{\\theta})^n$。\\n   所以，似然函数可以写成：\\n   $$ L(\\theta) = \\begin{cases} (1/\\theta)^n, & \\theta \\ge \\max(x_i) \\\\ 0, & \\text{其他} \\end{cases} $$\\n3. **最大化似然函数：**\\n   我们要在 $\\theta \\ge \\max(x_i)$ 的条件下，最大化 $L(\\theta) = (1/\\theta)^n$。\\n   函数 $(1/\\theta)^n$ 是关于 $\\theta$ 的单调递减函数。要使其最大，我们需要让 $\\theta$ 尽可能小。\\n   而已知 $\\theta$ 的最小允许值是 $\\max(x_i)$。\\n   因此，当 $\\theta$ 取其最小值 $\\max(x_i)$ 时，$L(\\theta)$ 达到最大值。\\n**结论：** 参数 $\\theta$ 的最大似然估计量是 $\\hat{\\theta}_{MLE} = \\max(X_1, ..., X_n)$。"
+    },
+    {
+      "id": "P_e07_005",
+      "content": "设总体 $X \\sim N(\\mu, \\sigma^2)$，其中 $\\sigma^2$ 已知。求 $\\mu$ 的最大似然估计量。",
+      "solution_method": "最大似然估计法 (MLE)",
+      "detailed_solution": "1. **写出总体的PDF：**\\n   $f(x;\\mu) = \\frac{1}{\\sqrt{2\\pi}\\sigma} e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$。这里 $\\sigma$ 是已知常数。\\n2. **写出对数似然函数：**\\n   $L(\\mu) = \\prod_{i=1}^n \\frac{1}{\\sqrt{2\\pi}\\sigma} e^{-\\frac{(x_i-\\mu)^2}{2\\sigma^2}} = (\\frac{1}{\\sqrt{2\\pi}\\sigma})^n e^{-\\frac{1}{2\\sigma^2}\\sum(x_i-\\mu)^2}$。\\n   $\\ln L(\\mu) = n \\ln(\\frac{1}{\\sqrt{2\\pi}\\sigma}) - \\frac{1}{2\\sigma^2}\\sum_{i=1}^n(x_i-\\mu)^2$。\\n3. **求导并令其为0：**\\n   我们对 $\\mu$ 求导。第一项是常数，导数为0。\\n   $\\frac{d \\ln L(\\mu)}{d\\mu} = - \\frac{1}{2\\sigma^2} \\sum_{i=1}^n 2(x_i-\\mu)(-1) = \\frac{1}{\\sigma^2} \\sum_{i=1}^n(x_i-\\mu) = 0$。\\n   $\\sum(x_i-\\mu) = 0$。\\n   $\\sum x_i - \\sum \\mu = 0$。\\n   $\\sum x_i - n\\mu = 0$。\\n   $\\mu = \\frac{\\sum x_i}{n} = \\bar{x}$。\\n**结论：** 当 $\\sigma^2$ 已知时，$\\mu$ 的最大似然估计量是样本均值 $\\hat{\\mu}_{MLE} = \\bar{X}$。"
+    },
+    {
+      "id": "P_e07_006",
+      "content": "设 $X_1, ..., X_n$ 是来自 $U(0, \\theta)$ 的样本。矩估计量 $\\hat{\\theta}_{MM}=2\\bar{X}$ 和最大似然估计量 $\\hat{\\theta}_{MLE}=\\max(X_i)$。判断它们是否为$\\theta$的无偏估计。",
+      "solution_method": "估计量的无偏性",
+      "detailed_solution": "**1. 判断矩估计量 $\\hat{\\theta}_{MM}$ 的无偏性：**\\n   我们需要计算 $E(\\hat{\\theta}_{MM})$。\\n   $E(\\hat{\\theta}_{MM}) = E(2\\bar{X}) = 2E(\\bar{X})$。\\n   对于 $U(0, \\theta)$ 分布，总体均值 $E(X) = \\theta/2$。\\n   我们知道 $E(\\bar{X}) = E(X) = \\theta/2$。\\n   所以，$E(\\hat{\\theta}_{MM}) = 2(\\theta/2) = \\theta$。\\n   因为 $E(\\hat{\\theta}_{MM}) = \\theta$，所以矩估计量 $2\\bar{X}$ 是$\\theta$的无偏估计。\\n\\n**2. 判断最大似然估计量 $\\hat{\\theta}_{MLE}$ 的无偏性：**\\n   我们需要计算 $E(\\hat{\\theta}_{MLE}) = E(\\max(X_i))$。\\n   为此，我们先求 $\\max(X_i)$ 的分布函数。令 $Y = \\max(X_i)$。\\n   $F_Y(y) = P(Y \\le y) = P(\\max(X_i) \\le y) = P(X_1 \\le y, ..., X_n \\le y)$。\\n   由于样本独立同分布，$F_Y(y) = \\prod P(X_i \\le y) = [F_X(y)]^n$。\\n   对于 $U(0, \\theta)$，$F_X(x) = x/\\theta$ for $x \\in [0, \\theta]$。\\n   所以，$F_Y(y) = (y/\\theta)^n$ for $y \\in [0, \\theta]$。\\n   其概率密度函数 $f_Y(y) = F_Y'(y) = \\frac{n y^{n-1}}{\\theta^n}$ for $y \\in [0, \\theta]$。\\n   现在计算期望：\\n   $E(Y) = \\int_0^\\theta y f_Y(y) dy = \\int_0^\\theta y \\frac{n y^{n-1}}{\\theta^n} dy = \\frac{n}{\\theta^n} \\int_0^\\theta y^n dy$。\\n   $= \\frac{n}{\\theta^n} [\\frac{y^{n+1}}{n+1}]_0^\\theta = \\frac{n}{\\theta^n} \\frac{\\theta^{n+1}}{n+1} = \\frac{n}{n+1}\\theta$。\\n   因为 $E(\\hat{\\theta}_{MLE}) = \\frac{n}{n+1}\\theta \\neq \\theta$，所以最大似然估计量 $\\max(X_i)$ 不是$\\theta$的无偏估计（它是有偏的，且系统性地低估了$\\theta$）。"
+    },
+    {
+      "id": "P_e07_007",
+      "content": "设 $X_1, ..., X_n$ 是来自均值为$\\mu$、方差为$\\sigma^2$的总体的样本。有两个对$\\mu$的估计量：$\\hat{\\mu}_1 = \\bar{X}$ 和 $\\hat{\\mu}_2 = 0.6X_1 + 0.4X_2$。\\n(1) 检查它们的无偏性。\\n(2) 当n=10时，比较哪个估计量更有效。",
+      "solution_method": "估计量的无偏性与有效性",
+      "detailed_solution": "**(1) 检查无偏性**\\n   - $E(\\hat{\\mu}_1) = E(\\bar{X}) = \\mu$。所以 $\\hat{\\mu}_1$ 是无偏的。\\n   - $E(\\hat{\\mu}_2) = E(0.6X_1 + 0.4X_2) = 0.6E(X_1) + 0.4E(X_2) = 0.6\\mu + 0.4\\mu = \\mu$。所以 $\\hat{\\mu}_2$ 也是无偏的。\\n\\n**(2) 比较有效性 (n=10)**\\n   我们比较两个无偏估计量的方差。方差越小越有效。\\n   - $D(\\hat{\\mu}_1) = D(\\bar{X}) = \\frac{\\sigma^2}{n}$。当n=10时，$D(\\hat{\\mu}_1) = \\frac{\\sigma^2}{10}$。\\n   - 由于 $X_1, X_2$ 独立，\\n     $D(\\hat{\\mu}_2) = D(0.6X_1 + 0.4X_2) = 0.6^2 D(X_1) + 0.4^2 D(X_2)$。\\n     $D(\\hat{\\mu}_2) = 0.36\\sigma^2 + 0.16\\sigma^2 = 0.52\\sigma^2$。\\n   - 现在比较 $\\frac{\\sigma^2}{10}$ 和 $0.52\\sigma^2$。\\n     $0.1\\sigma^2 < 0.52\\sigma^2$。\\n     所以 $D(\\hat{\\mu}_1) < D(\\hat{\\mu}_2)$。\\n**结论：** 样本均值 $\\bar{X}$ 是一个更有效的估计量。这是因为它利用了所有样本的信息，而 $\\hat{\\mu}_2$ 只利用了前两个样本的信息。"
+    },
+    {
+      "id": "P_e07_008",
+      "content": "证明样本均值 $\\bar{X}$ 是总体均值 $\\mu$ 的相合估计量（一致估计量）。",
+      "solution_method": "估计量的相合性（一致性）",
+      "detailed_solution": "要证明估计量 $\\hat{\\theta}_n$ 是参数 $\\theta$ 的相合估计量，我们需要证明 $\\hat{\\theta}_n$ 依概率收敛于 $\\theta$，即 $\\hat{\\theta}_n \\xrightarrow{P} \\theta$。\\n在这里，估计量是样本均值 $\\bar{X}$，参数是总体均值 $\\mu$。\\n1. **应用辛钦大数定律：**\\n   辛钦大数定律（弱大数定律）指出：\\n   设 $X_1, X_2, ..., X_n$ 是独立同分布（i.i.d.）的随机变量序列，且具有数学期望 $E(X_k) = \\mu$。则样本均值 $\\bar{X} = \\frac{1}{n}\\sum_{k=1}^n X_k$ 依概率收敛于总体期望 $\\mu$。\\n2. **结论：**\\n   我们的样本 $X_1, ..., X_n$ 正是独立同分布的，并且其期望为 $\\mu$。因此，辛钦大数定律的条件满足。\\n   所以，$\\bar{X} \\xrightarrow{P} \\mu$。\\n   根据相合估计量的定义，样本均值 $\\bar{X}$ 是总体均值 $\\mu$ 的相合估计量。\\n   这说明，当样本容量n无限增大时，我们的估计量会以极大的概率无限接近于真实值。"
+    },
+    {
+      "id": "P_e07_009",
+      "content": "解释“置信水平为95%的置信区间”的正确含义。以下哪个说法是正确的？\\n(A) 参数真值有95%的概率落入这个具体的区间内。\\n(B) 在重复抽样中，由样本构造出的这类区间中，大约有95%的区间会包含参数真值。",
+      "solution_method": "置信区间的概念",
+      "detailed_solution": "这是一个关于置信区间基本概念的辨析题。\\n1. **分析置信区间的构造：**\\n   置信区间 $(\\hat{\\theta}_L, \\hat{\\theta}_U)$ 的两个端点是 **统计量**，它们是样本的函数，因此是 **随机的**。\\n   而待估计的参数 $\\theta$ 是一个 **未知的常数**，它不是随机变量。\\n2. **分析说法(A)：**\\n   “参数真值有95%的概率落入这个具体的区间内”。这个说法是 **错误** 的。\\n   一旦我们完成抽样，得到一个具体的样本，并计算出一个具体的区间（例如 (10.1, 12.3)），这个区间就是一个固定的区间。参数真值 $\\theta$ 要么在这个区间内，要么不在。它落入这个区间的概率只能是1（如果在）或0（如果不在），而不能是0.95。概率是描述随机性的，对于一个已经确定的事件，不能用0.95来描述。\\n3. **分析说法(B)：**\\n   “在重复抽样中，由样本构造出的这类区间中，大约有95%的区间会包含参数真值”。这个说法是 **正确** 的。\\n   置信水平95%描述的是我们用来构造区间的这个 **方法** 的可靠性。它指的是，如果我们使用这个方法，从同一个总体中反复抽取无数个同容量的样本，并为每一个样本构造一个置信区间，那么在所有这些构造出来的（随机的）区间中，大约有95%的区间能够成功地“捕获”到那个固定的、未知的参数真值 $\\theta$。\\n**结论：** 正确的说法是(B)。95%的置信水平是对构造区间这个过程的置信度，而不是对某一个具体计算出的区间的置信度。"
+    },
+    {
+      "id": "P_e07_010",
+      "content": "设总体 $X \\sim N(\\mu, 9)$。现抽取容量为36的样本，测得样本均值为 $\\bar{x}=15$。求总体均值 $\\mu$ 的95%的置信区间。",
+      "solution_method": "单个正态总体均值的区间估计（$\\sigma^2$已知）",
+      "detailed_solution": "1. **确定枢轴量及其分布：**\\n   总体是正态分布，且总体方差 $\\sigma^2=9$ 已知。因此，我们使用Z统计量作为枢轴量。\\n   $$Z = \\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}} \\sim N(0,1)$$\\n2. **确定临界值：**\\n   置信水平 $1-\\alpha = 0.95$，所以 $\\alpha = 0.05$。\\n   我们需要找到 $z_{\\alpha/2}$ 使得 $P(-z_{\\alpha/2} < Z < z_{\\alpha/2}) = 1-\\alpha$。\\n   $P(Z < z_{\\alpha/2}) = 1 - \\alpha/2 = 1 - 0.025 = 0.975$。\\n   查标准正态分布表得，$z_{0.025} = 1.96$。\\n3. **构造置信区间：**\\n   由 $P(-1.96 < \\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}} < 1.96) = 0.95$。\\n   解出 $\\mu$：\\n   $-1.96 \\frac{\\sigma}{\\sqrt{n}} < \\bar{X}-\\mu < 1.96 \\frac{\\sigma}{\\sqrt{n}}$。\\n   $\\bar{X} - 1.96 \\frac{\\sigma}{\\sqrt{n}} < \\mu < \\bar{X} + 1.96 \\frac{\\sigma}{\\sqrt{n}}$。\\n   置信区间为 $(\\bar{X} - z_{\\alpha/2} \\frac{\\sigma}{\\sqrt{n}}, \\bar{X} + z_{\\alpha/2} \\frac{\\sigma}{\\sqrt{n}})$。\\n4. **代入数值计算：**\\n   - $\\bar{x}=15$。\\n   - $\\sigma = \\sqrt{9} = 3$。\\n   - $n=36$。\\n   - $z_{0.025}=1.96$。\\n   置信区间的边际误差为 $1.96 \\frac{3}{\\sqrt{36}} = 1.96 \\frac{3}{6} = 1.96 \\times 0.5 = 0.98$。\\n   置信下限：$15 - 0.98 = 14.02$。\\n   置信上限：$15 + 0.98 = 15.98$。\\n**结论：** 总体均值 $\\mu$ 的95%的置信区间为 (14.02, 15.98)。"
+    },
+    {
+      "id": "P_e07_011",
+      "content": "某种元件的寿命服从正态分布。随机抽取16个元件，测得其平均寿命为41.5小时，样本标准差为3.2小时。求元件平均寿命$\\mu$的90%的置信区间。",
+      "solution_method": "单个正态总体均值的区间估计（$\\sigma^2$未知）",
+      "detailed_solution": "1. **确定枢轴量及其分布：**\\n   总体是正态分布，但总体方差 $\\sigma^2$ 未知。我们使用样本方差 $S^2$ 代替，并使用t统计量作为枢轴量。\\n   $$T = \\frac{\\bar{X}-\\mu}{S/\\sqrt{n}} \\sim t(n-1)$$\\n2. **确定临界值：**\\n   置信水平 $1-\\alpha = 0.90$，所以 $\\alpha = 0.10$。\\n   我们需要查找双侧t分布的临界值 $t_{\\alpha/2}(n-1)$。\\n   - $n=16$，自由度 $df = n-1 = 15$。\\n   - $\\alpha/2 = 0.05$。\\n   查t分布表得，$t_{0.05}(15) = 1.753$。\\n3. **构造置信区间：**\\n   由 $P(-t_{\\alpha/2} < \\frac{\\bar{X}-\\mu}{S/\\sqrt{n}} < t_{\\alpha/2}) = 1-\\alpha$。\\n   置信区间为 $(\\bar{X} - t_{\\alpha/2}(n-1) \\frac{S}{\\sqrt{n}}, \\bar{X} + t_{\\alpha/2}(n-1) \\frac{S}{\\sqrt{n}})$。\\n4. **代入数值计算：**\\n   - $\\bar{x}=41.5$。\\n   - $S=3.2$。\\n   - $n=16$。\\n   - $t_{0.05}(15)=1.753$。\\n   置信区间的边际误差为 $1.753 \\frac{3.2}{\\sqrt{16}} = 1.753 \\frac{3.2}{4} = 1.753 \\times 0.8 = 1.4024$。\\n   置信下限：$41.5 - 1.4024 = 40.0976$。\\n   置信上限：$41.5 + 1.4024 = 42.9024$。\\n**结论：** 元件平均寿命 $\\mu$ 的90%的置信区间约为 (40.10, 42.90) 小时。"
+    },
+    {
+      "id": "P_e07_012",
+      "content": "在例题e07_011的条件下，求元件寿命方差 $\\sigma^2$ 的95%的置信区间。",
+      "solution_method": "单个正态总体方差的区间估计",
+      "detailed_solution": "1. **确定枢轴量及其分布：**\\n   枢轴量为 $\\chi^2 = \\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2(n-1)$。\\n2. **确定临界值：**\\n   置信水平 $1-\\alpha = 0.95$，所以 $\\alpha = 0.05$。\\n   我们需要找到两个临界值 a 和 b，使得 $P(a < \\frac{(n-1)S^2}{\\sigma^2} < b) = 0.95$。\\n   通常我们取等尾区间，即 $P(\\chi^2 > b) = \\alpha/2$ 和 $P(\\chi^2 < a) = \\alpha/2$ (等价于 $P(\\chi^2 > a)=1-\\alpha/2$）。\\n   - $n=16$，自由度 $df = n-1 = 15$。\\n   - 右侧临界值：$b = \\chi^2_{\\alpha/2}(n-1) = \\chi^2_{0.025}(15)$。查表得 $b=27.488$。\\n   - 左侧临界值：$a = \\chi^2_{1-\\alpha/2}(n-1) = \\chi^2_{0.975}(15)$。查表得 $a=6.262$。\\n3. **构造置信区间：**\\n   由 $P(6.262 < \\frac{15S^2}{\\sigma^2} < 27.488) = 0.95$。\\n   解出 $\\sigma^2$：\\n   $\\frac{15S^2}{27.488} < \\sigma^2 < \\frac{15S^2}{6.262}$。\\n4. **代入数值计算：**\\n   - $n=16$。\\n   - $S=3.2$，所以 $S^2 = 3.2^2 = 10.24$。\\n   - $(n-1)S^2 = 15 \\times 10.24 = 153.6$。\\n   置信下限：$\\frac{153.6}{27.488} \\approx 5.588$。\\n   置信上限：$\\frac{153.6}{6.262} \\approx 24.529$。\\n**结论：** 元件寿命方差 $\\sigma^2$ 的95%的置信区间约为 (5.59, 24.53)。"
+    },
+    {
+      "id": "P_e07_013",
+      "content": "为比较两种不同工艺生产的灯泡的平均寿命，随机抽取第一种灯泡25只，测得平均寿命为1500小时，样本标准差为100小时。抽取第二种灯泡36只，测得平均寿命为1450小时，样本标准差为120小时。假设两种灯泡的寿命都服从正态分布，且方差相等。求两种灯泡平均寿命之差 $\\mu_1-\\mu_2$ 的95%的置信区间。",
+      "solution_method": "两正态总体均值差的区间估计（方差未知但相等）",
+      "detailed_solution": "1. **确定枢轴量及其分布：**\\n   $\\{\\sigma_1^2, \\sigma_2^2\\}$未知但相等，使用两样本t统计量。\\n   $$T = \\frac{(\\bar{X}_1-\\bar{X}_2) - (\\mu_1-\\mu_2)}{S_w\\sqrt{1/n_1+1/n_2}} \\sim t(n_1+n_2-2)$$\\n2. **计算合并方差 $S_w^2$：**\\n   $S_w^2 = \\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}$。\\n   $n_1=25, S_1=100 \\implies S_1^2=10000$。\\n   $n_2=36, S_2=120 \\implies S_2^2=14400$。\\n   $S_w^2 = \\frac{(24)(10000)+(35)(14400)}{25+36-2} = \\frac{240000+504000}{59} = \\frac{744000}{59} \\approx 12610.17$。\\n   $S_w = \\sqrt{12610.17} \\approx 112.3$。\\n3. **确定临界值：**\\n   $1-\\alpha=0.95 \\implies \\alpha=0.05 \\implies \\alpha/2=0.025$。\\n   自由度 $df = n_1+n_2-2 = 25+36-2 = 59$。\\n   查t分布表，df=59最接近60。$t_{0.025}(60) \\approx 2.000$。\\n4. **构造置信区间：**\\n   区间为 $(\\bar{X}_1-\\bar{X}_2) \\pm t_{\\alpha/2} S_w\\sqrt{1/n_1+1/n_2}$。\\n5. **代入数值计算：**\\n   - $\\bar{x}_1 - \\bar{x}_2 = 1500 - 1450 = 50$。\\n   - $\\sqrt{1/n_1+1/n_2} = \\sqrt{1/25+1/36} = \\sqrt{0.04+0.0278} = \\sqrt{0.0678} \\approx 0.26$。\\n   - 边际误差 $E = 2.000 \\times 112.3 \\times 0.26 \\approx 58.39$。\\n   置信下限: $50 - 58.39 = -8.39$。\\n   置信上限: $50 + 58.39 = 108.39$。\\n**结论：** 平均寿命之差 $\\mu_1-\\mu_2$ 的95%置信区间约为 (-8.39, 108.39) 小时。因为区间包含0，所以我们没有足够的证据认为两种灯泡的平均寿命有显著差异。"
+    },
+    {
+      "id": "P_e07_014",
+      "content": "承接例题e07_013的条件，求两种灯泡寿命的方差比 $\\sigma_1^2 / \\sigma_2^2$ 的90%的置信区间。（不要求方差相等）",
+      "solution_method": "两正态总体方差比的区间估计",
+      "detailed_solution": "1. **确定枢轴量及其分布：**\\n   枢轴量为 $F = \\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2} \\sim F(n_1-1, n_2-1)$。\\n2. **确定临界值：**\\n   $1-\\alpha=0.90 \\implies \\alpha=0.10 \\implies \\alpha/2=0.05$。\\n   第一自由度 $df_1 = n_1-1 = 24$。\\n   第二自由度 $df_2 = n_2-1 = 35$。\\n   - 右侧临界值: $b = F_{\\alpha/2}(n_1-1, n_2-1) = F_{0.05}(24, 35)$。查F表（可能需要插值，df2用30或40近似），$F_{0.05}(24, 30) \\approx 1.89$。\\n   - 左侧临界值: $a = F_{1-\\alpha/2}(n_1-1, n_2-1) = F_{0.95}(24, 35)$。\\n     $a = \\frac{1}{F_{0.05}(35, 24)}$。查F表，$F_{0.05}(30, 24) \\approx 2.01$。我们用这个近似值。$a \\approx 1/2.01 \\approx 0.497$。\\n3. **构造置信区间：**\\n   由 $P(a < F < b) = 1-\\alpha$ 得：\\n   $P(a < \\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2} < b) = 0.90$。\\n   解出 $\\sigma_1^2/\\sigma_2^2$：\\n   $\\frac{S_1^2}{S_2^2} \\frac{1}{b} < \\frac{\\sigma_1^2}{\\sigma_2^2} < \\frac{S_1^2}{S_2^2} \\frac{1}{a}$。\\n4. **代入数值计算：**\\n   - $S_1^2=10000, S_2^2=14400$。所以 $\\frac{S_1^2}{S_2^2} = \\frac{10000}{14400} \\approx 0.694$。\\n   - $b \\approx 1.89, a \\approx 0.497$。\\n   置信下限: $0.694 \\times (1/1.89) \\approx 0.367$。\\n   置信上限: $0.694 \\times (1/0.497) \\approx 1.396$。\\n**结论：** 方差比 $\\sigma_1^2 / \\sigma_2^2$ 的90%置信区间约为 (0.367, 1.396)。因为区间包含1，所以我们没有足够的证据认为两总体方差有显著差异，这使得例题e07_013中方差相等的假设是合理的。"
+    },
+    {
+      "id": "P_e07_015",
+      "content": "设 $X_1,...,X_n$ 为来自指数分布 $E(\\lambda)$ 的样本，其PDF为 $f(x)=\\lambda e^{-\\lambda x}, x>0$。求 $\\lambda$ 的最大似然估计量。",
+      "solution_method": "最大似然估计法 (MLE)",
+      "detailed_solution": "1. **写出似然函数：**\\n   $L(\\lambda) = \\prod_{i=1}^n f(x_i;\\lambda) = \\prod_{i=1}^n \\lambda e^{-\\lambda x_i} = \\lambda^n e^{-\\lambda \\sum x_i}$。\\n2. **写出对数似然函数：**\\n   $\\ln L(\\lambda) = \\ln(\\lambda^n e^{-\\lambda \\sum x_i}) = n\\ln\\lambda - \\lambda\\sum x_i$。\\n3. **求导并令其为0：**\\n   $\\frac{d \\ln L(\\lambda)}{d\\lambda} = \\frac{n}{\\lambda} - \\sum x_i = 0$。\\n   $\\frac{n}{\\lambda} = \\sum x_i$。\\n   $\\lambda = \\frac{n}{\\sum x_i} = \\frac{1}{\\bar{x}}$。\\n**结论：** 参数 $\\lambda$ 的最大似然估计量是 $\\hat{\\lambda}_{MLE} = \\frac{1}{\\bar{X}}$。这与矩估计的结果是一样的 (在e07_001中，我们估计的是p，这里的$\\lambda$等价于几何分布中的p，而期望是$1/\\lambda$)。"
+    },
+    {
+      "id": "P_e07_016",
+      "content": "设 $X_1, ..., X_n$ 是来自 $N(0, \\sigma^2)$ 的样本。求 $\\sigma^2$ 的最大似然估计量 $\\hat{\\sigma^2}_{MLE}$，并判断其无偏性。",
+      "solution_method": "最大似然估计与无偏性",
+      "detailed_solution": "**1. 求最大似然估计量：**\\n   这里均值 $\\mu=0$ 已知。\\n   对数似然函数为：$\\ln L(\\sigma^2) = \\sum \\ln(\\frac{1}{\\sqrt{2\\pi\\sigma^2}}e^{-\\frac{x_i^2}{2\\sigma^2}})$。\\n   $= \\sum [-\\frac{1}{2}\\ln(2\\pi\\sigma^2) - \\frac{x_i^2}{2\\sigma^2}] = -\\frac{n}{2}\\ln(2\\pi) - \\frac{n}{2}\\ln(\\sigma^2) - \\frac{1}{2\\sigma^2}\\sum x_i^2$。\\n   对 $\\sigma^2$ 求导并令其为0：\\n   $\\frac{d}{d\\sigma^2} \\ln L = -\\frac{n}{2} \\frac{1}{\\sigma^2} - (-\\frac{1}{(\\sigma^2)^2}) \\frac{1}{2}\\sum x_i^2 = 0$。\\n   $\\frac{1}{2(\\sigma^2)^2}\\sum x_i^2 = \\frac{n}{2\\sigma^2}$。\\n   $\\sum x_i^2 = n\\sigma^2 \\implies \\sigma^2 = \\frac{1}{n}\\sum x_i^2$。\\n   所以，$\\hat{\\sigma^2}_{MLE} = \\frac{1}{n}\\sum X_i^2$。\\n\\n**2. 判断无偏性：**\\n   我们需要计算 $E(\\hat{\\sigma^2}_{MLE})$。\\n   $E(\\hat{\\sigma^2}_{MLE}) = E(\\frac{1}{n}\\sum X_i^2) = \\frac{1}{n}\\sum E(X_i^2)$。\\n   根据方差公式 $D(X) = E(X^2) - [E(X)]^2$，我们有 $E(X^2) = D(X)+[E(X)]^2$。\\n   对于总体X，有 $E(X)=\\mu=0, D(X)=\\sigma^2$。\\n   所以 $E(X_i^2) = \\sigma^2 + 0^2 = \\sigma^2$。\\n   $E(\\hat{\\sigma^2}_{MLE}) = \\frac{1}{n}\\sum \\sigma^2 = \\frac{1}{n}(n\\sigma^2) = \\sigma^2$。\\n**结论：** 当总体均值$\\mu=0$已知时，$\\sigma^2$ 的最大似然估计量 $\\hat{\\sigma^2}_{MLE} = \\frac{1}{n}\\sum X_i^2$ 是无偏的。"
+    },
+    {
+      "id": "P_e07_017",
+      "content": "设 $X_1, ..., X_n$ 是来自 $U(0, \\theta)$ 的样本。证明其最大似然估计量 $\\hat{\\theta}_{MLE}=\\max(X_i)$ 是相合估计量。",
+      "solution_method": "估计量的相合性",
+      "detailed_solution": "要证明 $\\hat{\\theta}_n = \\max(X_i)$ 是 $\\theta$ 的相合估计量，我们需要证明 $\\hat{\\theta}_n \\xrightarrow{P} \\theta$。\\n即证明对任意 $\\epsilon>0$，有 $\\lim_{n\\to\\infty} P(|\\hat{\\theta}_n - \\theta| < \\epsilon) = 1$。\\n1. **分析不等式：**\\n   由于 $X_i \\le \\theta$，所以 $\\hat{\\theta}_n = \\max(X_i) \\le \\theta$ 恒成立。\\n   因此 $|\\hat{\\theta}_n - \\theta| = \\theta - \\hat{\\theta}_n$。\\n   不等式变为 $P(\\theta - \\hat{\\theta}_n < \\epsilon) = P(\\hat{\\theta}_n > \\theta - \\epsilon)$。\\n2. **计算概率：**\\n   $P(\\hat{\\theta}_n > \\theta - \\epsilon) = 1 - P(\\hat{\\theta}_n \\le \\theta - \\epsilon)$。\\n   在例题e07_006中，我们求出了 $\\hat{\\theta}_n = \\max(X_i)$ 的分布函数为 $F_n(y) = (y/\\theta)^n$ for $y \\in [0, \\theta]$。\\n   所以，$P(\\hat{\\theta}_n \\le \\theta - \\epsilon) = F_n(\\theta - \\epsilon) = (\\frac{\\theta - \\epsilon}{\\theta})^n = (1 - \\frac{\\epsilon}{\\theta})^n$ (假设 $\\epsilon < \\theta$)。\\n3. **求极限：**\\n   $\\lim_{n\\to\\infty} P(|\\hat{\\theta}_n - \\theta| < \\epsilon) = \\lim_{n\\to\\infty} [1 - (1 - \\frac{\\epsilon}{\\theta})^n]$。\\n   由于 $0 < \\epsilon < \\theta$，所以 $0 < 1 - \\epsilon/\\theta < 1$。\\n   因此，当 $n \\to \\infty$ 时，$(1 - \\frac{\\epsilon}{\\theta})^n \\to 0$。\\n   所以，$\\lim_{n\\to\\infty} [1 - (1 - \\frac{\\epsilon}{\\theta})^n] = 1 - 0 = 1$。\\n**结论：** 证明完毕，$\\max(X_i)$ 是 $\\theta$ 的相合估计量。"
+    },
+    {
+      "id": "P_e07_018",
+      "content": "设总体X的PDF为 $f(x; \\theta) = \\frac{2x}{\\theta^2}, 0<x<\\theta$。求参数$\\theta$的矩估计量和最大似然估计量。",
+      "solution_method": "矩估计法与最大似然估计法",
+      "detailed_solution": "**1. 矩估计法**\\n   - **求总体期望:**\\n     $E(X) = \\int_0^\\theta x f(x) dx = \\int_0^\\theta x \\frac{2x}{\\theta^2} dx = \\frac{2}{\\theta^2} [\\frac{x^3}{3}]_0^\\theta = \\frac{2}{\\theta^2} \\frac{\\theta^3}{3} = \\frac{2\\theta}{3}$。\\n   - **建立方程:** $E(X) = \\bar{X} \\implies \\frac{2\\theta}{3} = \\bar{X}$。\\n   - **求解:** $\\hat{\\theta}_{MM} = \\frac{3}{2}\\bar{X}$。\\n\\n**2. 最大似然估计法**\\n   - **写出似然函数:**\\n     $L(\\theta) = \\prod_{i=1}^n \\frac{2x_i}{\\theta^2} = \\frac{2^n (\\prod x_i)}{(\\theta^2)^n} = \\frac{2^n (\\prod x_i)}{\\theta^{2n}}$。\\n     这个似然函数成立的条件是所有 $0 < x_i < \\theta$，即 $\\theta > \\max(x_i)$。\\n   - **最大化似然函数:**\\n     在 $\\theta > \\max(x_i)$ 的条件下，似然函数 $L(\\theta)$ 是关于 $\\theta$ 的单调递减函数。\\n     为了使 $L(\\theta)$ 最大，我们需要让 $\\theta$ 尽可能小。\\n     因此，最大似然估计量为 $\\hat{\\theta}_{MLE} = \\max(x_i)$。\\n\\n**总结:**\\n   - 矩估计量：$\\hat{\\theta}_{MM} = \\frac{3}{2}\\bar{X}$。\\n   - 最大似然估计量：$\\hat{\\theta}_{MLE} = \\max(x_i)$。"
+    },
+    {
+      "id": "P_e07_019",
+      "content": "设总体X服从指数分布 $E(\\lambda)$，其期望为 $1/\\lambda$。求期望 $E(X)$ 的最大似然估计量。",
+      "solution_method": "最大似然估计量的不变性",
+      "detailed_solution": "最大似然估计法具有一个非常重要的性质：不变性。即如果 $\\hat{\\theta}$ 是 $\\theta$ 的最大似然估计量(MLE)，那么对于任意函数 $g(\\theta)$， $g(\\hat{\\theta})$ 就是 $g(\\theta)$ 的最大似然估计量。\\n1. **求参数 $\\lambda$ 的MLE：**\\n   在例题e07_015中，我们已经求得指数分布参数 $\\lambda$ 的最大似然估计量为：\\n   $$\\hat{\\lambda}_{MLE} = \\frac{1}{\\bar{X}}$$\\n2. **应用不变性：**\\n   我们要求的是总体期望 $E(X) = 1/\\lambda$ 的MLE。\\n   这里，参数是 $\\theta = \\lambda$，我们要求的量是 $g(\\theta) = g(\\lambda) = 1/\\lambda$。\\n   根据不变性， $g(\\lambda)$ 的MLE就是 $g(\\hat{\\lambda}_{MLE})$。\\n   $$ \\widehat{E(X)}_{MLE} = g(\\hat{\\lambda}_{MLE}) = \\frac{1}{\\hat{\\lambda}_{MLE}} = \\frac{1}{1/\\bar{X}} = \\bar{X} $$\\n**结论：** 指数分布总体期望的最大似然估计量是样本均值 $\\bar{X}$。"
+    },
+    {
+      "id": "P_e07_020",
+      "content": "设总体X的概率密度函数为 $f(x;\\theta) = \\theta x^{\\theta-1}$，其中 $0 < x < 1, \\theta > 0$。求参数 $\\theta$ 的最大似然估计量。",
+      "solution_method": "最大似然估计法 (MLE)",
+      "detailed_solution": "1. **写出似然函数：**\\n   设 $x_1, ..., x_n$ 为样本观测值。\\n   $L(\\theta) = \\prod_{i=1}^n f(x_i;\\theta) = \\prod_{i=1}^n \\theta x_i^{\\theta-1} = \\theta^n (\\prod_{i=1}^n x_i)^{\\theta-1}$。\\n2. **写出对数似然函数：**\\n   $\\ln L(\\theta) = \\ln[\\theta^n (\\prod x_i)^{\\theta-1}] = n\\ln\\theta + (\\theta-1)\\ln(\\prod x_i)$。\\n   $\\ln L(\\theta) = n\\ln\\theta + (\\theta-1)\\sum_{i=1}^n \\ln x_i$。\\n3. **求导并令其为0：**\\n   对 $\\theta$ 求导：\\n   $\\frac{d \\ln L(\\theta)}{d\\theta} = \\frac{n}{\\theta} + \\sum_{i=1}^n \\ln x_i = 0$。\\n   $\\frac{n}{\\theta} = -\\sum_{i=1}^n \\ln x_i$。\\n   $\\theta = -\\frac{n}{\\sum_{i=1}^n \\ln x_i}$。\\n**结论：** 参数 $\\theta$ 的最大似然估计量是 $\\hat{\\theta}_{MLE} = -\\frac{n}{\\sum_{i=1}^n \\ln X_i}$。"
+    },
+    {
+      "id": "P_e07_021",
+      "content": "设 $X_1, ..., X_n$ 是来自 $N(\\mu, \\sigma^2)$ 的样本，其中$\\mu$未知。我们知道 $\\sigma^2$ 的最大似然估计量是 $\\hat{\\sigma}^2_{MLE} = \\frac{1}{n}\\sum (X_i - \\bar{X})^2$。请证明它是 $\\sigma^2$ 的有偏估计，并给出一个无偏估计。",
+      "solution_method": "估计量的无偏性",
+      "detailed_solution": "1. **计算MLE的期望：**\\n   我们要计算 $E(\\hat{\\sigma}^2_{MLE}) = E(\\frac{1}{n}\\sum (X_i - \\bar{X})^2)$。\\n   在例题e06_007中，我们推导过离差平方和的期望：\\n   $E(\\sum (X_i - \\bar{X})^2) = (n-1)\\sigma^2$。\\n   因此，\\n   $E(\\hat{\\sigma}^2_{MLE}) = \\frac{1}{n} E(\\sum (X_i - \\bar{X})^2) = \\frac{1}{n} (n-1)\\sigma^2 = \\frac{n-1}{n}\\sigma^2$。\\n2. **判断无偏性：**\\n   由于 $E(\\hat{\\sigma}^2_{MLE}) = \\frac{n-1}{n}\\sigma^2 \\neq \\sigma^2$，所以最大似然估计量 $\\hat{\\sigma}^2_{MLE}$ 是 $\\sigma^2$ 的有偏估计（系统性地低估了 $\\sigma^2$）。\\n3. **构造无偏估计：**\\n   为了消除偏差，我们可以对MLE乘以一个修正系数c，使得 $E(c\\hat{\\sigma}^2_{MLE}) = \\sigma^2$。\\n   $E(c \\frac{n-1}{n}\\sigma^2) = \\sigma^2$。\\n   $c \\frac{n-1}{n} = 1 \\implies c = \\frac{n}{n-1}$。\\n   因此，无偏估计量是 $\\frac{n}{n-1}\\hat{\\sigma}^2_{MLE} = \\frac{n}{n-1} [\\frac{1}{n}\\sum (X_i - \\bar{X})^2] = \\frac{1}{n-1}\\sum (X_i - \\bar{X})^2$。\\n**结论：** 这个无偏估计量正是我们熟悉的样本方差 $S^2$。"
+    },
+    {
+      "id": "P_e07_022",
+      "content": "对于一个正态总体 $N(\\mu, 16)$，需要抽取多大容量的样本，才能使总体均值 $\\mu$ 的95%置信区间的长度不大于2？",
+      "solution_method": "置信区间长度与样本容量",
+      "detailed_solution": "1. **写出置信区间的公式和长度：**\\n   总体方差 $\\sigma^2 = 16$ 已知，所以我们使用Z统计量。\\n   置信区间为 $(\\bar{X} - z_{\\alpha/2} \\frac{\\sigma}{\\sqrt{n}}, \\bar{X} + z_{\\alpha/2} \\frac{\\sigma}{\\sqrt{n}})$。\\n   其长度 $L = 2 \\times z_{\\alpha/2} \\frac{\\sigma}{\\sqrt{n}}$。\\n2. **确定参数：**\\n   - 置信水平为95%，所以 $1-\\alpha=0.95, \\alpha=0.05, \\alpha/2=0.025$。\\n   - $z_{0.025} = 1.96$。\\n   - 总体标准差 $\\sigma = \\sqrt{16} = 4$。\\n   - 要求的长度 $L \\le 2$。\\n3. **建立并解不等式：**\\n   $2 \\times 1.96 \\times \\frac{4}{\\sqrt{n}} \\le 2$。\\n   $1.96 \\times \\frac{4}{\\sqrt{n}} \\le 1$。\\n   $7.84 \\le \\sqrt{n}$。\\n   $n \\ge 7.84^2 = 61.4656$。\\n4. **取整：**\\n   因为样本容量n必须是整数，所以n应向上取整。\\n   $n \\ge 62$。\\n**结论：** 至少需要抽取62个样本。"
+    },
+    {
+      "id": "P_e07_023",
+      "content": "从某正态总体中抽取容量为16的样本，测得 $\\bar{x}=25, S=4$。求总体均值 $\\mu$ 的95%的单侧置信下限。",
+      "solution_method": "单侧置信区间",
+      "detailed_solution": "1. **确定枢轴量和单侧概率：**\\n   总体方差未知，使用t统计量 $T = \\frac{\\bar{X}-\\mu}{S/\\sqrt{n}} \\sim t(n-1)$。\\n   置信水平为 $1-\\alpha = 0.95$，所以 $\\alpha = 0.05$。\\n   单侧置信下限 $(\\hat{\\theta}_L, +\\infty)$ 需要满足 $P(\\hat{\\theta}_L < \\mu) = 1-\\alpha$。\\n   这等价于 $P(T < t_\\alpha(n-1)) = 1-\\alpha$。\\n   $P(\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}} < t_\\alpha(n-1)) = 0.95$。\\n2. **确定临界值：**\\n   自由度 $df = n-1 = 16-1=15$。\\n   $\\alpha = 0.05$。\\n   查t分布表得，$t_{0.05}(15) = 1.753$。\\n3. **构造置信下限：**\\n   从不等式 $\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}} < 1.753$ 中解出 $\\mu$。\\n   $\\bar{X}-\\mu < 1.753 \\frac{S}{\\sqrt{n}}$。\\n   $\\mu > \\bar{X} - 1.753 \\frac{S}{\\sqrt{n}}$。\\n   所以，置信下限 $\\hat{\\mu}_L = \\bar{X} - t_\\alpha(n-1) \\frac{S}{\\sqrt{n}}$。\\n4. **代入数值计算：**\\n   - $\\bar{x}=25$。\\n   - $S=4$。\\n   - $n=16$。\\n   - $t_{0.05}(15)=1.753$。\\n   $\\hat{\\mu}_L = 25 - 1.753 \\frac{4}{\\sqrt{16}} = 25 - 1.753 \\frac{4}{4} = 25 - 1.753 = 23.247$。\\n**结论：** 总体均值$\\mu$的95%的单侧置信区间为 $(23.247, +\\infty)$。"
+    },
+    {
+      "id": "P_e07_024",
+      "content": "为了调查某城市居民对一项政策的支持率p，随机调查了400位居民，发现其中有240人表示支持。求支持率p的近似95%的置信区间。",
+      "solution_method": "比率的区间估计（正态近似）",
+      "detailed_solution": "这是一个二项分布的比率参数p的区间估计问题。当样本容量n很大时，可以用正态分布来近似。\\n1. **点估计：**\\n   参数p的点估计量是样本比例 $\\hat{p} = X/n$。\\n   $\\hat{p} = 240 / 400 = 0.6$。\\n2. **构造枢轴量：**\\n   根据棣莫弗-拉普拉斯中心极限定理，当n很大时，\\n   $$Z = \\frac{X - np}{\\sqrt{np(1-p)}} = \\frac{\\hat{p} - p}{\\sqrt{p(1-p)/n}} \\approx N(0,1)$$\\n   由于分母中含有未知的p，我们用其估计值 $\\hat{p}$ 来代替，构造近似的枢轴量：\\n   $$Z \\approx \\frac{\\hat{p} - p}{\\sqrt{\\hat{p}(1-\\hat{p})/n}} \\sim N(0,1)$$\\n3. **确定临界值和构造置信区间：**\\n   对于95%的置信水平，$z_{\\alpha/2} = z_{0.025} = 1.96$。\\n   置信区间为 $\\hat{p} \\pm z_{\\alpha/2} \\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}$。\\n4. **代入数值计算：**\\n   - $\\hat{p}=0.6$。\\n   - $n=400$。\\n   - $z_{0.025}=1.96$。\\n   - 标准误差 $SE = \\sqrt{\\frac{0.6(1-0.6)}{400}} = \\sqrt{\\frac{0.24}{400}} = \\sqrt{0.0006} \\approx 0.0245$。\\n   - 边际误差 $E = 1.96 \\times 0.0245 \\approx 0.048$。\\n   置信下限：$0.6 - 0.048 = 0.552$。\\n   置信上限：$0.6 + 0.048 = 0.648$。\\n**结论：** 该政策支持率p的近似95%置信区间为 (0.552, 0.648) 或 (55.2%, 64.8%)。"
+    },
+    {
+      "id": "P_e07_025",
+      "content": "设总体X的PDF为 $f(x;a,b)=\\frac{1}{b}e^{-(x-a)/b}, x>a$。求参数a, b的矩估计量。",
+      "solution_method": "矩估计法（多参数）",
+      "detailed_solution": "这是一个平移的指数分布。\\n1. **求总体的期望和方差：**\\n   令 $Y=X-a$，则Y的PDF为 $g(y)=\\frac{1}{b}e^{-y/b}, y>0$。这正是参数为 $\\lambda=1/b$ 的指数分布。\\n   我们知道 $E(Y)=1/\\lambda=b$，$D(Y)=1/\\lambda^2=b^2$。\\n   - $E(X) = E(Y+a) = E(Y)+a = b+a$。\\n   - $D(X) = D(Y+a) = D(Y) = b^2$。\\n   - $E(X^2) = D(X) + [E(X)]^2 = b^2 + (b+a)^2$。\\n2. **建立方程组：**\\n   令总体矩等于样本矩。\\n   $\\begin{cases} E(X) = b+a = \\bar{X} & (1) \\\\ E(X^2) = b^2 + (b+a)^2 = A_2 & (2) \\end{cases}$。\\n3. **求解方程组：**\\n   将(1)代入(2)：\\n   $b^2 + (\\bar{X})^2 = A_2$。\\n   $b^2 = A_2 - \\bar{X}^2$。\\n   因为 $b$ 是尺度参数，必须大于0，所以 $b = \\sqrt{A_2 - \\bar{X}^2}$。\\n   注意到 $S^2 = \\frac{n}{n-1}(A_2 - \\bar{X}^2)$，所以 $A_2 - \\bar{X}^2 = \\frac{n-1}{n}S^2$。\\n   因此，$b = \\sqrt{\\frac{n-1}{n}S^2} = S\\sqrt{\\frac{n-1}{n}}$。\\n   将b的估计代回(1)：\\n   $a = \\bar{X} - b = \\bar{X} - S\\sqrt{\\frac{n-1}{n}}$。\\n**结论：** 参数的矩估计量为：\\n   $$\\hat{a} = \\bar{X} - S\\sqrt{\\frac{n-1}{n}}$$\\n   $$\\hat{b} = S\\sqrt{\\frac{n-1}{n}}$$  (其中S为样本标准差)"
+    },
+    {
+      "id": "P_e07_026",
+      "content": "设 $X_1, ..., X_n$ 是来自 $N(\\theta, \\theta)$ 的样本，其中 $\\theta>0$。求参数 $\\theta$ 的最大似然估计量。",
+      "solution_method": "最大似然估计法 (MLE)",
+      "detailed_solution": "这里总体的均值和方差都是同一个未知参数 $\\theta$。\\n1. **写出对数似然函数：**\\n   $f(x;\\theta) = \\frac{1}{\\sqrt{2\\pi\\theta}} e^{-\\frac{(x-\\theta)^2}{2\\theta}}$。\\n   $\\ln L(\\theta) = \\sum_{i=1}^n [\\ln(\\frac{1}{\\sqrt{2\\pi}}) - \\frac{1}{2}\\ln\\theta - \\frac{(x_i-\\theta)^2}{2\\theta}]$。\\n   $\\ln L(\\theta) = C - \\frac{n}{2}\\ln\\theta - \\frac{1}{2\\theta}\\sum(x_i-\\theta)^2$。\\n   $= C - \\frac{n}{2}\\ln\\theta - \\frac{1}{2\\theta}(\\sum x_i^2 - 2\\theta\\sum x_i + n\\theta^2)$。\\n   $= C - \\frac{n}{2}\\ln\\theta - \\frac{1}{2\\theta}\\sum x_i^2 + \\bar{x}n - \\frac{n\\theta}{2}$。\\n2. **求导并令其为0：**\\n   $\\frac{d \\ln L(\\theta)}{d\\theta} = -\\frac{n}{2\\theta} - (-\\frac{1}{2\\theta^2})\\sum x_i^2 - \\frac{n}{2} = 0$。\\n   两边乘以 $2\\theta^2$：\\n   $-n\\theta + \\sum x_i^2 - n\\theta^2 = 0$。\\n   $n\\theta^2 + n\\theta - \\sum x_i^2 = 0$。\\n3. **求解关于 $\\theta$ 的二次方程：**\\n   使用求根公式 $\\theta = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}$。\\n   $\\theta = \\frac{-n \\pm \\sqrt{n^2 - 4(n)(-\\sum x_i^2)}}{2n} = \\frac{-n \\pm \\sqrt{n^2 + 4n\\sum x_i^2}}{2n}$。\\n   由于参数 $\\theta>0$，我们必须取正根。\\n   $\\theta = \\frac{-n + \\sqrt{n^2 + 4n\\sum x_i^2}}{2n} = -\\frac{1}{2} + \\sqrt{\\frac{n^2+4n\\sum x_i^2}{4n^2}} = -\\frac{1}{2} + \\sqrt{\\frac{1}{4} + \\frac{\\sum x_i^2}{n}}$。\\n**结论：** 参数 $\\theta$ 的最大似然估计量为 $\\hat{\\theta}_{MLE} = -\\frac{1}{2} + \\sqrt{\\frac{1}{4} + \\frac{1}{n}\\sum_{i=1}^n X_i^2}$。"
+    },
+    {
+      "id": "P_e07_027",
+      "content": "设 $X_1, X_2, X_3$ 是来自总体 $X$ 的样本，总体均值为 $\\mu$。现有三个估计量：$T_1=0.2X_1+0.3X_2+0.5X_3$, $T_2=0.4X_1+0.5X_2+0.2X_3$, $T_3=X_1/3+X_2/3+X_3/3$。\\n(1) 哪些是 $\\mu$ 的无偏估计量？\\n(2) 在无偏估计量中，哪个最有效？",
+      "solution_method": "估计量的无偏性与有效性",
+      "detailed_solution": "**(1) 判断无偏性**\\n   - $E(T_1) = 0.2E(X_1)+0.3E(X_2)+0.5E(X_3) = (0.2+0.3+0.5)\\mu = 1\\mu = \\mu$。$T_1$是无偏的。\\n   - $E(T_2) = 0.4E(X_1)+0.5E(X_2)+0.2E(X_3) = (0.4+0.5+0.2)\\mu = 1.1\\mu \\neq \\mu$。$T_2$是有偏的。\\n   - $E(T_3) = E(\\bar{X}) = \\mu$。$T_3$是无偏的。\\n   所以，无偏估计量是 $T_1$ 和 $T_3$。\\n\\n**(2) 比较有效性**\\n   我们比较无偏估计量 $T_1$ 和 $T_3$ 的方差。设总体方差为 $\\sigma^2$。\\n   - $D(T_1) = D(0.2X_1+0.3X_2+0.5X_3)$ (由于独立性)\\n     $= 0.2^2 D(X_1) + 0.3^2 D(X_2) + 0.5^2 D(X_3)$。\\n     $= (0.04+0.09+0.25)\\sigma^2 = 0.38\\sigma^2$。\\n   - $D(T_3) = D(\\bar{X}) = \\frac{\\sigma^2}{n} = \\frac{\\sigma^2}{3}$。\\n   - 比较大小：$\\frac{1}{3} = 0.333...$。\\n     $0.333... < 0.38$，所以 $D(T_3) < D(T_1)$。\\n**结论：** $T_1$ 和 $T_3$ 是无偏估计量。在它们之中，$T_3$ (即样本均值) 的方差更小，因此 $T_3$ 是更有效的估计量。"
+    },
+    {
+      "id": "P_e07_028",
+      "content": "若从同一批产品中抽取10件，测得平均重量为10.2kg，样本标准差为0.5kg。第二次又抽取20件，测得平均重量为10.5kg，样本标准差为0.4kg。假设产品重量服从正态分布且两次抽样总体的方差相同。求两次抽样合并所得的总体均值$\\mu$的95%置信区间。",
+      "solution_method": "合并样本信息求置信区间",
+      "detailed_solution": "这个问题可以看作一个容量为 $n=10+20=30$ 的大样本。我们需要先求出这个大样本的均值和方差。\\n1. **求合并样本的均值 $\\bar{x}_{all}$:**\\n   $\\bar{x}_{all} = \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2}{n_1+n_2} = \\frac{10 \\times 10.2 + 20 \\times 10.5}{10+20} = \\frac{102 + 210}{30} = \\frac{312}{30} = 10.4$。\\n2. **求合并样本的方差 $S_{all}^2$:**\\n   我们需要合并样本的离差平方和。\\n   $(n_{all}-1)S_{all}^2 = \\sum_{all}(x_i-\\bar{x}_{all})^2$。\\n   我们知道 $(n_1-1)S_1^2 = \\sum_1 (x_i-\\bar{x}_1)^2 = 9 \\times 0.5^2 = 2.25$。\\n   $(n_2-1)S_2^2 = \\sum_2 (x_i-\\bar{x}_2)^2 = 19 \\times 0.4^2 = 3.04$。\\n   合并的离差平方和公式为 $\\sum_1(x_i-\\bar{x}_1)^2 + \\sum_2(x_i-\\bar{x}_2)^2 + n_1(\\bar{x}_1-\\bar{x}_{all})^2 + n_2(\\bar{x}_2-\\bar{x}_{all})^2$。\\n   这个方法太复杂。\\n   **正确方法：** 将其视为一个两样本问题，用合并方差 $S_w^2$ 来估计共同的方差。但题目求的是总体均值$\\mu$的置信区间，不是均值差。\\n   **最直接的方法：** 题目假设两次抽样来自 **同一个总体**。因此，我们可以直接使用合并方差 $S_w^2$ 作为总体方差 $\\sigma^2$ 的最佳估计，然后基于合并样本均值 $\\bar{x}_{all}$ 构造t置信区间。\\n   $S_w^2 = \\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2} = \\frac{9 \\times 0.25 + 19 \\times 0.16}{10+20-2} = \\frac{2.25+3.04}{28} = \\frac{5.29}{28} \\approx 0.1889$。\\n   $S_w = \\sqrt{0.1889} \\approx 0.435$。\\n3. **构造置信区间：**\\n   使用合并样本均值 $\\bar{x}_{all}=10.4$，总样本量 $n=30$，用 $S_w$ 估计 $\\sigma$。\\n   自由度 $df = n-1 = 29$。\\n   $1-\\alpha=0.95 \\implies t_{\\alpha/2}(29) = t_{0.025}(29) \\approx 2.045$。\\n   区间为 $\\bar{x}_{all} \\pm t_{0.025}(29) \\frac{S_w}{\\sqrt{n}}$。\\n4. **计算：**\\n   $10.4 \\pm 2.045 \\times \\frac{0.435}{\\sqrt{30}} = 10.4 \\pm 2.045 \\times \\frac{0.435}{5.477} = 10.4 \\pm 0.162$。\\n   区间为 (10.238, 10.562)。\\n**结论：** 总体均值$\\mu$的95%置信区间约为 (10.24, 10.56)。"
+    },
+    {
+      "id": "P_e07_029",
+      "content": "若你从同一份数据中分别计算90%，95%，99%三个置信区间，哪个区间最宽？哪个最窄？为什么？",
+      "solution_method": "置信区间与置信水平的关系",
+      "detailed_solution": "1. **结论：**\\n   - 99%的置信区间 **最宽**。\\n   - 90%的置信区间 **最窄**。\\n2. **原因解释：**\\n   置信区间的宽度由 **边际误差** 决定，而边际误差通常由 **临界值** 和 **标准误差** 的乘积决定。例如，对于均值的t置信区间，长度为 $L = 2 \\times t_{\\alpha/2}(n-1) \\frac{S}{\\sqrt{n}}$。\\n   - **标准误差** $\\frac{S}{\\sqrt{n}}$ 只与样本数据有关，对于同一份数据，它是固定的。\\n   - **临界值** $t_{\\alpha/2}(n-1)$ 或 $z_{\\alpha/2}$ 则依赖于置信水平 $1-\\alpha$。\\n   - **置信水平与临界值的关系：**\\n     - 90%置信水平 $\\implies 1-\\alpha=0.90 \\implies \\alpha=0.10 \\implies \\alpha/2=0.05$。\\n     - 95%置信水平 $\\implies 1-\\alpha=0.95 \\implies \\alpha=0.05 \\implies \\alpha/2=0.025$。\\n     - 99%置信水平 $\\implies 1-\\alpha=0.99 \\implies \\alpha=0.01 \\implies \\alpha/2=0.005$。\\n     在t分布或正态分布中，$\\alpha/2$ 的值越小，表示尾部面积越小，对应的临界值就越大（离中心0越远）。\\n     所以，$t_{0.05} < t_{0.025} < t_{0.005}$。\\n   - **宽度与临界值的关系：**\\n     由于区间宽度L与临界值成正比，所以临界值越大，置信区间就越宽。\\n3. **直观理解：**\\n   置信水平代表了我们对“区间包含真值”这个说法的信心程度。如果我们想要有更高的信心（例如99%），我们就需要给出一个更宽的范围，来增加“捕获”到真值的可能性。相反，如果我们只要求较低的信心（例如90%），我们就可以给出一个更窄、更精确但风险也更高的范围。"
+    },
+    {
+      "id": "P_e07_030",
+      "content": "设总体X服从泊松分布 $P(\\lambda)$，其PMF为 $P(X=k)=\\frac{\\lambda^k e^{-\\lambda}}{k!}$。求参数 $\\lambda$ 的矩估计量和最大似然估计量。",
+      "solution_method": "矩估计法与最大似然估计法",
+      "detailed_solution": "**1. 矩估计法 (MOME)**\\n   - **总体一阶矩:** 泊松分布的期望是 $E(X)=\\lambda$。\\n   - **样本一阶矩:** 样本均值 $\\bar{X}$。\\n   - **建立方程:** $E(X) = \\bar{X} \\implies \\lambda = \\bar{X}$。\\n   - **结论:** $\\lambda$ 的矩估计量是 $\\hat{\\lambda}_{MM} = \\bar{X}$。\\n\\n**2. 最大似然估计法 (MLE)**\\n   - **似然函数:** $L(\\lambda) = \\prod_{i=1}^n P(X=x_i) = \\prod_{i=1}^n \\frac{\\lambda^{x_i} e^{-\\lambda}}{x_i!} = \\frac{\\lambda^{\\sum x_i} e^{-n\\lambda}}{\\prod x_i!}$。\\n   - **对数似然函数:** $\\ln L(\\lambda) = (\\sum x_i) \\ln\\lambda - n\\lambda - \\ln(\\prod x_i!)$。\\n   - **求导并令其为0:**\\n     $\\frac{d\\ln L(\\lambda)}{d\\lambda} = \\frac{\\sum x_i}{\\lambda} - n = 0$。\\n     $\\frac{\\sum x_i}{\\lambda} = n$。\\n     $\\lambda = \\frac{\\sum x_i}{n} = \\bar{x}$。\\n   - **结论:** $\\lambda$ 的最大似然估计量是 $\\hat{\\lambda}_{MLE} = \\bar{X}$。\\n\\n**总结：** 对于泊松分布，参数 $\\lambda$ 的矩估计量和最大似然估计量是相同的，都是样本均值 $\\bar{X}$。"
+    },
+    {
+      "id": "P_e07_031",
+      "content": "设总体X的期望为 $\\mu$，方差为 $\\sigma^2$。对于估计量 $T_c = c\\bar{X}$，要使 $E[(T_c-\\mu)^2]$ (均方误差) 最小，常数c应取何值？",
+      "solution_method": "均方误差最小化",
+      "detailed_solution": "均方误差(MSE)的定义是 $MSE(T) = E[(T-\\mu)^2]$。它也可以分解为 $MSE(T) = D(T) + [Bias(T)]^2$，其中 $Bias(T) = E(T)-\\mu$。\\n1. **计算 $T_c$ 的期望和方差：**\\n   - $E(T_c) = E(c\\bar{X}) = cE(\\bar{X}) = c\\mu$。\\n   - $D(T_c) = D(c\\bar{X}) = c^2D(\\bar{X}) = c^2 \\frac{\\sigma^2}{n}$。\\n2. **计算 $T_c$ 的均方误差：**\\n   - 偏差 $Bias(T_c) = E(T_c) - \\mu = c\\mu - \\mu = (c-1)\\mu$。\\n   - $MSE(T_c) = D(T_c) + [Bias(T_c)]^2 = c^2 \\frac{\\sigma^2}{n} + ((c-1)\\mu)^2$。\\n   - $MSE(T_c) = \\frac{c^2\\sigma^2}{n} + (c^2-2c+1)\\mu^2$。\\n3. **最小化均方误差：**\\n   这是一个关于c的二次函数，我们通过求导来找到最小值点。\\n   $\\frac{d}{dc} MSE(T_c) = \\frac{2c\\sigma^2}{n} + (2c-2)\\mu^2 = 0$。\\n   $c\\frac{\\sigma^2}{n} + c\\mu^2 - \\mu^2 = 0$。\\n   $c(\\frac{\\sigma^2}{n} + \\mu^2) = \\mu^2$。\\n   $c = \\frac{\\mu^2}{\\mu^2 + \\sigma^2/n}$。\\n**结论：** 使均方误差最小的c值为 $\\frac{\\mu^2}{\\mu^2 + \\sigma^2/n}$。这个最优的c值依赖于未知的参数 $\\mu$ 和 $\\sigma^2$，因此它不是一个可用的估计量。但这个结果表明，有时一个有偏估计量（当c不等于1时）可能比无偏估计量具有更小的均方误差。"
+    },
+    {
+      "id": "P_e07_032",
+      "content": "设 $X_1, ..., X_n$ 是来自 $N(\\mu, \\sigma^2)$ 的样本。令 $\\hat{\\mu}_1=\\bar{X}$, $\\hat{\\mu}_2=X_1$ 都是 $\\mu$ 的估计量。\\n(1) 它们是无偏的吗？\\n(2) 它们是相合的吗？",
+      "solution_method": "估计量的无偏性与相合性",
+      "detailed_solution": "**(1) 无偏性**\\n- 对于 $\\hat{\\mu}_1=\\bar{X}$：$E(\\bar{X})=\\mu$。所以 $\\hat{\\mu}_1$ 是无偏的。\\n- 对于 $\\hat{\\mu}_2=X_1$：$E(X_1)=\\mu$。所以 $\\hat{\\mu}_2$ 也是无偏的。\\n\\n**(2) 相合性**\\n相合性要求当 $n \\to \\infty$ 时，估计量依概率收敛于参数真值。\\n- 对于 $\\hat{\\mu}_1=\\bar{X}$：根据辛钦大数定律，$\\bar{X} \\xrightarrow{P} \\mu$。所以 $\\hat{\\mu}_1$ 是相合的。\\n- 对于 $\\hat{\\mu}_2=X_1$：这个估计量只依赖于第一个样本点，它的值和分布不随样本容量n的增大而改变。它是一个围绕$\\mu$波动的随机变量，其方差为$\\sigma^2$，不趋于0。它不依概率收敛于常数$\\mu$。\\n  要用定义验证，求 $P(|X_1-\\mu| \\ge \\epsilon)$。由于 $X_1 \\sim N(\\mu, \\sigma^2)$，这个概率是一个固定的正数（不为0），它不随 $n \\to \\infty$ 而趋向于0。\\n  所以 $\\hat{\\mu}_2$ 不是相合的。\\n\\n**结论：** 两个估计量都是无偏的，但只有样本均值 $\\bar{X}$ 是相合的。这说明 $\\bar{X}$ 是一个更好的估计量，因为它充分利用了所有样本信息，当样本量增大时会越来越可靠。"
+    },
+    {
+      "id": "P_e07_033",
+      "content": "某品牌电池的寿命服从正态分布。随机抽取25块电池，测得平均寿命300小时，样本方差 $S^2=400$。求电池平均寿命 $\\mu$ 的99%置信区间。",
+      "solution_method": "单个正态总体均值的区间估计（$\\sigma^2$未知）",
+      "detailed_solution": "1. **确定枢轴量及其分布：**\\n   总体方差未知，使用t统计量。$T = \\frac{\\bar{X}-\\mu}{S/\\sqrt{n}} \\sim t(n-1)$。\\n2. **确定临界值：**\\n   置信水平 $1-\\alpha = 0.99 \\implies \\alpha = 0.01 \\implies \\alpha/2 = 0.005$。\\n   自由度 $df = n-1 = 25-1 = 24$。\\n   查t分布表得，$t_{0.005}(24) = 2.797$。\\n3. **构造置信区间公式：**\\n   $(\\bar{X} - t_{\\alpha/2}(n-1) \\frac{S}{\\sqrt{n}}, \\bar{X} + t_{\\alpha/2}(n-1) \\frac{S}{\\sqrt{n}})$。\\n4. **代入数值计算：**\\n   - $\\bar{x}=300$。\\n   - $S^2=400 \\implies S=20$。\\n   - $n=25$。\\n   - $t_{0.005}(24)=2.797$。\\n   边际误差 $E = 2.797 \\times \\frac{20}{\\sqrt{25}} = 2.797 \\times \\frac{20}{5} = 2.797 \\times 4 = 11.188$。\\n   置信下限: $300 - 11.188 = 288.812$。\\n   置信上限: $300 + 11.188 = 311.188$。\\n**结论：** 电池平均寿命$\\mu$的99%置信区间约为 (288.81, 311.19) 小时。"
+    },
+    {
+      "id": "P_e07_034",
+      "content": "为比较A, B两种水泥的抗压强度，对每种水泥各做10个试块进行试验，得到数据如下(单位: $kg/cm^2$):\\nA: $\\bar{x}_A=480, S_A^2=100$\\nB: $\\bar{x}_B=465, S_B^2=120$\\n假设两总体均为正态分布，且方差相等。求两种水泥平均抗压强度之差 $\\mu_A-\\mu_B$ 的95%置信区间。",
+      "solution_method": "两正态总体均值差的区间估计（方差未知但相等）",
+      "detailed_solution": "1. **确定枢轴量及其分布：**\\n   使用两样本t统计量。$T = \\frac{(\\bar{X}_A-\\bar{X}_B) - (\\mu_A-\\mu_B)}{S_w\\sqrt{1/n_A+1/n_B}} \\sim t(n_A+n_B-2)$。\\n2. **计算合并方差 $S_w^2$：**\\n   $n_A=10, S_A^2=100$。\\n   $n_B=10, S_B^2=120$。\\n   $S_w^2 = \\frac{(10-1)100+(10-1)120}{10+10-2} = \\frac{9(100+120)}{18} = \\frac{1}{2}(220) = 110$。\\n   $S_w = \\sqrt{110} \\approx 10.49$。\\n3. **确定临界值：**\\n   $1-\\alpha=0.95 \\implies \\alpha/2=0.025$。\\n   自由度 $df = 10+10-2 = 18$。\\n   查t分布表，$t_{0.025}(18) = 2.101$。\\n4. **构造置信区间：**\\n   区间为 $(\\bar{X}_A-\\bar{X}_B) \\pm t_{\\alpha/2} S_w\\sqrt{1/n_A+1/n_B}$。\\n5. **代入数值计算：**\\n   - $\\bar{x}_A - \\bar{x}_B = 480 - 465 = 15$。\\n   - $\\sqrt{1/n_A+1/n_B} = \\sqrt{1/10+1/10} = \\sqrt{0.2} \\approx 0.447$。\\n   - 边际误差 $E = 2.101 \\times 10.49 \\times 0.447 \\approx 9.85$。\\n   置信下限: $15 - 9.85 = 5.15$。\\n   置信上限: $15 + 9.85 = 24.85$。\\n**结论：** 平均抗压强度之差 $\\mu_A-\\mu_B$ 的95%置信区间约为 (5.15, 24.85)。因为区间完全在0的右侧，我们有95%的信心认为A水泥的平均抗压强度高于B水泥。"
+    },
+    {
+      "id": "P_e07_035",
+      "content": "设 $X_1, ..., X_n$ 是来自总体X的样本，总体分布的PDF为 $f(x;\\theta) = e^{-(x-\\theta)}, x>\\theta$。求$\\theta$的最大似然估计量。",
+      "solution_method": "最大似然估计法（非正则情况）",
+      "detailed_solution": "1. **写出似然函数：**\\n   $L(\\theta) = \\prod_{i=1}^n f(x_i;\\theta)$。\\n   为了使 $L(\\theta)$ 不为0，必须对所有样本观测值 $x_i$ 满足 $x_i > \\theta$。\\n   这等价于 $\\theta < \\min(x_1, ..., x_n)$。\\n   在满足这个条件时，$L(\\theta) = \\prod e^{-(x_i-\\theta)} = e^{-\\sum(x_i-\\theta)} = e^{-(\\sum x_i - n\\theta)} = e^{n\\theta} e^{-\\sum x_i}$。\\n   所以，似然函数可以写成：\\n   $$ L(\\theta) = \\begin{cases} e^{n\\theta} e^{-\\sum x_i}, & \\theta < \\min(x_i) \\\\ 0, & \\text{其他} \\end{cases} $$\\n2. **最大化似然函数：**\\n   我们要在 $\\theta < \\min(x_i)$ 的条件下，最大化 $L(\\theta) = e^{n\\theta} e^{-\\sum x_i}$。\\n   其中 $e^{-\\sum x_i}$ 部分是与$\\theta$无关的正数。最大化$L(\\theta)$等价于最大化 $e^{n\\theta}$。\\n   函数 $e^{n\\theta}$ 是关于 $\\theta$ 的单调递增函数。要使其最大，我们需要让 $\\theta$ 尽可能大。\\n   而已知 $\\theta$ 的最大允许值是 $\\min(x_i)$（严格来说是无限趋近于它）。\\n   因此，当 $\\theta$ 取其上确界 $\\min(x_i)$ 时，$L(\\theta)$ 达到最大值。\\n**结论：** 参数 $\\theta$ 的最大似然估计量是 $\\hat{\\theta}_{MLE} = \\min(X_1, ..., X_n)$。"
+    },
+    {
+      "id": "P_e07_036",
+      "content": "设 $X_1, ..., X_n$ 是来自 $N(\\mu, \\sigma^2)$ 的样本，$\\{\\mu, \\sigma^2\\}$未知。求 $\\{\\mu, \\sigma^2\\}$ 的最大似然估计量。",
+      "solution_method": "最大似然估计法（多参数）",
+      "detailed_solution": "1. **写出对数似然函数：**\\n   对数似然函数为：$\\ln L(\\mu, \\sigma^2) = -\\frac{n}{2}\\ln(2\\pi) - \\frac{n}{2}\\ln(\\sigma^2) - \\frac{1}{2\\sigma^2}\\sum_{i=1}^n(x_i-\\mu)^2$。\\n2. **求偏导并令其为0：**\\n   这是一个关于 $\\mu$ 和 $\\sigma^2$ 的二元函数求极值问题。\\n   - 对 $\\mu$ 求偏导：\\n     $\\frac{\\partial \\ln L}{\\partial \\mu} = - \\frac{1}{2\\sigma^2} \\sum 2(x_i-\\mu)(-1) = \\frac{1}{\\sigma^2} \\sum(x_i-\\mu) = 0$。\\n     这得到 $\\sum(x_i-\\mu)=0 \\implies \\mu = \\bar{x}$。\\n   - 对 $\\sigma^2$ 求偏导：\\n     $\\frac{\\partial \\ln L}{\\partial \\sigma^2} = -\\frac{n}{2\\sigma^2} + \\frac{1}{2(\\sigma^2)^2}\\sum(x_i-\\mu)^2 = 0$。\\n     $\\frac{1}{2(\\sigma^2)^2}\\sum(x_i-\\mu)^2 = \\frac{n}{2\\sigma^2}$。\\n     这得到 $\\sigma^2 = \\frac{1}{n}\\sum(x_i-\\mu)^2$。\\n3. **求解方程组：**\\n   将第一个方程的结果 $\\mu=\\bar{x}$ 代入第二个方程，得到 $\\sigma^2$ 的估计量。\\n   $$\\hat{\\mu} = \\bar{X}$$\\n   $$\\hat{\\sigma}^2 = \\frac{1}{n}\\sum(X_i - \\bar{X})^2$$\\n**结论：** 当 $\\{\\mu, \\sigma^2\\}$ 均未知时，它们的联合最大似然估计量分别是样本均值 $\\bar{X}$ 和 MLE形式的样本方差 $\\frac{1}{n}\\sum(X_i - \\bar{X})^2$。"
+    },
+    {
+      "id": "P_e07_037",
+      "content": "为比较两种钢材的韧性，对A钢材的13个样品和B钢材的11个样品进行了测试，得到样本方差分别为 $S_A^2=30$ 和 $S_B^2=12$。假设韧性服从正态分布，求两种钢材韧性方差比 $\\sigma_A^2/\\sigma_B^2$ 的95%置信区间。",
+      "solution_method": "两正态总体方差比的区间估计",
+      "detailed_solution": "1. **确定枢轴量及其分布：**\\n   $F = \\frac{S_A^2/\\sigma_A^2}{S_B^2/\\sigma_B^2} \\sim F(n_A-1, n_B-1)$。\\n2. **确定临界值：**\\n   $1-\\alpha=0.95 \\implies \\alpha=0.05 \\implies \\alpha/2=0.025$。\\n   第一自由度 $df_1 = n_A-1 = 12$。\\n   第二自由度 $df_2 = n_B-1 = 10$。\\n   - 右侧临界值: $b = F_{0.025}(12, 10)$。查F表得 $b=3.62$。\\n   - 左侧临界值: $a = F_{0.975}(12, 10) = \\frac{1}{F_{0.025}(10, 12)}$。查F表得 $F_{0.025}(10, 12)=3.37$。所以 $a \\approx 1/3.37 \\approx 0.297$。\\n3. **构造置信区间：**\\n   区间为 $(\\frac{S_A^2}{S_B^2} \\frac{1}{b}, \\frac{S_A^2}{S_B^2} \\frac{1}{a})$。\\n4. **代入数值计算：**\\n   - $\\frac{S_A^2}{S_B^2} = \\frac{30}{12} = 2.5$。\\n   - $b=3.62, a=0.297$。\\n   置信下限: $2.5 \\times (1/3.62) \\approx 0.691$。\\n   置信上限: $2.5 \\times (1/0.297) \\approx 8.418$。\\n**结论：** 方差比 $\\sigma_A^2 / \\sigma_B^2$ 的95%置信区间约为 (0.691, 8.418)。因为区间包含1，所以我们没有足够的证据认为两种钢材的韧性方差有显著差异。"
+    },
+    {
+      "id": "P_e07_038",
+      "content": "设总体X服从带一个参数 $\\theta$ 的伽玛分布，其PDF为 $f(x) = \\frac{1}{\\Gamma(\\theta)}x^{\\theta-1}e^{-x}, x>0$。求参数 $\\theta$ 的矩估计量。",
+      "solution_method": "矩估计法",
+      "detailed_solution": "1. **求总体的一阶矩（期望）：**\\n   对于伽玛分布 $Ga(\\alpha, \\lambda)$，其期望为 $\\alpha/\\lambda$。在本题的PDF形式中，$\\alpha=\\theta, \\lambda=1$。\\n   所以，总体期望 $E(X) = \\theta/1 = \\theta$。\\n2. **计算样本的一阶矩：**\\n   样本一阶矩是样本均值 $\\bar{X}$。\\n3. **建立方程并求解：**\\n   令总体矩等于样本矩：$E(X) = \\bar{X}$。\\n   $\\theta = \\bar{X}$。\\n**结论：** 参数 $\\theta$ 的矩估计量是 $\\hat{\\theta}_{MM} = \\bar{X}$。"
+    },
+    {
+      "id": "P_e07_039",
+      "content": "设总体X服从 $N(\\mu, \\sigma^2)$，$\\sigma^2$已知。求均值 $\\mu$ 的置信水平为 $1-\\alpha$ 的置信区间长度L，并说明L与 $n, \\sigma, \\alpha$ 的关系。",
+      "solution_method": "置信区间长度分析",
+      "detailed_solution": "1. **置信区间公式：**\\n   当 $\\sigma^2$ 已知，$\\mu$ 的置信区间为 $\\bar{X} \\pm z_{\\alpha/2} \\frac{\\sigma}{\\sqrt{n}}$。\\n2. **置信区间长度：**\\n   长度L = (置信上限) - (置信下限)\\n   $L = (\\bar{X} + z_{\\alpha/2} \\frac{\\sigma}{\\sqrt{n}}) - (\\bar{X} - z_{\\alpha/2} \\frac{\\sigma}{\\sqrt{n}}) = 2 z_{\\alpha/2} \\frac{\\sigma}{\\sqrt{n}}$。\\n3. **分析关系：**\\n   - **与样本容量n的关系：** n在分母的平方根中，所以L与 $\\sqrt{n}$ 成 **反比**。样本容量n越大，置信区间越窄（估计越精确）。要使精度提高一倍（L减半），样本量需要增加到原来的4倍。\\n   - **与总体标准差$\\sigma$的关系：** $\\sigma$在分子上，所以L与 $\\sigma$ 成 **正比**。总体本身的波动性越大（$\\sigma$越大），为了达到同样的置信水平，所需要的区间就越宽。\\n   - **与置信水平$1-\\alpha$的关系：** 置信水平通过临界值 $z_{\\alpha/2}$ 影响长度L。置信水平 $1-\\alpha$ 越高，$\\alpha$ 越小，$\\alpha/2$ 也越小，对应的临界值 $z_{\\alpha/2}$ 就越大。所以L与置信水平 $1-\\alpha$ 成 **正比**。信心越高，代价是区间越宽（估计越模糊）。"
+    }
+  ]
+}
